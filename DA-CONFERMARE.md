@@ -26,7 +26,11 @@ Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte
 - Numero di posti letto effettivo (Bilocale: il divano è un letto?).
 
 ## Tecnico
-- Dominio: nel generatore e' preimpostato `https://www.cavallinoapartments.it` (canonical, Open Graph, sitemap, JSON-LD). Se e' diverso: `python -E -P strumenti/genera.py https://dominio-vero.it`.
+- ANTEPRIMA (GitHub Pages): il sito e' generato con PREVIEW attivo di default: noindex su ogni pagina, robots.txt `Disallow: /`, nessuna sitemap, percorsi relativi. URL anteprima preimpostato `https://intasca-srls.github.io/cavallino-apartments` (usato per canonical/hreflang/og:url).
+- Messa in produzione: `PREVIEW=0 python -E -P strumenti/genera.py https://dominio-vero.it` (toglie noindex, scrive sitemap e robots con Allow).
+- Ordine di rigenerazione: `strumenti/ottimizza.py`, poi `strumenti/extra.py` (hero ritagliato, immagini social, icone), poi `strumenti/genera.py`.
+- Pubblicazione: `.github/workflows/pages.yml` pubblica solo `sito/` a ogni push su main (da abilitare in Settings > Pages > Source: GitHub Actions). La pagina 404 esiste solo in italiano.
+- Comodita' non verificate con Lighthouse (non eseguito): pesi immagini, CSS unico e poco CSS bloccante controllati a mano.
 - Il JSON-LD non contiene telefono, email, prezzi, valutazioni (non confermati).
 - Nome del titolare e informativa privacy/cookie: far rivedere da un consulente prima di andare online (testo di impostazione standard, tempi di conservazione non quantificati).
 - Foto: alt generici per stanza (non descrivono la singola inquadratura); se serve, rifinirli.

@@ -1,3 +1,2 @@
 User-agent: *
-Allow: /
-Sitemap: https://www.cavallinoapartments.it/sitemap.xml
+Disallow: /
