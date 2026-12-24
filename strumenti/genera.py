@@ -355,15 +355,15 @@ def move_grid():
     h = ('<div class="move-card"><h3>%s%s</h3>%s</div>' % (ico("cross"), T("Ospedali in zona", "Hospitals nearby"), hosp_box()))
     s = ('<div class="shuttle">%s<div><h3>%s</h3><p>%s</p></div></div>'
          % (ico("van"), T("Navetta su richiesta", "Shuttle on request"),
-            T("Ti veniamo a prendere e ti riaccompagniamo: aeroporto di Capodichino, stazione centrale o porto. Chiedila quando prenoti.",
-              "We can pick you up and take you back: Capodichino airport, the central station or the port. Ask for it when you book.")))
+            T("Ti veniamo a prendere e ti riaccompagniamo: aeroporto di Capodichino, stazione centrale o porto. È un servizio a pagamento: chiedici il prezzo quando prenoti.",
+              "We can pick you up and take you back: Capodichino airport, the central station or the port. It is a paid service: ask us for the price when you book.")))
     return '%s<div class="move-grid">%s%s%s%s</div>' % (s, m, b, c, h)
 
 def near_list():
     li = [("metro", ("Metro Linea 1 Rione Alto: 10–15 min a piedi", "Metro Line 1 Rione Alto: 10–15 min walk")),
           ("bus", ("Autobus 139 e 150 in Via Cavallino", "Buses 139 and 150 on Via Cavallino")),
           ("car", ("Stazione centrale circa 12 min, aeroporto circa 15 min in auto", "Central station about 12 min, airport about 15 min by car")),
-          ("van", ("Navetta su richiesta da e per aeroporto, stazione e porto", "Shuttle on request to and from the airport, station and port"))]
+          ("van", ("Navetta a pagamento su richiesta: aeroporto, stazione e porto", "Paid shuttle on request: airport, station and port"))]
     return ('<ul class="near">%s</ul><p class="more"><a href="index.html#dintorni">%s</a></p>'
             % ("".join('<li>%s<span>%s</span></li>' % (ico(i), T(*t)) for i, t in li), T("Tutti i tempi per muoversi", "All travel times")))
 
@@ -399,8 +399,8 @@ def faq():
       T("In auto o in taxi, senza traffico, l'aeroporto di Capodichino è a circa 15 minuti e la stazione Napoli Centrale a circa 12. In metropolitana la stazione centrale si raggiunge con la Linea 1 fino a Garibaldi.",
         "By car or taxi, without traffic, Capodichino airport is about 15 minutes away and Napoli Centrale station about 12. By metro, take Line 1 to Garibaldi for the central station."), ""),
      (T("C'è una navetta?", "Is there a shuttle?"),
-      T("Sì, su richiesta: ti veniamo a prendere e ti riaccompagniamo all'aeroporto, alla stazione centrale o al porto. Chiedila quando prenoti.",
-        "Yes, on request: we can pick you up and take you back to the airport, the central station or the port. Ask for it when you book."), ""),
+      T("Sì, su richiesta: ti veniamo a prendere e ti riaccompagniamo all'aeroporto, alla stazione centrale o al porto. È a pagamento: il prezzo te lo diamo quando prenoti.",
+        "Yes, on request: we can pick you up and take you back to the airport, the central station or the port. It is a paid service: we will give you the price when you book."), ""),
      (T("Si può lavorare da remoto?", "Can I work remotely?"),
       T("Sì: ogni appartamento ha una camera con scrivania. Il Bilocale ha il Wi-Fi.",
         "Yes: each apartment has a bedroom with a desk. The One-Bedroom has Wi-Fi."), ""),
