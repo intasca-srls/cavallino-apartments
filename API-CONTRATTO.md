@@ -33,3 +33,8 @@ Il sito reindirizza il browser a `checkoutUrl` solo se inizia con `https://`.
 ## Note
 - Il campo `lingua` (`it` | `en`) serve per le email e la pagina di pagamento.
 - Dati personali: indicare il backend nell'informativa privacy (`OWNER_*` in config.js).
+
+## Giorni occupati (calendario del sito)
+`GET {API_BASE}/calendario?alloggio=bilocale|trilocale&dal=AAAA-MM-GG&al=AAAA-MM-GG`
+Risposta: `{ "occupati": ["2027-01-03", "2027-01-04"] }`. Ogni data è una notte già venduta, cioè un giorno in cui non si può arrivare. Il giorno di partenza resta libero.
+Il sito chiede tre mesi alla volta. Se la chiamata fallisce, il calendario si vede lo stesso, ma senza giorni barrati. I dati arrivano da Beds24.

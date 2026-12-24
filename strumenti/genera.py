@@ -269,7 +269,7 @@ def booking(apt=None):
 <h2>%(choose)s</h2>
 <div class="bbox"><form novalidate>
 <div class="bgrid">
-<div class="full"><label for="b-alloggio">%(apt)s</label><select id="b-alloggio" name="alloggio">%(opts)s</select></div>
+<div class="full"><label for="b-alloggio">%(apt)s</label><select id="b-alloggio" name="alloggio">%(opts)s</select></div><div class="full"><span class="lbl" id="b-cal-l">%(dates)s</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
 <div><label for="b-dal">%(cin)s</label><input type="date" id="b-dal" name="dal" required></div>
 <div><label for="b-al">%(cout)s</label><input type="date" id="b-al" name="al" required></div>
 <div class="full"><label for="b-ospiti">%(guests)s</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
@@ -287,7 +287,7 @@ def booking(apt=None):
 </div>
 <p class="note">%(note)s <a href="privacy.html">%(pn)s</a>.</p>
 </form></div></div></section>
-''' % dict(book=T("Prenota", "Book"), choose=T("Scegli le date", "Choose your dates"), apt=T("Appartamento", "Apartment"), opts=opts,
+''' % dict(book=T("Prenota", "Book"), dates=T("Date del soggiorno", "Dates of your stay"), choose=T("Scegli le date", "Choose your dates"), apt=T("Appartamento", "Apartment"), opts=opts,
            cin=T("Arrivo", "Check-in"), cout=T("Partenza", "Check-out"), guests=T("Ospiti", "Guests"),
            name=T("Nome e cognome", "Full name"), phone=T("Telefono", "Phone"), msg=T("Messaggio (facoltativo)", "Message (optional)"),
            check=T("Verifica disponibilità", "Check availability"), pay=T("Prenota e paga", "Book and pay"),
@@ -297,7 +297,7 @@ def booking(apt=None):
 
 def page(name, title, desc, ogimg, body, jsonld=None, hero=None, nolang=False, outname=None):
     h = head(name, title, desc, ogimg, jsonld, hero, nolang) + sprite() + header(name, nolang) + '<main id="main">\n' + body + '</main>\n' + footer()
-    h += '<script src="%sjs/config.js"></script>\n<script src="%sjs/site.js"></script>\n<script src="%sjs/prenota.js"></script>\n</body>\n</html>\n' % (P(), P(), P())
+    h += '<script src="%sjs/config.js"></script>\n<script src="%sjs/site.js"></script>\n<script src="%sjs/calendario.js"></script>\n<script src="%sjs/prenota.js"></script>\n</body>\n</html>\n' % (P(), P(), P(), P())
     out = os.path.join(SITE, outname or name) if lang == "it" else os.path.join(SITE, "en", name)
     open(out, "w", encoding="utf-8", newline="\n").write(h)
 
