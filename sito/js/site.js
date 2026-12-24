@@ -1,7 +1,9 @@
 (function(){
   "use strict";
   var C = window.CONFIG || {};
-  function get(k){var v=C;k.split(".").forEach(function(p){v=(v&&v[p]!==undefined)?v[p]:""});return v}
+  var LG=(document.documentElement.lang||"it")==="en"?"en":"it";
+  function get(k){var v=C;k.split(".").forEach(function(p){v=(v&&v[p]!==undefined)?v[p]:""});
+    if(v&&typeof v==="object")v=v[LG]||v.it||"";return v}
   function filled(v){return v!==undefined&&v!==null&&String(v).trim()!==""}
 
   // Render dei valori di configurazione: vuoto = nascosto

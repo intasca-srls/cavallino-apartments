@@ -11,6 +11,12 @@ Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte
 - `CHECKIN`, `CHECKOUT`: orari (compaiono nelle FAQ).
 - `API_BASE`: indirizzo del backend InTasca 360 (vedi API-CONTRATTO.md).
 
+## Frasi opzionali per ospedali/lunghi soggiorni (config.js, testo libero o {it,en}; vuote = non mostrate)
+- `HOSPITAL_DISTANCES`: tempi a piedi/in auto dagli ospedali (Cardarelli, Policlinico Federico II, Monaldi, CTO, Pascale). Oggi il sito nomina gli ospedali come presenti nella zona, senza distanze.
+- `FLEX_CHECKIN`, `LONG_STAY_DISCOUNT`, `RECEIPT_FOR_REIMBURSEMENT`, `MONTHLY_STAYS`: check-in flessibile, sconti lunghe permanenze, ricevuta/fattura per rimborsi, soggiorni mensili. Da confermare prima di scriverle.
+- Indirizzo: Via Bernardo Cavallino 115/D (il civico 115 non e' in OpenStreetMap: la mappa mostra la via, senza segnaposto).
+- Affermazioni sul sito da verificare: "Arenella (Rione Alto)" come zona; elenco degli ospedali "nella zona"; Wi-Fi solo nel Blu; Verde "due divani letto in piu'".
+
 ## Fatti non dichiarati sul sito (verificare e, se veri, aggiungere)
 - Piano, ascensore, parcheggio, metri quadri.
 - Distanze da metro/funicolare/centro/attrazioni (la zona è descritta solo in modo generico).

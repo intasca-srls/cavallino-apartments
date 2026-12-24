@@ -6,7 +6,9 @@ SITE_URL = (sys.argv[1] if len(sys.argv) > 1 else "https://www.cavallinoapartmen
 META = json.load(open(os.path.join(ROOT, "strumenti", "img-meta.json")))
 esc = html.escape
 NAME = "Cavallino Apartments"
-ADDR = "Via Bernardo Cavallino 155/D"
+ADDR = "Via Bernardo Cavallino 115/D"
+HOSP = "Cardarelli, Policlinico Federico II, Monaldi, CTO e Pascale"
+HOSP_EN = "Cardarelli, Policlinico Federico II, Monaldi, CTO and Pascale"
 CITY = "Napoli"
 lang = "it"
 def T(it, en): return it if lang == "it" else en
@@ -142,7 +144,7 @@ def header(name):
     ix = "index.html"
     book = "#prenota" if name in ("index.html", "appartamento-blu.html", "appartamento-verde.html") else ix + "#prenota"
     items = [(ix + "#appartamenti", T("Appartamenti", "Apartments"), ""), (ix + "#zona", T("Zona", "Location"), ""),
-             (ix + "#faq", "FAQ", ""), (book, T("Prenota", "Book"), " data-needs-booking")]
+             (ix + "#ospedali", T("Ospedali", "Hospitals"), ""), (ix + "#faq", "FAQ", ""), (book, T("Prenota", "Book"), " data-needs-booking")]
     lis = "".join('<li><a href="%s"%s>%s</a></li>' % (h, x, t) for h, t, x in items)
     ol = "en" if lang == "it" else "it"
     sw = '<a class="lang" href="%s" hreflang="%s" lang="%s">%s</a>' % (other_lang_href(name), ol, ol, ol.upper())
@@ -152,7 +154,7 @@ def header(name):
 
 def footer():
     return '''<footer><div class="wrap cols">
-<div><h2>%(name)s</h2><address>%(addr)s<br>80131 %(city)s</address><p>Vomero / Arenella</p></div>
+<div><h2>%(name)s</h2><address>%(addr)s<br>80131 %(city)s</address><p>Arenella (Rione Alto) · Vomero</p></div>
 <div><h2>%(contact)s</h2>
 <p data-if="PHONE" hidden><a data-cfg="PHONE" data-href="tel:{v}" href="#" hidden></a></p>
 <p data-if="EMAIL" hidden><a data-cfg="EMAIL" data-href="mailto:{v}" href="#" hidden></a></p>
@@ -211,7 +213,7 @@ def lodging(name_, desc, image, path):
                         "postalCode": "80131", "addressRegion": "NA", "addressCountry": "IT"}}
 
 OSM = ('<iframe class="map" title="%s" loading="lazy" referrerpolicy="no-referrer" '
-       'src="https://www.openstreetmap.org/export/embed.html?bbox=14.2218%%2C40.8605%%2C14.2298%%2C40.8648&amp;layer=mapnik&amp;marker=40.8626%%2C14.2259"></iframe>')
+       'src="https://www.openstreetmap.org/export/embed.html?bbox=14.2235%%2C40.8560%%2C14.2330%%2C40.8645&amp;layer=mapnik"></iframe>')
 
 def faq():
     q = [
@@ -233,7 +235,17 @@ def faq():
      (T("Quali sono gli orari di arrivo e partenza?", "What are the check-in and check-out times?"),
       '<span data-cfg="CHECKIN" data-tpl="Check-in {v}." hidden></span> <span data-cfg="CHECKOUT" data-tpl="Check-out {v}." hidden></span>', "CHECKIN|CHECKOUT"),
      (T("Dove si trovano gli appartamenti?", "Where are the apartments?"),
-      T("In %s, a Napoli, nella zona collinare del Vomero e dell'Arenella." % ADDR, "At %s, Naples, in the hill district of Vomero and Arenella." % ADDR), ""),
+      T("In %s, a Napoli, all'Arenella (Rione Alto), sulla collina del Vomero." % ADDR, "At %s, Naples, in Arenella (Rione Alto), on the Vomero hill." % ADDR), ""),
+     (T("Sono adatti a chi lavora in ospedale?", "Are they suitable for people working at the hospital?"),
+      T("Sì: ogni appartamento ha una camera da letto con scrivania, una cucina dove cucinare e il Wi-Fi nel Blu; il Verde ha anche lavatrice e asciugatrice.",
+        "Yes: each apartment has a bedroom with a desk and a kitchen to cook in; the Blue has Wi-Fi, and the Green also has a washing machine and a dryer."), ""),
+     (T("Quali ospedali ci sono in zona?", "Which hospitals are in the area?"),
+      T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s." % HOSP, "Arenella is a hospital district of Naples: the area includes %s." % HOSP_EN)
+      + ' <span data-cfg="HOSPITAL_DISTANCES" hidden></span>', ""),
+     (T("Posso prenotare per più settimane?", "Can I book for several weeks?"),
+      T("Gli appartamenti sono pensati per soggiorni brevi e medi.", "The apartments are meant for short and medium stays.")
+      + ' <span data-if="EMAIL|WHATSAPP|PHONE|API_BASE" hidden>' + T("Scrivici le date che ti servono e ti rispondiamo.", "Tell us the dates you need and we will reply.") + '</span>'
+      + ' <span data-cfg="MONTHLY_STAYS" hidden></span> <span data-cfg="LONG_STAY_DISCOUNT" hidden></span>', ""),
     ]
     out = ""
     for qq, aa, cond in q:
@@ -266,6 +278,19 @@ def build_index():
 <section id="appartamenti"><div class="wrap"><span class="eyebrow">%(apts)s</span>
 <h2>%(bv)s</h2>
 <div class="cards">%(cards)s</div></div></section>
+<section id="ospedali"><div class="wrap"><span class="eyebrow">%(he)s</span>
+<h2>%(hh)s</h2><p style="max-width:62ch">%(hp)s</p>
+<div class="grid3">
+<div>%(hi1)s<h3>%(ht1)s</h3><p>%(hq1)s</p></div>
+<div>%(hi2)s<h3>%(ht2)s</h3><p>%(hq2)s</p></div>
+<div>%(hi3)s<h3>%(ht3)s</h3><p>%(hq3)s</p></div>
+</div>
+<p class="meta" data-cfg="HOSPITAL_DISTANCES" hidden></p>
+<p class="meta" data-cfg="FLEX_CHECKIN" hidden></p>
+<p class="meta" data-cfg="LONG_STAY_DISCOUNT" hidden></p>
+<p class="meta" data-cfg="RECEIPT_FOR_REIMBURSEMENT" hidden></p>
+<p class="meta" data-cfg="MONTHLY_STAYS" hidden></p>
+</div></section>
 <section class="why"><div class="wrap"><span class="eyebrow">%(why)s</span>
 <h2>%(why2)s</h2>
 <div class="grid3">
@@ -283,12 +308,24 @@ def build_index():
 %(faq)s</div></section>
 ''' % dict(
         hero=img("verde/hero", T("Murale con statua classica e archi nell'Appartamento Verde", "Mural with a classical statue and arches in the Green Apartment"), "100vw", eager=True),
-        eb=T("Vomero · Napoli", "Vomero · Naples"),
-        h1=T("Due appartamenti, un'idea di casa a Napoli", "Two apartments, one idea of home in Naples"),
-        lead=T("Soggiorni brevi nella zona collinare del Vomero, in appartamenti curati nei dettagli, con tutto quello che serve per sentirsi a casa.",
-               "Short stays in Naples' hill district of Vomero, in apartments designed down to the details, with everything you need to feel at home."),
+        eb=T("Arenella · Napoli", "Arenella · Naples"),
+        h1=T("Vicino agli ospedali dell'Arenella, a Napoli", "Close to the hospitals of Arenella, Naples"),
+        lead=T("Due appartamenti per soggiorni brevi e medi, per chi lavora in ospedale o ha un familiare ricoverato. Benvenuti anche i turisti.",
+               "Two apartments for short and medium stays, for those who work at the hospital or have a relative in care. Tourists are welcome too."),
         disc=T("Scopri gli appartamenti", "Discover the apartments"), book=T("Prenota", "Book"),
         apts=T("Gli appartamenti", "The apartments"), bv=T("Blu o Verde?", "Blue or Green?"), cards=cards,
+        he=T("Vicino agli ospedali", "Near the hospitals"), hh=T("Per chi viene in ospedale", "If you are coming to the hospital"),
+        hp=T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s. Gli appartamenti sono pensati per chi ha bisogno di fermarsi qualche giorno o qualche settimana." % HOSP,
+             "Arenella is a hospital district of Naples: the area includes %s. The apartments are meant for those who need to stay a few days or a few weeks." % HOSP_EN),
+        hi1=ico("desk"), ht1=T("Medici e personale sanitario", "Doctors and healthcare staff"),
+        hq1=T("Per turni, trasferte e rotazioni: una camera con scrivania, una cucina dove cucinare, Wi-Fi nel Blu, lavatrice e asciugatrice nel Verde.",
+              "For shifts, assignments and rotations: a bedroom with a desk, a kitchen to cook in, Wi-Fi in the Blue, washing machine and dryer in the Green."),
+        hi2=ico("home"), ht2=T("Familiari di pazienti", "Patients' families"),
+        hq2=T("Una casa vera, al posto di una camera d'albergo, mentre un tuo caro è in ospedale: cucina e spazi per stare insieme. Il Blu ha una camera matrimoniale, il Verde in più due divani letto.",
+              "A real home instead of a hotel room while a loved one is in hospital: a kitchen and room to be together. The Blue has a double bedroom; the Green adds two sofa beds."),
+        hi3=ico("sun"), ht3=T("Turisti", "Tourists"),
+        hq3=T("Se vieni a Napoli in vacanza, la collina è una base residenziale e ben collegata, con appartamenti curati e cucina attrezzata.",
+              "If you are visiting Naples on holiday, the hill is a residential and well-connected base, with carefully styled apartments and a fitted kitchen."),
         why=T("Perché da noi", "Why stay with us"), why2=T("Pochi appartamenti, curati bene", "Few apartments, well looked after"),
         i1=ico("sun"), t1=T("Interni con carattere", "Interiors with character"),
         p1=T("Colori scelti con cura, legno e grandi immagini di statue classiche alle pareti: ogni appartamento ha il suo carattere.",
@@ -297,15 +334,15 @@ def build_index():
         p2=T("Forno, piano a induzione, microonde e macchina per il caffè a capsule in entrambi gli appartamenti.",
              "Oven, induction hob, microwave and capsule coffee machine in both apartments."),
         i3=ico("pin"), t3=T("Sulla collina", "On the hill"),
-        p3=T("Il Vomero è un quartiere residenziale e ben collegato al resto della città.", "Vomero is a residential district, well connected to the rest of the city."),
-        where=T("Dove siamo", "Where we are"), vom=T("Vomero e Arenella", "Vomero and Arenella"),
-        loc=T("Siamo sulla collina di Napoli, tra il Vomero e l'Arenella: quartieri residenziali e ben collegati al resto della città.",
-              "We are on the Naples hill between Vomero and Arenella: residential districts, well connected to the rest of the city."),
-        addr=ADDR, city=CITY, map=OSM % T("Mappa: Via Bernardo Cavallino 155, Napoli", "Map: Via Bernardo Cavallino 155, Naples"),
+        p3=T("L'Arenella è un quartiere residenziale e ben collegato al resto della città.", "Arenella is a residential district, well connected to the rest of the city."),
+        where=T("Dove siamo", "Where we are"), vom=T("Arenella e Vomero", "Arenella and Vomero"),
+        loc=T("Siamo all'Arenella (Rione Alto), sulla collina del Vomero: una zona residenziale e ben collegata al resto della città, dove si trovano diversi ospedali (%s)." % HOSP,
+              "We are in Arenella (Rione Alto), on the Vomero hill: a residential area, well connected to the rest of the city, home to several hospitals (%s)." % HOSP_EN),
+        addr=ADDR, city=CITY, map=OSM % T("Mappa: Via Bernardo Cavallino, Napoli", "Map: Via Bernardo Cavallino, Naples"),
         booking=booking(), faqh=T("Domande frequenti", "Frequently asked questions"), faq=faq())
-    d = T("Due appartamenti per soggiorni brevi a Napoli, nella zona del Vomero: Appartamento Blu e Appartamento Verde, in via Bernardo Cavallino.",
-          "Two apartments for short stays in Naples, in the Vomero area: Blue Apartment and Green Apartment, on via Bernardo Cavallino.")
-    page("index.html", T("Cavallino Apartments · Appartamenti per brevi soggiorni al Vomero, Napoli", "Cavallino Apartments · Short-stay apartments in Vomero, Naples"),
+    d = T("Resta vicino agli ospedali dell'Arenella, a Napoli: due appartamenti per soggiorni brevi e medi, per personale sanitario, familiari di pazienti e turisti. Via Bernardo Cavallino 115/D.",
+          "Stay close to the hospitals in the Arenella area of Naples: two apartments for short and medium stays, for healthcare staff, patients' families and tourists. Via Bernardo Cavallino 115/D.")
+    page("index.html", T("Cavallino Apartments · Appartamenti vicino agli ospedali, Arenella, Napoli", "Cavallino Apartments · Apartments near the hospitals, Arenella, Naples"),
          d, "img/verde/hero-1800.webp", body, lodging(NAME, d, "img/verde/hero-1800.webp", "index.html" if lang == "it" else "en/index.html"))
 
 def build_apt(a):
@@ -344,9 +381,9 @@ def build_apt(a):
            rooms=rooms, am=T("Dotazioni", "Amenities"), find=T("Cosa trovi", "What you will find"), amen=amen, booking=booking(a),
            oth=T("Vuoi vedere anche l'altro?", "Want to see the other one?"), ocls="sage" if other == "verde" else "dark",
            oslug=APT[other]["slug"], oname=aname(other))
-    desc = T("%s a Napoli, Vomero: " % nm, "%s in Naples, Vomero: " % nm) + T(*d["tagline"])
+    desc = T("%s all'Arenella, Napoli, vicino agli ospedali: " % nm, "%s in Arenella, Naples, close to the hospitals: " % nm) + T(*d["tagline"])
     path = (d["slug"] + ".html") if lang == "it" else "en/%s.html" % d["slug"]
-    page(d["slug"] + ".html", "%s · %s · %s" % (nm, NAME, T("Vomero, Napoli", "Vomero, Naples")), desc, "img/%s/hero-1800.webp" % a, body,
+    page(d["slug"] + ".html", "%s · %s · %s" % (nm, NAME, T("Arenella, Napoli", "Arenella, Naples")), desc, "img/%s/hero-1800.webp" % a, body,
          lodging("%s – %s" % (NAME, nm), desc, "img/%s/hero-1800.webp" % a, path))
 
 def owner_block():
