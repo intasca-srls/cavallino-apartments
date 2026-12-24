@@ -136,8 +136,8 @@ APT = {
               "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and a small balcony."),
   "intro": ("Una zona giorno aperta con cucina a vista, una camera matrimoniale e un piccolo balcone con tavolino. I toni sono quelli del mare e della sabbia, con dettagli senape e grandi immagini di statue classiche sulle pareti.",
             "An open living area with kitchen, a double bedroom and a small balcony with a bistro table. The tones are sea and sand, with mustard details and large images of classical statues on the walls."),
-  "work": ("Camera matrimoniale con scrivania, Wi-Fi e una cucina dove prepararti i pasti. Gli ospedali dell'Arenella sono vicini: qui sotto i tempi indicativi dalla via.",
-           "A double bedroom with a desk, Wi-Fi and a kitchen to prepare your own meals. The Arenella hospitals are close: approximate times from the street below."),
+  "work": ("Camera matrimoniale con scrivania, Wi-Fi e una cucina dove prepararti i pasti. Cardarelli, Policlinico e Pascale sono a pochi minuti: qui sotto i tempi indicativi dalla via.",
+           "A double bedroom with a desk, Wi-Fi and a kitchen to prepare your own meals. Cardarelli, Policlinico and Pascale are a few minutes away: approximate times from the street below."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("hob","Cucina a vista","Open kitchen"),("shower","Bagno con doccia","Bathroom with shower"),
             ("ac","Aria condizionata","Air conditioning"),("balcony","Balcone","Balcony"),("wifi","Wi-Fi","Wi-Fi")],
   "rooms": [
@@ -165,8 +165,8 @@ APT = {
               "Sage green, grey and wood. More space, two sofa beds and a large mural with arches and a classical statue."),
   "intro": ("Open space con cucina moderna e divano letto, una seconda stanza indipendente con un altro divano letto e una camera matrimoniale. Verde salvia, grigio e legno, con un grande murale di statua classica e archi.",
             "An open-plan living area with a modern kitchen and sofa bed, a separate second room with another sofa bed, and a double bedroom. Sage green, grey and wood, with a large mural of a classical statue and arches."),
-  "work": ("Camera matrimoniale con scrivania, una cucina dove prepararti i pasti, lavatrice e asciugatrice per i turni lunghi. Gli ospedali dell'Arenella sono vicini: qui sotto i tempi indicativi dalla via.",
-           "A double bedroom with a desk, a kitchen to prepare your own meals, and a washer and dryer for long shifts. The Arenella hospitals are close: approximate times from the street below."),
+  "work": ("Camera matrimoniale con scrivania, una cucina dove prepararti i pasti, lavatrice e asciugatrice per i turni lunghi. Cardarelli, Policlinico e Pascale sono a pochi minuti: qui sotto i tempi indicativi dalla via.",
+           "A double bedroom with a desk, a kitchen to prepare your own meals, and a washer and dryer for long shifts. Cardarelli, Policlinico and Pascale are a few minutes away: approximate times from the street below."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("sofa","Due divani letto","Two sofa beds"),("hob","Cucina open space","Open-plan kitchen"),
             ("shower","Bagno con doccia","Bathroom with shower"),("washer","Lavatrice e asciugatrice","Washer and dryer"),("ac","Aria condizionata","Air conditioning")],
   "rooms": [
@@ -411,7 +411,7 @@ def build_index():
 ''' % dict(
         hero=img("verde/hero-crop", alt("verde/hero-crop"), "100vw", eager=True, extra='class="pos-home"'),
         eb=T("Arenella · Napoli", "Arenella · Naples"),
-        h1=T("Appartamenti a due passi dagli ospedali dell'Arenella", "Apartments a short walk from the Arenella hospitals"),
+        h1=T("Appartamenti a due passi da Cardarelli, Policlinico e Pascale", "Apartments a short walk from Cardarelli, Policlinico and Pascale hospitals"),
         lead=T("Per chi lavora in ospedale o ha un familiare ricoverato: due appartamenti curati, con cucina, per soggiorni di giorni, settimane o mesi. Benvenuti anche i turisti.",
                "For those who work at the hospital or have a relative in care: two well-kept apartments with a kitchen, for stays of days, weeks or months. Tourists are welcome too."),
         disc=T("Scopri gli appartamenti", "Discover the apartments"), hosp=T("Vicino agli ospedali", "Near the hospitals"),
