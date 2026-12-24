@@ -50,3 +50,7 @@ Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte
 - Nome del titolare e informativa privacy/cookie: far rivedere da un consulente prima di andare online (testo di impostazione standard, tempi di conservazione non quantificati).
 - Foto: alt generici per stanza (non descrivono la singola inquadratura); se serve, rifinirli.
 - Hosting da scegliere (sito statico: qualsiasi hosting va bene; il box prenotazione con API richiede CORS dal dominio del sito sul backend).
+
+## Da verificare (24/12)
+- Tempi in "Come muoversi" (metro, autobus, auto): calcolati sulle mappe, non provati sul posto.
+- Navetta su richiesta, a pagamento: mete scritte sul sito aeroporto, stazione centrale, porto; prezzo da comunicare all'ospite.
