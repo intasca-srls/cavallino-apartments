@@ -1,0 +1,118 @@
+(function(){
+  "use strict";
+  var C=window.CONFIG||{}, box=document.getElementById("prenota");
+  var lang=(document.documentElement.lang||"it")==="it"?"it":"en";
+  var T={
+    it:{blu:"Appartamento Blu",verde:"Appartamento Verde",
+      dates:"Controlla le date: l'uscita deve essere dopo l'arrivo e l'arrivo non può essere nel passato.",
+      guests:"Indica il numero di ospiti.",maxg:"Per questo alloggio il massimo è di {n} ospiti.",name:"Inserisci il tuo nome.",
+      mail:"Inserisci un indirizzo email valido.",checking:"Verifico la disponibilità…",
+      ok:"Disponibile per queste date. Totale: {t}.",ko:"Non disponibile per queste date. Prova con altre date o l'altro appartamento.",
+      err:"Al momento non riesco a completare l'operazione. Riprova tra poco.",going:"Ti porto al pagamento sicuro…",
+      sub:"Richiesta di disponibilità – {a}",
+      body:"Buongiorno,\nvorrei informazioni su: {a}\nArrivo: {d}\nPartenza: {p}\nOspiti: {g}\nNome: {n}\nTelefono: {t}\nEmail: {e}\n\n{m}\n"},
+    en:{blu:"Blue Apartment",verde:"Green Apartment",
+      dates:"Please check your dates: check-out must be after check-in, and check-in cannot be in the past.",
+      guests:"Please enter the number of guests.",maxg:"The maximum for this apartment is {n} guests.",name:"Please enter your name.",
+      mail:"Please enter a valid email address.",checking:"Checking availability…",
+      ok:"Available for these dates. Total: {t}.",ko:"Not available for these dates. Try different dates or the other apartment.",
+      err:"We could not complete the request right now. Please try again shortly.",going:"Taking you to secure payment…",
+      sub:"Availability request – {a}",
+      body:"Hello,\nI would like information about: {a}\nCheck-in: {d}\nCheck-out: {p}\nGuests: {g}\nName: {n}\nPhone: {t}\nEmail: {e}\n\n{m}\n"}
+  }[lang];
+  var api=(C.API_BASE||"").replace(/\/+$/,"");
+  var hasMail=!!(C.EMAIL&&C.EMAIL.trim()), waNum=(C.WHATSAPP||"").replace(/\D/g,""), hasWa=!!waNum;
+  // Nessun canale disponibile: nasconde tutto, nulla di rotto
+  if(!api&&!hasMail&&!hasWa){
+    if(box)box.hidden=true;
+    document.querySelectorAll("[data-needs-booking]").forEach(function(e){e.hidden=true});
+    return;
+  }
+  if(!box) return;
+  box.hidden=false;
+  var f=box.querySelector("form"), $=function(n){return f.elements[n]};
+  var msg=box.querySelector(".bmsg"), guestData=box.querySelectorAll(".guestdata"), msgData=box.querySelectorAll(".msgdata");
+  var bCheck=box.querySelector('[data-act="check"]'), bPay=box.querySelector('[data-act="pay"]'),
+      bMail=box.querySelector('[data-act="mail"]'), bWa=box.querySelector('[data-act="wa"]');
+  function show(el,on){el.hidden=!on}
+  function say(t,err){msg.textContent=t;msg.className="bmsg"+(err?" err":"");msg.hidden=!t}
+  var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+  var today=iso(new Date());
+  $("dal").min=today;$("al").min=today;
+  $("dal").addEventListener("change",function(){
+    if($("dal").value){var d=new Date($("dal").value+"T12:00:00");d.setDate(d.getDate()+1);$("al").min=iso(d);
+      if($("al").value&&$("al").value<=$("dal").value)$("al").value=""}
+  });
+  function maxFor(){var m=(C.MAX_GUESTS||{})[$("alloggio").value];return m?parseInt(m,10):0}
+  function syncMax(){var m=maxFor();if(m)$("ospiti").max=m;else $("ospiti").removeAttribute("max")}
+  $("alloggio").addEventListener("change",function(){syncMax();reset()});
+  syncMax();
+
+  // modalità
+  show(bCheck,!!api);show(bPay,false);
+  guestData.forEach(function(e){show(e,!api)});
+  msgData.forEach(function(e){show(e,!api)});
+  show(bMail,!api&&hasMail);show(bWa,!api&&hasWa);
+  function reset(){if(api){show(bPay,false);show(bCheck,true);guestData.forEach(function(e){show(e,false)})}say("")}
+  ["dal","al","ospiti"].forEach(function(n){$(n).addEventListener("change",reset)});
+
+  function valid(needName){
+    var d=$("dal").value,a=$("al").value;
+    if(!d||!a||d<today||a<=d){say(T.dates,true);return false}
+    var g=parseInt($("ospiti").value,10);
+    if(!g||g<1){say(T.guests,true);return false}
+    var m=maxFor();if(m&&g>m){say(T.maxg.replace("{n}",m),true);return false}
+    if(needName){
+      if(!$("nome").value.trim()){say(T.name,true);return false}
+      var em=$("email").value.trim();
+      if(api&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say(T.mail,true);return false}
+    }
+    return true;
+  }
+  function q(){return "alloggio="+encodeURIComponent($("alloggio").value)+"&dal="+$("dal").value+"&al="+$("al").value+"&ospiti="+$("ospiti").value}
+
+  bCheck.addEventListener("click",function(){
+    if(!valid(false))return;
+    say(T.checking);
+    fetch(api+"/disponibilita?"+q(),{headers:{Accept:"application/json"}})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){
+        if(j&&j.disponibile){
+          var t=(j.totale!==undefined&&j.totale!==null)?new Intl.NumberFormat(lang==="it"?"it-IT":"en-GB",{style:"currency",currency:j.valuta||"EUR"}).format(j.totale):"";
+          say(t?T.ok.replace("{t}",t):T.ok.replace(" Total: {t}.",""));
+          guestData.forEach(function(e){show(e,true)});show(bPay,true);show(bCheck,false);
+        }else say(T.ko,true);
+      }).catch(function(){say(T.err,true)});
+  });
+  f.addEventListener("submit",function(e){e.preventDefault();if(api&&!bPay.hidden)pay()});
+  function pay(){
+    if(!valid(true))return;
+    say(T.going);
+    var body={alloggio:$("alloggio").value,dal:$("dal").value,al:$("al").value,ospiti:parseInt($("ospiti").value,10),
+      nome:$("nome").value.trim(),email:$("email").value.trim(),telefono:$("telefono").value.trim(),lingua:lang};
+    fetch(api+"/prenota",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){
+        if(j&&typeof j.checkoutUrl==="string"&&/^https:\/\//.test(j.checkoutUrl))window.location.href=j.checkoutUrl;
+        else throw 0;
+      }).catch(function(){say(T.err,true)});
+  }
+  bPay.addEventListener("click",pay);
+
+  function text(){
+    var a=T[$("alloggio").value];
+    return {s:T.sub.replace("{a}",a),b:T.body.replace("{a}",a).replace("{d}",$("dal").value).replace("{p}",$("al").value)
+      .replace("{g}",$("ospiti").value).replace("{n}",$("nome").value.trim()).replace("{t}",$("telefono").value.trim())
+      .replace("{e}",$("email").value.trim()).replace("{m}",$("messaggio").value.trim())};
+  }
+  bMail.addEventListener("click",function(){
+    if(!valid(true))return;var t=text();
+    window.location.href="mailto:"+C.EMAIL.trim()+"?subject="+encodeURIComponent(t.s)+"&body="+encodeURIComponent(t.b);
+  });
+  bWa.addEventListener("click",function(){
+    if(!valid(true))return;var t=text();
+    window.open("https://wa.me/"+waNum+"?text="+encodeURIComponent(t.b),"_blank","noopener");
+  });
+  // preselezione da query (?alloggio=blu)
+  var m=/[?&]alloggio=(blu|verde)/.exec(location.search);if(m&&!box.dataset.apt)$("alloggio").value=m[1];
+})();
