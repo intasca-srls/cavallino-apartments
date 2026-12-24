@@ -325,3 +325,7 @@ footer .f-brand small{display:block;color:#bdb6a6;font-size:.88rem}
 footer .f-bottom{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#bdb6a6}
 footer .f-bottom p{margin:0;display:flex;gap:1.2rem;flex-wrap:wrap}
 #dintorni .prose.strong{margin-top:var(--s4)}
+.shuttle{display:flex;gap:1rem;align-items:center;margin-top:var(--s4);background:var(--mustard-l);color:var(--ink);border-radius:var(--radius);padding:1.1rem 1.4rem;box-shadow:var(--shadow-s)}
+.shuttle .ico{width:40px;height:40px;stroke:var(--blue-d);flex:none}
+.band .shuttle h3{color:var(--blue-d);font-size:1.2rem;margin:0 0 .15rem}
+.shuttle p{margin:0}

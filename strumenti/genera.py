@@ -20,6 +20,7 @@ PUB = {"blu": "bilocale", "verde": "trilocale"}
 def T(it, en): return it if lang == "it" else en
 
 ICONS = {
+ "van":'<path d="M3 17V8a2 2 0 0 1 2-2h10l5 5v6h-2M3 17h2M9 17h6M15 6v5h5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
  "metro":'<circle cx="12" cy="12" r="9"/><path d="M7.5 16V8l4.5 5 4.5-5v8"/>',
  "bus":'<rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 10h16M7 18v3M17 18v3M8 6h8"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>',
  "wifi":'<path d="M2 9a15 15 0 0120 0M5 12.5a10.5 10.5 0 0114 0M8.5 16a5.5 5.5 0 017 0"/><circle cx="12" cy="19.5" r=".8"/>',
@@ -352,12 +353,17 @@ def move_grid():
         (("Aeroporto di Capodichino", "Capodichino airport"), ("circa 15 min", "about 15 min"))],
         ("Tempi senza traffico: nelle ore di punta servono di più.", "Times without traffic: allow longer at rush hour."))
     h = ('<div class="move-card"><h3>%s%s</h3>%s</div>' % (ico("cross"), T("Ospedali in zona", "Hospitals nearby"), hosp_box()))
-    return '<div class="move-grid">%s%s%s%s</div>' % (m, b, c, h)
+    s = ('<div class="shuttle">%s<div><h3>%s</h3><p>%s</p></div></div>'
+         % (ico("van"), T("Navetta su richiesta", "Shuttle on request"),
+            T("Ti veniamo a prendere e ti riaccompagniamo: aeroporto di Capodichino, stazione centrale o porto. Chiedila quando prenoti.",
+              "We can pick you up and take you back: Capodichino airport, the central station or the port. Ask for it when you book.")))
+    return '%s<div class="move-grid">%s%s%s%s</div>' % (s, m, b, c, h)
 
 def near_list():
     li = [("metro", ("Metro Linea 1 Rione Alto: 10–15 min a piedi", "Metro Line 1 Rione Alto: 10–15 min walk")),
           ("bus", ("Autobus 139 e 150 in Via Cavallino", "Buses 139 and 150 on Via Cavallino")),
-          ("car", ("Stazione centrale circa 12 min, aeroporto circa 15 min in auto", "Central station about 12 min, airport about 15 min by car"))]
+          ("car", ("Stazione centrale circa 12 min, aeroporto circa 15 min in auto", "Central station about 12 min, airport about 15 min by car")),
+          ("van", ("Navetta su richiesta da e per aeroporto, stazione e porto", "Shuttle on request to and from the airport, station and port"))]
     return ('<ul class="near">%s</ul><p class="more"><a href="index.html#dintorni">%s</a></p>'
             % ("".join('<li>%s<span>%s</span></li>' % (ico(i), T(*t)) for i, t in li), T("Tutti i tempi per muoversi", "All travel times")))
 
@@ -392,6 +398,9 @@ def faq():
      (T("Quanto dista l'aeroporto? E la stazione?", "How far is the airport? And the station?"),
       T("In auto o in taxi, senza traffico, l'aeroporto di Capodichino è a circa 15 minuti e la stazione Napoli Centrale a circa 12. In metropolitana la stazione centrale si raggiunge con la Linea 1 fino a Garibaldi.",
         "By car or taxi, without traffic, Capodichino airport is about 15 minutes away and Napoli Centrale station about 12. By metro, take Line 1 to Garibaldi for the central station."), ""),
+     (T("C'è una navetta?", "Is there a shuttle?"),
+      T("Sì, su richiesta: ti veniamo a prendere e ti riaccompagniamo all'aeroporto, alla stazione centrale o al porto. Chiedila quando prenoti.",
+        "Yes, on request: we can pick you up and take you back to the airport, the central station or the port. Ask for it when you book."), ""),
      (T("Si può lavorare da remoto?", "Can I work remotely?"),
       T("Sì: ogni appartamento ha una camera con scrivania. Il Bilocale ha il Wi-Fi.",
         "Yes: each apartment has a bedroom with a desk. The One-Bedroom has Wi-Fi."), ""),
