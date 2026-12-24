@@ -40,8 +40,32 @@
 <section class="hero hero-apt verde">
 <div class="hero-img"><img src="img/verde/hero-crop-800.webp" srcset="img/verde/hero-crop-800.webp 800w, img/verde/hero-crop-1800.webp 1800w" sizes="100vw" width="800" height="342" alt="Murale con statua classica e archi nel Trilocale" fetchpriority="high" class="pos-verde"></div>
 <div class="wrap"><span class="eyebrow on-dark">Cavallino Apartments · Napoli</span><h1>Il Trilocale</h1><p class="lead">Verde salvia, grigio e legno. Più spazio, due divani letto e un grande murale con archi e statua classica.</p>
-<p class="cta"><a class="btn" href="#galleria">Guarda le foto</a><a class="btn ghost" href="#prenota" data-needs-booking>Prenota</a></p></div></section>
+<p class="cta"><a class="btn" href="#galleria">Guarda le foto</a><a class="btn ghost" href="#prenota">Prenota</a></p></div></section>
 <div class="facts"><div class="wrap"><ul class="chips big"><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg><span>Camera matrimoniale</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sofa"/></svg><span>Due divani letto</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hob"/></svg><span>Cucina open space</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg><span>Bagno con doccia</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-washer"/></svg><span>Lavatrice e asciugatrice</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ac"/></svg><span>Aria condizionata</span></li></ul></div></div>
+<section class="booking" id="prenota" hidden><div class="wrap">
+<span class="eyebrow on-dark">Prenota</span>
+<h2>Scegli le date</h2>
+<div class="bbox"><form novalidate>
+<div class="bgrid">
+<div class="full"><label for="b-alloggio">Appartamento</label><select id="b-alloggio" name="alloggio"><option value="bilocale">Il Bilocale</option><option value="trilocale" selected>Il Trilocale</option></select></div><div class="full"><span class="lbl" id="b-cal-l">Date del soggiorno</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
+<div><label for="b-dal">Arrivo</label><input type="date" id="b-dal" name="dal" required></div>
+<div><label for="b-al">Partenza</label><input type="date" id="b-al" name="al" required></div>
+<div class="full"><label for="b-ospiti">Ospiti</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
+<div class="guestdata"><label for="b-nome">Nome e cognome</label><input id="b-nome" name="nome" autocomplete="name"></div>
+<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
+<div class="guestdata full"><label for="b-tel">Telefono</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
+<div class="msgdata full"><label for="b-msg">Messaggio (facoltativo)</label><textarea id="b-msg" name="messaggio"></textarea></div>
+</div>
+<p class="bmsg" role="status" aria-live="polite" hidden></p>
+<div class="bact">
+<button class="btn" type="button" data-act="check">Verifica disponibilità</button>
+<button class="btn" type="button" data-act="pay" hidden>Prenota e paga</button>
+<button class="btn dark" type="button" data-act="mail" hidden>Invia richiesta via email</button>
+<button class="btn sage" type="button" data-act="wa" hidden>Scrivi su WhatsApp</button>
+</div>
+<p class="note">I dati inseriti servono solo a rispondere alla tua richiesta. Vedi la <a href="privacy.html">informativa privacy</a>.</p>
+</form></div></div></section>
+
 <section class="gallery-top" id="galleria"><div class="wrap"><div class="mosaic"><a href="img/verde/soggiorno-1-1800.webp" data-lbopen class="m0"><img src="img/verde/soggiorno-1-800.webp" srcset="img/verde/soggiorno-1-800.webp 800w, img/verde/soggiorno-1-1800.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" width="800" height="450" alt="Cucina scura con separé in listelli di legno" loading="lazy" decoding="async"></a><a href="img/verde/soggiorno-4-1800.webp" data-lbopen class="m1"><img src="img/verde/soggiorno-4-800.webp" srcset="img/verde/soggiorno-4-800.webp 800w, img/verde/soggiorno-4-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Parete verde con TV e consolle" loading="lazy" decoding="async"></a><a href="img/verde/camera-1-1800.webp" data-lbopen class="m2"><img src="img/verde/camera-1-800.webp" srcset="img/verde/camera-1-800.webp 800w, img/verde/camera-1-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Letto matrimoniale con panca imbottita grigia e poltrona intrecciata color oliva" loading="lazy" decoding="async"></a><a href="img/verde/seconda-stanza-2-1800.webp" data-lbopen class="m3"><img src="img/verde/seconda-stanza-2-800.webp" srcset="img/verde/seconda-stanza-2-800.webp 800w, img/verde/seconda-stanza-2-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Seconda stanza con finestra e divano" loading="lazy" decoding="async"></a><a href="img/verde/bagno-3-1800.webp" data-lbopen class="m4"><img src="img/verde/bagno-3-800.webp" srcset="img/verde/bagno-3-800.webp 800w, img/verde/bagno-3-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Termoarredo e doccia in vetro" loading="lazy" decoding="async"></a>
 <button class="show-all" type="button" data-lbopen=""><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg>Mostra tutte le foto (19)</button></div></div></section>
 <section class="apt-body"><div class="wrap apt-layout"><div class="apt-main">
@@ -86,30 +110,6 @@
 <p class="meta" data-cfg="CHECKIN" data-tpl="Check-in {v}" hidden></p>
 <p class="meta" data-cfg="CHECKOUT" data-tpl="Check-out {v}" hidden></p>
 <a class="btn block" href="#prenota">Prenota</a></aside></div></section>
-<section class="booking" id="prenota" hidden><div class="wrap">
-<span class="eyebrow on-dark">Prenota</span>
-<h2>Scegli le date</h2>
-<div class="bbox"><form novalidate>
-<div class="bgrid">
-<div class="full"><label for="b-alloggio">Appartamento</label><select id="b-alloggio" name="alloggio"><option value="bilocale">Il Bilocale</option><option value="trilocale" selected>Il Trilocale</option></select></div><div class="full"><span class="lbl" id="b-cal-l">Date del soggiorno</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
-<div><label for="b-dal">Arrivo</label><input type="date" id="b-dal" name="dal" required></div>
-<div><label for="b-al">Partenza</label><input type="date" id="b-al" name="al" required></div>
-<div class="full"><label for="b-ospiti">Ospiti</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
-<div class="guestdata"><label for="b-nome">Nome e cognome</label><input id="b-nome" name="nome" autocomplete="name"></div>
-<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
-<div class="guestdata full"><label for="b-tel">Telefono</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
-<div class="msgdata full"><label for="b-msg">Messaggio (facoltativo)</label><textarea id="b-msg" name="messaggio"></textarea></div>
-</div>
-<p class="bmsg" role="status" aria-live="polite" hidden></p>
-<div class="bact">
-<button class="btn" type="button" data-act="check">Verifica disponibilità</button>
-<button class="btn" type="button" data-act="pay" hidden>Prenota e paga</button>
-<button class="btn dark" type="button" data-act="mail" hidden>Invia richiesta via email</button>
-<button class="btn sage" type="button" data-act="wa" hidden>Scrivi su WhatsApp</button>
-</div>
-<p class="note">I dati inseriti servono solo a rispondere alla tua richiesta. Vedi la <a href="privacy.html">informativa privacy</a>.</p>
-</form></div></div></section>
-
 <section class="other"><div class="wrap"><h2>Vuoi vedere anche l'altro?</h2>
 <p><a class="btn dark" href="bilocale.html">Il Bilocale</a></p></div></section>
 <div class="cta-bar" data-needs-booking><div><strong>Il Trilocale</strong><span data-cfg="PRICES.trilocale" data-tpl="Da {v} € a notte" hidden></span></div><a class="btn" href="#prenota">Prenota</a></div>

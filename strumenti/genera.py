@@ -377,7 +377,8 @@ def build_index():
 <div class="wrap"><span class="eyebrow on-dark">%(eb)s</span>
 <h1>%(h1)s</h1>
 <p class="lead">%(lead)s</p>
-<p class="cta"><a class="btn" href="#appartamenti">%(disc)s</a><a class="btn ghost" href="#ospedali">%(hosp)s</a></p></div></section>
+<p class="cta"><a class="btn" href="#prenota">%(bk)s</a><a class="btn ghost" href="#appartamenti">%(disc)s</a></p></div></section>
+%(booking)s
 <section id="appartamenti"><div class="wrap"><span class="eyebrow">%(apts)s</span>
 <h2>%(bv)s</h2>
 <div class="cards">%(cards)s</div></div></section>
@@ -405,7 +406,6 @@ def build_index():
 <address>%(addr)s<br>80131 %(city)s</address>
 <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Bernardo+Cavallino+115%%2FD%%2C+80131+Napoli" rel="noopener" target="_blank">%(osm)s</a></p></div>
 %(map)s</div></section>
-%(booking)s
 <section id="faq"><div class="wrap narrow"><span class="eyebrow">FAQ</span><h2>%(faqh)s</h2>
 %(faq)s</div></section>
 ''' % dict(
@@ -440,7 +440,7 @@ def build_index():
               "We are in Arenella (Rione Alto), on the Vomero hill: a residential area home to several hospitals (%s)." % HOSP_EN),
         osm=T("Apri in Google Maps", "Open in Google Maps"),
         addr=ADDR, city=CITY, map=OSM % T("Mappa: Via Bernardo Cavallino, Napoli", "Map: Via Bernardo Cavallino, Naples"),
-        booking=booking(), faqh=T("Domande frequenti", "Frequently asked questions"), faq=faq())
+        booking=booking(), bk=T("Scegli le date", "Choose your dates"), faqh=T("Domande frequenti", "Frequently asked questions"), faq=faq())
     d = T("Appartamenti all'Arenella, a Napoli, vicino a Cardarelli, Policlinico Federico II, Monaldi, CTO e Pascale: per personale sanitario, familiari di pazienti e turisti. Via Bernardo Cavallino 115/D.",
           "Apartments in Arenella, Naples, close to Cardarelli, Policlinico Federico II, Monaldi, CTO and Pascale hospitals: for healthcare staff, patients' families and tourists. Via Bernardo Cavallino 115/D.")
     page("index.html", T("Cavallino Apartments · Appartamenti vicino agli ospedali, Arenella, Napoli", "Cavallino Apartments · Apartments near the hospitals, Arenella, Naples"),
@@ -471,8 +471,9 @@ def build_apt(a):
     body = '''<section class="hero hero-apt %(a)s">
 <div class="hero-img">%(hero)s</div>
 <div class="wrap"><span class="eyebrow on-dark">%(brand)s · %(city)s</span><h1>%(nm)s</h1><p class="lead">%(tag)s</p>
-<p class="cta"><a class="btn" href="#galleria">%(photos)s</a><a class="btn ghost" href="#prenota" data-needs-booking>%(book)s</a></p></div></section>
+<p class="cta"><a class="btn" href="#galleria">%(photos)s</a><a class="btn ghost" href="#prenota">%(book)s</a></p></div></section>
 <div class="facts"><div class="wrap"><ul class="chips big">%(chips)s</ul></div></div>
+%(booking)s
 <section class="gallery-top" id="galleria"><div class="wrap"><div class="mosaic">%(mos)s
 <button class="show-all" type="button" data-lbopen="">%(grid)s%(showall)s (%(total)d)</button></div></div></section>
 <section class="apt-body"><div class="wrap apt-layout"><div class="apt-main">
@@ -491,7 +492,6 @@ def build_apt(a):
 <p class="meta" data-cfg="CHECKIN" data-tpl="Check-in {v}" hidden></p>
 <p class="meta" data-cfg="CHECKOUT" data-tpl="Check-out {v}" hidden></p>
 <a class="btn block" href="#prenota">%(book)s</a></aside></div></section>
-%(booking)s
 <section class="other"><div class="wrap"><h2>%(oth)s</h2>
 <p><a class="btn %(ocls)s" href="%(oslug)s.html">%(oname)s</a></p></div></section>
 <div class="cta-bar" data-needs-booking><div><strong>%(nm)s</strong><span data-cfg="PRICES.%(pa)s" data-tpl="%(pr)s" hidden></span></div><a class="btn" href="#prenota">%(book)s</a></div>

@@ -22,14 +22,15 @@
   }[lang];
   var api=(C.API_BASE||"").replace(/\/+$/,"");
   var hasMail=!!(C.EMAIL&&C.EMAIL.trim()), waNum=(C.WHATSAPP||"").replace(/\D/g,""), hasWa=!!waNum;
-  // Nessun canale disponibile: nasconde tutto, nulla di rotto
-  if(!api&&!hasMail&&!hasWa){
-    if(box)box.hidden=true;
-    document.querySelectorAll("[data-needs-booking]").forEach(function(e){e.hidden=true});
-    return;
-  }
   if(!box) return;
   box.hidden=false;
+  // Nessun canale ancora configurato: restano calendario, appartamento e ospiti; i pulsanti d'invio arrivano col primo canale
+  if(!api&&!hasMail&&!hasWa){
+    box.querySelectorAll(".guestdata,.msgdata,.bact,.note,.bmsg").forEach(function(e){e.hidden=true});
+    var ms=/[?&]alloggio=(bilocale|trilocale)/.exec(location.search),sel=box.querySelector("select");
+    if(ms&&sel&&!box.dataset.apt)sel.value=ms[1];
+    return;
+  }
   var f=box.querySelector("form"), $=function(n){return f.elements[n]};
   var msg=box.querySelector(".bmsg"), guestData=box.querySelectorAll(".guestdata"), msgData=box.querySelectorAll(".msgdata");
   var bCheck=box.querySelector('[data-act="check"]'), bPay=box.querySelector('[data-act="pay"]'),

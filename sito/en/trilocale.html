@@ -40,8 +40,32 @@
 <section class="hero hero-apt verde">
 <div class="hero-img"><img src="../img/verde/hero-crop-800.webp" srcset="../img/verde/hero-crop-800.webp 800w, ../img/verde/hero-crop-1800.webp 1800w" sizes="100vw" width="800" height="342" alt="Mural with a classical statue and arches in the Large Apartment" fetchpriority="high" class="pos-verde"></div>
 <div class="wrap"><span class="eyebrow on-dark">Cavallino Apartments · Naples</span><h1>The Large Apartment</h1><p class="lead">Sage green, grey and wood. More space, two sofa beds and a large mural with arches and a classical statue.</p>
-<p class="cta"><a class="btn" href="#galleria">See the photos</a><a class="btn ghost" href="#prenota" data-needs-booking>Book</a></p></div></section>
+<p class="cta"><a class="btn" href="#galleria">See the photos</a><a class="btn ghost" href="#prenota">Book</a></p></div></section>
 <div class="facts"><div class="wrap"><ul class="chips big"><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg><span>Double bedroom</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sofa"/></svg><span>Two sofa beds</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-hob"/></svg><span>Open-plan kitchen</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg><span>Bathroom with shower</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-washer"/></svg><span>Washer and dryer</span></li><li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ac"/></svg><span>Air conditioning</span></li></ul></div></div>
+<section class="booking" id="prenota" hidden><div class="wrap">
+<span class="eyebrow on-dark">Book</span>
+<h2>Choose your dates</h2>
+<div class="bbox"><form novalidate>
+<div class="bgrid">
+<div class="full"><label for="b-alloggio">Apartment</label><select id="b-alloggio" name="alloggio"><option value="bilocale">The One-Bedroom</option><option value="trilocale" selected>The Large Apartment</option></select></div><div class="full"><span class="lbl" id="b-cal-l">Dates of your stay</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
+<div><label for="b-dal">Check-in</label><input type="date" id="b-dal" name="dal" required></div>
+<div><label for="b-al">Check-out</label><input type="date" id="b-al" name="al" required></div>
+<div class="full"><label for="b-ospiti">Guests</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
+<div class="guestdata"><label for="b-nome">Full name</label><input id="b-nome" name="nome" autocomplete="name"></div>
+<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
+<div class="guestdata full"><label for="b-tel">Phone</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
+<div class="msgdata full"><label for="b-msg">Message (optional)</label><textarea id="b-msg" name="messaggio"></textarea></div>
+</div>
+<p class="bmsg" role="status" aria-live="polite" hidden></p>
+<div class="bact">
+<button class="btn" type="button" data-act="check">Check availability</button>
+<button class="btn" type="button" data-act="pay" hidden>Book and pay</button>
+<button class="btn dark" type="button" data-act="mail" hidden>Send request by email</button>
+<button class="btn sage" type="button" data-act="wa" hidden>Message on WhatsApp</button>
+</div>
+<p class="note">The details you enter are used only to answer your request. See the <a href="privacy.html">privacy notice</a>.</p>
+</form></div></div></section>
+
 <section class="gallery-top" id="galleria"><div class="wrap"><div class="mosaic"><a href="../img/verde/soggiorno-1-1800.webp" data-lbopen class="m0"><img src="../img/verde/soggiorno-1-800.webp" srcset="../img/verde/soggiorno-1-800.webp 800w, ../img/verde/soggiorno-1-1800.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" width="800" height="450" alt="Dark kitchen with a wood-slat divider" loading="lazy" decoding="async"></a><a href="../img/verde/soggiorno-4-1800.webp" data-lbopen class="m1"><img src="../img/verde/soggiorno-4-800.webp" srcset="../img/verde/soggiorno-4-800.webp 800w, ../img/verde/soggiorno-4-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Green feature wall with TV and console" loading="lazy" decoding="async"></a><a href="../img/verde/camera-1-1800.webp" data-lbopen class="m2"><img src="../img/verde/camera-1-800.webp" srcset="../img/verde/camera-1-800.webp 800w, ../img/verde/camera-1-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Double bed with a grey upholstered bench and an olive woven armchair" loading="lazy" decoding="async"></a><a href="../img/verde/seconda-stanza-2-1800.webp" data-lbopen class="m3"><img src="../img/verde/seconda-stanza-2-800.webp" srcset="../img/verde/seconda-stanza-2-800.webp 800w, ../img/verde/seconda-stanza-2-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Second room with a window and a sofa" loading="lazy" decoding="async"></a><a href="../img/verde/bagno-3-1800.webp" data-lbopen class="m4"><img src="../img/verde/bagno-3-800.webp" srcset="../img/verde/bagno-3-800.webp 800w, ../img/verde/bagno-3-1800.webp 1800w" sizes="(min-width:900px) 25vw, 50vw" width="800" height="450" alt="Towel radiator and glass shower" loading="lazy" decoding="async"></a>
 <button class="show-all" type="button" data-lbopen=""><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg>Show all photos (19)</button></div></div></section>
 <section class="apt-body"><div class="wrap apt-layout"><div class="apt-main">
@@ -86,30 +110,6 @@
 <p class="meta" data-cfg="CHECKIN" data-tpl="Check-in {v}" hidden></p>
 <p class="meta" data-cfg="CHECKOUT" data-tpl="Check-out {v}" hidden></p>
 <a class="btn block" href="#prenota">Book</a></aside></div></section>
-<section class="booking" id="prenota" hidden><div class="wrap">
-<span class="eyebrow on-dark">Book</span>
-<h2>Choose your dates</h2>
-<div class="bbox"><form novalidate>
-<div class="bgrid">
-<div class="full"><label for="b-alloggio">Apartment</label><select id="b-alloggio" name="alloggio"><option value="bilocale">The One-Bedroom</option><option value="trilocale" selected>The Large Apartment</option></select></div><div class="full"><span class="lbl" id="b-cal-l">Dates of your stay</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
-<div><label for="b-dal">Check-in</label><input type="date" id="b-dal" name="dal" required></div>
-<div><label for="b-al">Check-out</label><input type="date" id="b-al" name="al" required></div>
-<div class="full"><label for="b-ospiti">Guests</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
-<div class="guestdata"><label for="b-nome">Full name</label><input id="b-nome" name="nome" autocomplete="name"></div>
-<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
-<div class="guestdata full"><label for="b-tel">Phone</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
-<div class="msgdata full"><label for="b-msg">Message (optional)</label><textarea id="b-msg" name="messaggio"></textarea></div>
-</div>
-<p class="bmsg" role="status" aria-live="polite" hidden></p>
-<div class="bact">
-<button class="btn" type="button" data-act="check">Check availability</button>
-<button class="btn" type="button" data-act="pay" hidden>Book and pay</button>
-<button class="btn dark" type="button" data-act="mail" hidden>Send request by email</button>
-<button class="btn sage" type="button" data-act="wa" hidden>Message on WhatsApp</button>
-</div>
-<p class="note">The details you enter are used only to answer your request. See the <a href="privacy.html">privacy notice</a>.</p>
-</form></div></div></section>
-
 <section class="other"><div class="wrap"><h2>Want to see the other one?</h2>
 <p><a class="btn dark" href="bilocale.html">The One-Bedroom</a></p></div></section>
 <div class="cta-bar" data-needs-booking><div><strong>The Large Apartment</strong><span data-cfg="PRICES.trilocale" data-tpl="From €{v} per night" hidden></span></div><a class="btn" href="#prenota">Book</a></div>

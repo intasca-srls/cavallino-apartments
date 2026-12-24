@@ -42,7 +42,31 @@
 <div class="wrap"><span class="eyebrow on-dark">Arenella · Naples</span>
 <h1>Apartments a short walk from Cardarelli, Policlinico and Pascale hospitals</h1>
 <p class="lead">For those who work at the hospital or have a relative in care: two well-kept apartments with a kitchen, for stays of days, weeks or months. Tourists are welcome too.</p>
-<p class="cta"><a class="btn" href="#appartamenti">Discover the apartments</a><a class="btn ghost" href="#ospedali">Near the hospitals</a></p></div></section>
+<p class="cta"><a class="btn" href="#prenota">Choose your dates</a><a class="btn ghost" href="#appartamenti">Discover the apartments</a></p></div></section>
+<section class="booking" id="prenota" hidden><div class="wrap">
+<span class="eyebrow on-dark">Book</span>
+<h2>Choose your dates</h2>
+<div class="bbox"><form novalidate>
+<div class="bgrid">
+<div class="full"><label for="b-alloggio">Apartment</label><select id="b-alloggio" name="alloggio"><option value="bilocale">The One-Bedroom</option><option value="trilocale">The Large Apartment</option></select></div><div class="full"><span class="lbl" id="b-cal-l">Dates of your stay</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
+<div><label for="b-dal">Check-in</label><input type="date" id="b-dal" name="dal" required></div>
+<div><label for="b-al">Check-out</label><input type="date" id="b-al" name="al" required></div>
+<div class="full"><label for="b-ospiti">Guests</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
+<div class="guestdata"><label for="b-nome">Full name</label><input id="b-nome" name="nome" autocomplete="name"></div>
+<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
+<div class="guestdata full"><label for="b-tel">Phone</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
+<div class="msgdata full"><label for="b-msg">Message (optional)</label><textarea id="b-msg" name="messaggio"></textarea></div>
+</div>
+<p class="bmsg" role="status" aria-live="polite" hidden></p>
+<div class="bact">
+<button class="btn" type="button" data-act="check">Check availability</button>
+<button class="btn" type="button" data-act="pay" hidden>Book and pay</button>
+<button class="btn dark" type="button" data-act="mail" hidden>Send request by email</button>
+<button class="btn sage" type="button" data-act="wa" hidden>Message on WhatsApp</button>
+</div>
+<p class="note">The details you enter are used only to answer your request. See the <a href="privacy.html">privacy notice</a>.</p>
+</form></div></div></section>
+
 <section id="appartamenti"><div class="wrap"><span class="eyebrow">The apartments</span>
 <h2>One-Bedroom or Large Apartment?</h2>
 <div class="cards"><article class="card blu">
@@ -84,30 +108,6 @@
 <address>Via Bernardo Cavallino 115/D<br>80131 Napoli</address>
 <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Bernardo+Cavallino+115%2FD%2C+80131+Napoli" rel="noopener" target="_blank">Open in Google Maps</a></p></div>
 <iframe class="map" title="Map: Via Bernardo Cavallino, Naples" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=14.2235%2C40.8560%2C14.2330%2C40.8645&amp;layer=mapnik"></iframe></div></section>
-<section class="booking" id="prenota" hidden><div class="wrap">
-<span class="eyebrow on-dark">Book</span>
-<h2>Choose your dates</h2>
-<div class="bbox"><form novalidate>
-<div class="bgrid">
-<div class="full"><label for="b-alloggio">Apartment</label><select id="b-alloggio" name="alloggio"><option value="bilocale">The One-Bedroom</option><option value="trilocale">The Large Apartment</option></select></div><div class="full"><span class="lbl" id="b-cal-l">Dates of your stay</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
-<div><label for="b-dal">Check-in</label><input type="date" id="b-dal" name="dal" required></div>
-<div><label for="b-al">Check-out</label><input type="date" id="b-al" name="al" required></div>
-<div class="full"><label for="b-ospiti">Guests</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
-<div class="guestdata"><label for="b-nome">Full name</label><input id="b-nome" name="nome" autocomplete="name"></div>
-<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
-<div class="guestdata full"><label for="b-tel">Phone</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
-<div class="msgdata full"><label for="b-msg">Message (optional)</label><textarea id="b-msg" name="messaggio"></textarea></div>
-</div>
-<p class="bmsg" role="status" aria-live="polite" hidden></p>
-<div class="bact">
-<button class="btn" type="button" data-act="check">Check availability</button>
-<button class="btn" type="button" data-act="pay" hidden>Book and pay</button>
-<button class="btn dark" type="button" data-act="mail" hidden>Send request by email</button>
-<button class="btn sage" type="button" data-act="wa" hidden>Message on WhatsApp</button>
-</div>
-<p class="note">The details you enter are used only to answer your request. See the <a href="privacy.html">privacy notice</a>.</p>
-</form></div></div></section>
-
 <section id="faq"><div class="wrap narrow"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2>
 <details><summary>How do I book?</summary><div class="ans"><p>Choose the apartment, dates and number of guests in the booking form. If online booking is not active yet, send us a request and we will reply.</p></div></details>
 <details><summary>What is the difference between the two apartments?</summary><div class="ans"><p>The One-Bedroom has a living area with kitchen, a double bedroom and a balcony. The Large Apartment has an open-plan kitchen and living area with a sofa bed, a second room with another sofa bed, a double bedroom and a laundry.</p></div></details>
