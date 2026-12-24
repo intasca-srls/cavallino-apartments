@@ -122,3 +122,9 @@ footer h2{font:600 1rem var(--sans);color:#fff;letter-spacing:.05em;text-transfo
 .lb button:hover{background:rgba(255,255,255,.28)}
 .lb .x{top:1rem;right:1rem}.lb .p{left:.8rem;top:50%}.lb .n{right:.8rem;top:50%}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+table.hosp{border-collapse:collapse;width:100%;max-width:640px;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(29,39,51,.06);margin:1rem 0 .4rem}
+table.hosp caption{text-align:left;font-weight:600;color:var(--blue-d);padding:.2rem 0 .5rem}
+table.hosp th,table.hosp td{padding:.6rem .9rem;text-align:left;border-bottom:1px solid var(--sand-2)}
+table.hosp thead th{background:var(--blue-d);color:#fff;font-size:.85rem}
+table.hosp tbody th{font-weight:600}

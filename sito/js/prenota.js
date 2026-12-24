@@ -3,7 +3,7 @@
   var C=window.CONFIG||{}, box=document.getElementById("prenota");
   var lang=(document.documentElement.lang||"it")==="it"?"it":"en";
   var T={
-    it:{blu:"Appartamento Blu",verde:"Appartamento Verde",
+    it:{bilocale:"Il Bilocale",trilocale:"Il Trilocale",
       dates:"Controlla le date: l'uscita deve essere dopo l'arrivo e l'arrivo non può essere nel passato.",
       guests:"Indica il numero di ospiti.",maxg:"Per questo alloggio il massimo è di {n} ospiti.",name:"Inserisci il tuo nome.",
       mail:"Inserisci un indirizzo email valido.",checking:"Verifico la disponibilità…",
@@ -11,7 +11,7 @@
       err:"Al momento non riesco a completare l'operazione. Riprova tra poco.",going:"Ti porto al pagamento sicuro…",
       sub:"Richiesta di disponibilità – {a}",
       body:"Buongiorno,\nvorrei informazioni su: {a}\nArrivo: {d}\nPartenza: {p}\nOspiti: {g}\nNome: {n}\nTelefono: {t}\nEmail: {e}\n\n{m}\n"},
-    en:{blu:"Blue Apartment",verde:"Green Apartment",
+    en:{bilocale:"The One-Bedroom",trilocale:"The Large Apartment",
       dates:"Please check your dates: check-out must be after check-in, and check-in cannot be in the past.",
       guests:"Please enter the number of guests.",maxg:"The maximum for this apartment is {n} guests.",name:"Please enter your name.",
       mail:"Please enter a valid email address.",checking:"Checking availability…",
@@ -113,6 +113,6 @@
     if(!valid(true))return;var t=text();
     window.open("https://wa.me/"+waNum+"?text="+encodeURIComponent(t.b),"_blank","noopener");
   });
-  // preselezione da query (?alloggio=blu)
-  var m=/[?&]alloggio=(blu|verde)/.exec(location.search);if(m&&!box.dataset.apt)$("alloggio").value=m[1];
+  // preselezione da query (?alloggio=bilocale)
+  var m=/[?&]alloggio=(bilocale|trilocale)/.exec(location.search);if(m&&!box.dataset.apt)$("alloggio").value=m[1];
 })();

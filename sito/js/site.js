@@ -21,6 +21,25 @@
     el.hidden=false;
   });
 
+  // Tabella tempi ospedali (config.HOSPITAL_DISTANCES = array)
+  var HD=C.HOSPITAL_DISTANCES;
+  if(Array.isArray(HD)&&HD.length){
+    var pick=function(v){return v&&typeof v==="object"?(v[LG]||v.it||""):(v||"")};
+    var H=LG==="en"?["Hospital","On foot","By car"]:["Ospedale","A piedi","In auto"];
+    document.querySelectorAll("[data-hosp]").forEach(function(box){
+      var tb=document.createElement("table");tb.className="hosp";
+      var cp=document.createElement("caption");cp.textContent=LG==="en"?"Hospitals in the area: approximate times":"Ospedali in zona: tempi indicativi";tb.appendChild(cp);
+      var tr=document.createElement("tr");H.forEach(function(h){var th=document.createElement("th");th.scope="col";th.textContent=h;tr.appendChild(th)});
+      var hd=document.createElement("thead");hd.appendChild(tr);tb.appendChild(hd);
+      var bd=document.createElement("tbody");
+      HD.forEach(function(r){var tr=document.createElement("tr");
+        var th=document.createElement("th");th.scope="row";th.textContent=r.name;tr.appendChild(th);
+        [pick(r.walk),pick(r.car)].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
+        bd.appendChild(tr)});
+      tb.appendChild(bd);box.querySelector(".hosp-table").appendChild(tb);box.hidden=false;
+    });
+  }
+
   // Menu mobile
   var mb=document.querySelector(".menu-btn"), ul=document.querySelector(".nav ul");
   if(mb&&ul){

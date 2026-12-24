@@ -5,7 +5,7 @@ Il sito (`sito/js/prenota.js`) usa questo contratto quando `API_BASE` in `sito/j
 Requisiti: HTTPS, CORS aperto al dominio del sito (`Access-Control-Allow-Origin`, metodi GET/POST/OPTIONS, header `Content-Type`). Date in formato `YYYY-MM-DD`. Nessuna autenticazione dal browser: il backend deve limitare la frequenza delle richieste (rate limit per IP).
 
 ## GET `{API_BASE}/disponibilita`
-Query: `alloggio` (`blu` | `verde`), `dal` (arrivo), `al` (partenza, esclusa), `ospiti` (intero >= 1).
+Query: `alloggio` (`bilocale` | `trilocale`), `dal` (arrivo), `al` (partenza, esclusa), `ospiti` (intero >= 1).
 
 Risposta 200:
 ```json
@@ -17,7 +17,7 @@ Risposta 200:
 ## POST `{API_BASE}/prenota`
 `Content-Type: application/json`
 ```json
-{ "alloggio": "blu", "dal": "2027-05-10", "al": "2027-05-13", "ospiti": 2,
+{ "alloggio": "bilocale", "dal": "2027-05-10", "al": "2027-05-13", "ospiti": 2,
   "nome": "Mario Rossi", "email": "mario@example.com", "telefono": "+39 333 0000000", "lingua": "it" }
 ```
 Il backend rivalida disponibilita' e prezzo (non si fida del totale mostrato), blocca le date per un tempo limitato e crea una sessione Stripe Checkout.

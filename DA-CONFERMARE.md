@@ -3,26 +3,27 @@
 Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte del sito che lo usa resta nascosta (nessun segnaposto visibile).
 
 ## Dati del sito (config.js)
-- `CIN_BLU`, `CIN_VERDE`: codici identificativi nazionali dei due alloggi (appaiono nel footer e nella pagina dell'appartamento).
+- `CIN_BILOCALE`, `CIN_TRILOCALE`: codici identificativi nazionali dei due alloggi (appaiono nel footer e nella pagina dell'appartamento).
 - `PHONE`, `EMAIL`, `WHATSAPP` (solo cifre con prefisso, es. 39081...): senza almeno email o WhatsApp (o `API_BASE`) il box di prenotazione e i link "Prenota" spariscono.
 - `OWNER_NAME`, `OWNER_ADDRESS`, `OWNER_VAT`, `PRIVACY_EMAIL`: titolare del trattamento per privacy/cookie.
-- `PRICES.blu`, `PRICES.verde`: prezzo "da" a notte.
-- `MAX_GUESTS.blu`, `MAX_GUESTS.verde`: ospiti massimi (Verde: probabile 6, da confermare). Valida anche il numero di ospiti nel modulo.
+- `PRICES.bilocale`, `PRICES.trilocale`: prezzo "da" a notte.
+- `MAX_GUESTS.bilocale`, `MAX_GUESTS.trilocale`: ospiti massimi (Trilocale: probabile 6, da confermare). Valida anche il numero di ospiti nel modulo.
 - `CHECKIN`, `CHECKOUT`: orari (compaiono nelle FAQ).
 - `API_BASE`: indirizzo del backend InTasca 360 (vedi API-CONTRATTO.md).
 
-## Frasi opzionali per ospedali/lunghi soggiorni (config.js, testo libero o {it,en}; vuote = non mostrate)
-- `HOSPITAL_DISTANCES`: tempi a piedi/in auto dagli ospedali (Cardarelli, Policlinico Federico II, Monaldi, CTO, Pascale). Oggi il sito nomina gli ospedali come presenti nella zona, senza distanze.
-- `FLEX_CHECKIN`, `LONG_STAY_DISCOUNT`, `RECEIPT_FOR_REIMBURSEMENT`, `MONTHLY_STAYS`: check-in flessibile, sconti lunghe permanenze, ricevuta/fattura per rimborsi, soggiorni mensili. Da confermare prima di scriverle.
-- Indirizzo: Via Bernardo Cavallino 115/D (il civico 115 non e' in OpenStreetMap: la mappa mostra la via, senza segnaposto).
-- Affermazioni sul sito da verificare: "Arenella (Rione Alto)" come zona; elenco degli ospedali "nella zona"; Wi-Fi solo nel Blu; Verde "due divani letto in piu'".
+## Gia' compilati nel config (verificare il testo)
+- `HOSPITAL_DISTANCES`: tempi indicativi dalla via (routing OSM; il civico non e' mappato): Cardarelli, Policlinico Federico II, Pascale circa 10 min a piedi / circa 5 min in auto; Monaldi e CTO circa 30 min a piedi / 5-10 min in auto (auto: traffico permettendo). Da controllare sul posto dal civico reale.
+- `MONTHLY_STAYS`, `LONG_STAY_DISCOUNT` (tariffe ridotte per piu' settimane, senza percentuale), `FLEX_CHECKIN` (anche a tarda ora dopo un turno, nessuna promessa 24h), `RECEIPT_FOR_REIMBURSEMENT`.
+- DA DECIDERE (titolare): il tipo di documento fiscale per `RECEIPT_FOR_REIMBURSEMENT`. Il sito scrive solo "documentazione del soggiorno intestata, per chi chiede il rimborso all'ospedale o all'azienda" e non usa la parola "fattura" (locazione breve non in regime d'impresa).
+- Indirizzo: Via Bernardo Cavallino 115/D (il civico non e' in OpenStreetMap: la mappa mostra la via, senza segnaposto).
+- Affermazioni da verificare: "Arenella (Rione Alto)" come zona; elenco ospedali "nella zona"; Wi-Fi solo nel Bilocale; Trilocale con "due divani letto in piu'".
 
 ## Fatti non dichiarati sul sito (verificare e, se veri, aggiungere)
 - Piano, ascensore, parcheggio, metri quadri.
-- Distanze da metro/funicolare/centro/attrazioni (la zona è descritta solo in modo generico).
-- Wi-Fi nell'Appartamento Verde (nelle foto compare solo il router del Blu): oggi è elencato solo per il Blu.
-- Biancheria, prodotti di cortesia nel Verde, culle, animali, fumo, politica di cancellazione, cauzione, tassa di soggiorno.
-- Numero di posti letto effettivo (Blu: il divano è un letto?).
+- Distanze da metro/funicolare/centro/attrazioni (quelle degli ospedali sono gia' in config) (la zona è descritta solo in modo generico).
+- Wi-Fi nel Trilocale (nelle foto compare solo il router del Bilocale): oggi è elencato solo per il Bilocale.
+- Biancheria, prodotti di cortesia nel Trilocale, culle, animali, fumo, politica di cancellazione, cauzione, tassa di soggiorno.
+- Numero di posti letto effettivo (Bilocale: il divano è un letto?).
 
 ## Tecnico
 - Dominio: nel generatore e' preimpostato `https://www.cavallinoapartments.it` (canonical, Open Graph, sitemap, JSON-LD). Se e' diverso: `python -E -P strumenti/genera.py https://dominio-vero.it`.

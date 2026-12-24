@@ -11,6 +11,7 @@ HOSP = "Cardarelli, Policlinico Federico II, Monaldi, CTO e Pascale"
 HOSP_EN = "Cardarelli, Policlinico Federico II, Monaldi, CTO and Pascale"
 CITY = "Napoli"
 lang = "it"
+PUB = {"blu": "bilocale", "verde": "trilocale"}
 def T(it, en): return it if lang == "it" else en
 
 ICONS = {
@@ -56,7 +57,7 @@ def href1800(key):
 
 APT = {
  "blu": {
-  "slug": "appartamento-blu", "nome": ("Appartamento Blu", "Blue Apartment"), "cin": "CIN_BLU",
+  "slug": "bilocale", "nome": ("Il Bilocale", "The One-Bedroom"), "cin": "CIN_BILOCALE",
   "hero": "blu/hero", "card": "blu/hero",
   "tagline": ("Blu, beige e un tocco di senape. Un appartamento luminoso, con statue classiche alle pareti e un piccolo balcone.",
               "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and a small balcony."),
@@ -80,7 +81,7 @@ APT = {
     ("balcony","Balcone con tavolino","Balcony with bistro table")],
  },
  "verde": {
-  "slug": "appartamento-verde", "nome": ("Appartamento Verde","Green Apartment"), "cin": "CIN_VERDE",
+  "slug": "trilocale", "nome": ("Il Trilocale","The Large Apartment"), "cin": "CIN_TRILOCALE",
   "hero": "verde/hero", "card": "verde/soggiorno-1",
   "tagline": ("Verde salvia, grigio e legno. Più spazio, due divani letto e un grande murale con archi e statua classica.",
               "Sage green, grey and wood. More space, two sofa beds and a large mural with arches and a classical statue."),
@@ -142,7 +143,7 @@ def head(name, title, desc, ogimg, jsonld=None):
 
 def header(name):
     ix = "index.html"
-    book = "#prenota" if name in ("index.html", "appartamento-blu.html", "appartamento-verde.html") else ix + "#prenota"
+    book = "#prenota" if name in ("index.html", "bilocale.html", "trilocale.html") else ix + "#prenota"
     items = [(ix + "#appartamenti", T("Appartamenti", "Apartments"), ""), (ix + "#zona", T("Zona", "Location"), ""),
              (ix + "#ospedali", T("Ospedali", "Hospitals"), ""), (ix + "#faq", "FAQ", ""), (book, T("Prenota", "Book"), " data-needs-booking")]
     lis = "".join('<li><a href="%s"%s>%s</a></li>' % (h, x, t) for h, t, x in items)
@@ -160,15 +161,15 @@ def footer():
 <p data-if="EMAIL" hidden><a data-cfg="EMAIL" data-href="mailto:{v}" href="#" hidden></a></p>
 <p data-if="WHATSAPP" hidden><a data-cfg="WHATSAPP" data-nottext data-href="https://wa.me/{v}" href="#" rel="noopener" target="_blank" hidden>WhatsApp</a></p></div>
 <div><h2>%(codes)s</h2>
-<p data-cfg="CIN_BLU" data-tpl="%(blu)s · CIN {v}" hidden></p>
-<p data-cfg="CIN_VERDE" data-tpl="%(verde)s · CIN {v}" hidden></p></div>
+<p data-cfg="CIN_BILOCALE" data-tpl="%(blu)s · CIN {v}" hidden></p>
+<p data-cfg="CIN_TRILOCALE" data-tpl="%(verde)s · CIN {v}" hidden></p></div>
 <div><h2>%(info)s</h2><p><a href="privacy.html">Privacy</a><br><a href="cookie.html">Cookie</a></p><p>© 2026 %(name)s</p></div>
 </div></footer>
 ''' % dict(name=NAME, addr=ADDR, city=CITY, contact=T("Contatti", "Contact"), codes=T("Codici identificativi", "Registration codes"),
            blu=aname("blu"), verde=aname("verde"), info=T("Informazioni", "Information"))
 
 def booking(apt=None):
-    opts = "".join('<option value="%s"%s>%s</option>' % (a, " selected" if a == apt else "", aname(a)) for a in APT)
+    opts = "".join('<option value="%s"%s>%s</option>' % (PUB[a], " selected" if a == apt else "", aname(a)) for a in APT)
     return '''<section class="booking" id="prenota" hidden><div class="wrap">
 <span class="eyebrow" style="color:#f1d796">%(book)s</span>
 <h2>%(choose)s</h2>
@@ -215,33 +216,36 @@ def lodging(name_, desc, image, path):
 OSM = ('<iframe class="map" title="%s" loading="lazy" referrerpolicy="no-referrer" '
        'src="https://www.openstreetmap.org/export/embed.html?bbox=14.2235%%2C40.8560%%2C14.2330%%2C40.8645&amp;layer=mapnik"></iframe>')
 
+HOSP_BOX_IT = '<div data-hosp hidden><div class="hosp-table"></div><p class="note">Tempi indicativi, calcolati dalla via; in auto traffico permettendo.</p></div>'
+HOSP_BOX_EN = '<div data-hosp hidden><div class="hosp-table"></div><p class="note">Approximate times, calculated from the street; by car, traffic permitting.</p></div>'
 def faq():
+    HOSP_BOX = T(HOSP_BOX_IT, HOSP_BOX_EN)
     q = [
      (T("Come prenoto?", "How do I book?"),
       T("Scegli appartamento, date e numero di ospiti nel modulo di prenotazione. Se la prenotazione online non è ancora attiva, ci mandi una richiesta e ti rispondiamo noi.",
         "Choose the apartment, dates and number of guests in the booking form. If online booking is not active yet, send us a request and we will reply."), ""),
      (T("Che differenza c'è tra i due appartamenti?", "What is the difference between the two apartments?"),
-      T("Il Blu ha una zona giorno con cucina, una camera matrimoniale e un balcone. Il Verde ha un open space con cucina e divano letto, una seconda stanza con un altro divano letto, una camera matrimoniale e la lavanderia.",
-        "The Blue has a living area with kitchen, a double bedroom and a balcony. The Green has an open-plan kitchen and living area with a sofa bed, a second room with another sofa bed, a double bedroom and a laundry."), ""),
+      T("Il Bilocale ha una zona giorno con cucina, una camera matrimoniale e un balcone. Il Trilocale ha un open space con cucina e divano letto, una seconda stanza con un altro divano letto, una camera matrimoniale e la lavanderia.",
+        "The One-Bedroom has a living area with kitchen, a double bedroom and a balcony. The Large Apartment has an open-plan kitchen and living area with a sofa bed, a second room with another sofa bed, a double bedroom and a laundry."), ""),
      (T("La cucina è attrezzata?", "Is the kitchen equipped?"),
       T("Sì, in entrambi gli appartamenti ci sono forno, piano a induzione, microonde e macchina per il caffè a capsule.",
         "Yes, both apartments have an oven, induction hob, microwave and capsule coffee machine."), ""),
      (T("C'è la lavatrice?", "Is there a washing machine?"),
-      T("L'Appartamento Verde ha lavatrice e asciugatrice.", "The Green Apartment has a washing machine and a dryer."), ""),
+      T("Il Trilocale ha lavatrice e asciugatrice.", "The Large Apartment has a washing machine and a dryer."), ""),
      (T("Quanti ospiti può ospitare ogni appartamento?", "How many guests does each apartment sleep?"),
-      '<span data-cfg="MAX_GUESTS.blu" data-tpl="%s" hidden></span> <span data-cfg="MAX_GUESTS.verde" data-tpl="%s" hidden></span>'
-      % (T("Appartamento Blu: fino a {v} ospiti.", "Blue Apartment: up to {v} guests."),
-         T("Appartamento Verde: fino a {v} ospiti.", "Green Apartment: up to {v} guests.")), "MAX_GUESTS.blu|MAX_GUESTS.verde"),
+      '<span data-cfg="MAX_GUESTS.bilocale" data-tpl="%s" hidden></span> <span data-cfg="MAX_GUESTS.trilocale" data-tpl="%s" hidden></span>'
+      % (T("Il Bilocale: fino a {v} ospiti.", "The One-Bedroom: up to {v} guests."),
+         T("Il Trilocale: fino a {v} ospiti.", "The Large Apartment: up to {v} guests.")), "MAX_GUESTS.bilocale|MAX_GUESTS.trilocale"),
      (T("Quali sono gli orari di arrivo e partenza?", "What are the check-in and check-out times?"),
       '<span data-cfg="CHECKIN" data-tpl="Check-in {v}." hidden></span> <span data-cfg="CHECKOUT" data-tpl="Check-out {v}." hidden></span>', "CHECKIN|CHECKOUT"),
      (T("Dove si trovano gli appartamenti?", "Where are the apartments?"),
       T("In %s, a Napoli, all'Arenella (Rione Alto), sulla collina del Vomero." % ADDR, "At %s, Naples, in Arenella (Rione Alto), on the Vomero hill." % ADDR), ""),
      (T("Sono adatti a chi lavora in ospedale?", "Are they suitable for people working at the hospital?"),
-      T("Sì: ogni appartamento ha una camera da letto con scrivania, una cucina dove cucinare e il Wi-Fi nel Blu; il Verde ha anche lavatrice e asciugatrice.",
-        "Yes: each apartment has a bedroom with a desk and a kitchen to cook in; the Blue has Wi-Fi, and the Green also has a washing machine and a dryer."), ""),
+      T("Sì: ogni appartamento ha una camera da letto con scrivania, una cucina dove cucinare e il Wi-Fi nel Bilocale; il Trilocale ha anche lavatrice e asciugatrice.",
+        "Yes: each apartment has a bedroom with a desk and a kitchen to cook in; the One-Bedroom has Wi-Fi, and the Large Apartment also has a washing machine and a dryer."), ""),
      (T("Quali ospedali ci sono in zona?", "Which hospitals are in the area?"),
       T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s." % HOSP, "Arenella is a hospital district of Naples: the area includes %s." % HOSP_EN)
-      + ' <span data-cfg="HOSPITAL_DISTANCES" hidden></span>', ""),
+      + HOSP_BOX, ""),
      (T("Posso prenotare per più settimane?", "Can I book for several weeks?"),
       T("Gli appartamenti sono pensati per soggiorni brevi e medi.", "The apartments are meant for short and medium stays.")
       + ' <span data-if="EMAIL|WHATSAPP|PHONE|API_BASE" hidden>' + T("Scrivici le date che ti servono e ti rispondiamo.", "Tell us the dates you need and we will reply.") + '</span>'
@@ -267,7 +271,7 @@ def build_index():
 <p class="meta" data-cfg="PRICES.%s" data-tpl="%s" hidden></p>
 <a class="btn %s" href="%s.html">%s</a></div></article>
 ''' % (a, d["slug"], img(d["card"], alt, "(min-width:760px) 50vw, 100vw"), aname(a), T(*d["tagline"]), tags,
-       a, T("Fino a {v} ospiti", "Up to {v} guests"), a, T("Da {v} € a notte", "From €{v} per night"),
+       PUB[a], T("Fino a {v} ospiti", "Up to {v} guests"), PUB[a], T("Da {v} € a notte", "From €{v} per night"),
        cls, d["slug"], T("Scopri l'appartamento", "See the apartment"))
     body = '''<section class="hero" style="padding:0">
 <picture>%(hero)s</picture>
@@ -285,7 +289,7 @@ def build_index():
 <div>%(hi2)s<h3>%(ht2)s</h3><p>%(hq2)s</p></div>
 <div>%(hi3)s<h3>%(ht3)s</h3><p>%(hq3)s</p></div>
 </div>
-<p class="meta" data-cfg="HOSPITAL_DISTANCES" hidden></p>
+%(hosp)s
 <p class="meta" data-cfg="FLEX_CHECKIN" hidden></p>
 <p class="meta" data-cfg="LONG_STAY_DISCOUNT" hidden></p>
 <p class="meta" data-cfg="RECEIPT_FOR_REIMBURSEMENT" hidden></p>
@@ -307,22 +311,23 @@ def build_index():
 <section id="faq"><div class="wrap" style="max-width:820px"><span class="eyebrow">FAQ</span><h2>%(faqh)s</h2>
 %(faq)s</div></section>
 ''' % dict(
-        hero=img("verde/hero", T("Murale con statua classica e archi nell'Appartamento Verde", "Mural with a classical statue and arches in the Green Apartment"), "100vw", eager=True),
+        hero=img("verde/hero", T("Murale con statua classica e archi nel Trilocale", "Mural with a classical statue and arches in the Large Apartment"), "100vw", eager=True),
         eb=T("Arenella · Napoli", "Arenella · Naples"),
         h1=T("Vicino agli ospedali dell'Arenella, a Napoli", "Close to the hospitals of Arenella, Naples"),
         lead=T("Due appartamenti per soggiorni brevi e medi, per chi lavora in ospedale o ha un familiare ricoverato. Benvenuti anche i turisti.",
                "Two apartments for short and medium stays, for those who work at the hospital or have a relative in care. Tourists are welcome too."),
         disc=T("Scopri gli appartamenti", "Discover the apartments"), book=T("Prenota", "Book"),
-        apts=T("Gli appartamenti", "The apartments"), bv=T("Blu o Verde?", "Blue or Green?"), cards=cards,
+        apts=T("Gli appartamenti", "The apartments"), bv=T("Bilocale o trilocale?", "Which one suits you?"), cards=cards,
+        hosp=T(HOSP_BOX_IT, HOSP_BOX_EN),
         he=T("Vicino agli ospedali", "Near the hospitals"), hh=T("Per chi viene in ospedale", "If you are coming to the hospital"),
         hp=T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s. Gli appartamenti sono pensati per chi ha bisogno di fermarsi qualche giorno o qualche settimana." % HOSP,
              "Arenella is a hospital district of Naples: the area includes %s. The apartments are meant for those who need to stay a few days or a few weeks." % HOSP_EN),
         hi1=ico("desk"), ht1=T("Medici e personale sanitario", "Doctors and healthcare staff"),
-        hq1=T("Per turni, trasferte e rotazioni: una camera con scrivania, una cucina dove cucinare, Wi-Fi nel Blu, lavatrice e asciugatrice nel Verde.",
-              "For shifts, assignments and rotations: a bedroom with a desk, a kitchen to cook in, Wi-Fi in the Blue, washing machine and dryer in the Green."),
+        hq1=T("Per turni, trasferte e rotazioni: una camera con scrivania, una cucina dove cucinare, Wi-Fi nel Bilocale, lavatrice e asciugatrice nel Trilocale.",
+              "For shifts, assignments and rotations: a bedroom with a desk, a kitchen to cook in, Wi-Fi in the One-Bedroom, washing machine and dryer in the Large Apartment."),
         hi2=ico("home"), ht2=T("Familiari di pazienti", "Patients' families"),
-        hq2=T("Una casa vera, al posto di una camera d'albergo, mentre un tuo caro è in ospedale: cucina e spazi per stare insieme. Il Blu ha una camera matrimoniale, il Verde in più due divani letto.",
-              "A real home instead of a hotel room while a loved one is in hospital: a kitchen and room to be together. The Blue has a double bedroom; the Green adds two sofa beds."),
+        hq2=T("Una casa vera, al posto di una camera d'albergo, mentre un tuo caro è in ospedale: cucina e spazi per stare insieme. Il Bilocale ha una camera matrimoniale, il Trilocale in più due divani letto.",
+              "A real home instead of a hotel room while a loved one is in hospital: a kitchen and room to be together. The One-Bedroom has a double bedroom; the Large Apartment adds two sofa beds."),
         hi3=ico("sun"), ht3=T("Turisti", "Tourists"),
         hq3=T("Se vieni a Napoli in vacanza, la collina è una base residenziale e ben collegata, con appartamenti curati e cucina attrezzata.",
               "If you are visiting Naples on holiday, the hill is a residential and well-connected base, with carefully styled apartments and a fitted kitchen."),
@@ -364,8 +369,8 @@ def build_apt(a):
 <p><a class="btn" href="#prenota" data-needs-booking>%(book)s</a><a class="btn ghost" href="#galleria">%(photos)s</a></p></div></section>
 <section><div class="wrap" style="max-width:820px"><span class="eyebrow">%(theapt)s</span>
 <h2>%(how)s</h2><p>%(intro)s</p>
-<p class="meta" data-cfg="MAX_GUESTS.%(a)s" data-tpl="%(mg)s" hidden></p>
-<p class="meta" data-cfg="PRICES.%(a)s" data-tpl="%(pr)s" hidden></p>
+<p class="meta" data-cfg="MAX_GUESTS.%(pa)s" data-tpl="%(mg)s" hidden></p>
+<p class="meta" data-cfg="PRICES.%(pa)s" data-tpl="%(pr)s" hidden></p>
 <p class="meta" data-cfg="%(cin)s" data-tpl="CIN {v}" hidden></p></div></section>
 <section id="galleria" style="padding-top:0"><div class="wrap"><span class="eyebrow">%(gal)s</span><h2>%(rbr)s</h2>
 %(rooms)s</div></section>
@@ -374,7 +379,7 @@ def build_apt(a):
 %(booking)s
 <section><div class="wrap"><h2>%(oth)s</h2>
 <p><a class="btn %(ocls)s" href="%(oslug)s.html">%(oname)s</a></p></div></section>
-''' % dict(a=a, hero=img(d["hero"], T("%s: interno", "%s: interior") % nm, "100vw", eager=True), brand=NAME, nm=nm, tag=T(*d["tagline"]),
+''' % dict(a=a, pa=PUB[a], hero=img(d["hero"], T("%s: interno", "%s: interior") % nm, "100vw", eager=True), brand=NAME, nm=nm, tag=T(*d["tagline"]),
            book=T("Prenota", "Book"), photos=T("Guarda le foto", "See the photos"), theapt=T("L'appartamento", "The apartment"),
            how=T("Come è fatto", "What it is like"), intro=T(*d["intro"]), mg=T("Fino a {v} ospiti.", "Up to {v} guests."),
            pr=T("Da {v} € a notte.", "From €{v} per night."), cin=d["cin"], gal=T("Galleria", "Gallery"), rbr=T("Stanza per stanza", "Room by room"),
@@ -473,7 +478,7 @@ os.makedirs(os.path.join(SITE, "en"), exist_ok=True)
 for lang in ("it", "en"):
     build_index(); build_apt("blu"); build_apt("verde"); build_privacy(); build_cookie()
 
-names = ["index.html", "appartamento-blu.html", "appartamento-verde.html", "privacy.html", "cookie.html"]
+names = ["index.html", "bilocale.html", "trilocale.html", "privacy.html", "cookie.html"]
 urls = ""
 for n in names:
     for pre in ("", "en/"):
