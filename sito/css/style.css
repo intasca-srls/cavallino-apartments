@@ -299,3 +299,29 @@ footer p{margin:0 0 .6rem}
 .cal-key i{display:inline-block;width:14px;height:14px;border-radius:4px}
 .k-sel{background:var(--blue)}.k-busy{background:repeating-linear-gradient(135deg,#ddd5c5 0 3px,#fff 3px 6px);border:1px solid #d9d0bd}
 .cal-clear{margin-left:auto;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:.4rem 0}
+/* come muoversi */
+.move-grid{display:grid;gap:var(--s3);margin-top:var(--s4);grid-template-columns:1fr}
+@media(min-width:760px){.move-grid{grid-template-columns:1fr 1fr}}
+.move-card{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:1.4rem 1.4rem 1.1rem;box-shadow:var(--shadow)}
+.band .move-card h3{color:var(--blue-d);font-size:1.15rem;margin-bottom:.6rem;display:flex;align-items:center;gap:.55rem}
+.move-card h3 .ico{width:26px;height:26px;stroke:var(--mustard-d);flex:none}
+table.move{border-collapse:collapse;width:100%}
+table.move th,table.move td{padding:.6rem .3rem;text-align:left;border-bottom:1px solid var(--sand-2);font-size:.95rem;vertical-align:top}
+table.move th{font-weight:600;color:var(--blue-d)}
+table.move td{text-align:right;white-space:nowrap}
+table.move tr:last-child th,table.move tr:last-child td{border-bottom:0}
+.move-card .note{margin:.7rem 0 0;font-size:.86rem;color:var(--muted)}
+.perks-row{margin-top:var(--s4)}
+@media(min-width:900px){.perks-row{grid-template-columns:repeat(3,1fr)}}
+ul.near{list-style:none;padding:0;margin:.6rem 0 .3rem}
+ul.near li{display:flex;gap:.6rem;align-items:center;padding:.35rem 0}
+ul.near .ico{width:22px;height:22px;stroke:var(--blue);flex:none}
+.work-box .more{margin:.2rem 0 .6rem;font-weight:600}
+/* footer */
+footer .f-top{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:space-between;padding-bottom:1.8rem;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.14)}
+footer .f-brand{display:flex;gap:.8rem;align-items:center;color:#fff;text-decoration:none}
+footer .f-brand strong{display:block;font:600 1.35rem var(--serif,inherit)}
+footer .f-brand small{display:block;color:#bdb6a6;font-size:.88rem}
+footer .f-bottom{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;color:#bdb6a6}
+footer .f-bottom p{margin:0;display:flex;gap:1.2rem;flex-wrap:wrap}
+#dintorni .prose.strong{margin-top:var(--s4)}

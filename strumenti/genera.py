@@ -20,6 +20,8 @@ PUB = {"blu": "bilocale", "verde": "trilocale"}
 def T(it, en): return it if lang == "it" else en
 
 ICONS = {
+ "metro":'<circle cx="12" cy="12" r="9"/><path d="M7.5 16V8l4.5 5 4.5-5v8"/>',
+ "bus":'<rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 10h16M7 18v3M17 18v3M8 6h8"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>',
  "wifi":'<path d="M2 9a15 15 0 0120 0M5 12.5a10.5 10.5 0 0114 0M8.5 16a5.5 5.5 0 017 0"/><circle cx="12" cy="19.5" r=".8"/>',
  "ac":'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/>',
  "tv":'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -136,8 +138,8 @@ APT = {
               "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and a small balcony."),
   "intro": ("Una zona giorno aperta con cucina a vista, una camera matrimoniale e un piccolo balcone con tavolino. I toni sono quelli del mare e della sabbia, con dettagli senape e grandi immagini di statue classiche sulle pareti.",
             "An open living area with kitchen, a double bedroom and a small balcony with a bistro table. The tones are sea and sand, with mustard details and large images of classical statues on the walls."),
-  "work": ("Camera matrimoniale con scrivania, Wi-Fi, una cucina dove prepararti i pasti, lavatrice e asciugatrice. Cardarelli, Policlinico e Pascale sono a pochi minuti: qui sotto i tempi indicativi dalla via.",
-           "A double bedroom with a desk, Wi-Fi, a kitchen to prepare your own meals, and a washer and dryer. Cardarelli, Policlinico and Pascale are a few minutes away: approximate times from the street below."),
+  "work": ("Camera matrimoniale con scrivania, Wi-Fi, una cucina dove prepararti i pasti, lavatrice e asciugatrice: tutto quello che serve per qualche notte o per qualche settimana.",
+           "A double bedroom with a desk, Wi-Fi, a kitchen to prepare your own meals, and a washer and dryer: everything you need for a few nights or a few weeks."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("hob","Cucina a vista","Open kitchen"),("shower","Bagno con doccia","Bathroom with shower"),
             ("ac","Aria condizionata","Air conditioning"),("balcony","Balcone","Balcony"),("wifi","Wi-Fi","Wi-Fi"),("washer","Lavatrice e asciugatrice","Washer and dryer")],
   "rooms": [
@@ -165,8 +167,8 @@ APT = {
               "Sage green, grey and wood. More space, two sofa beds and a large mural with arches and a classical statue."),
   "intro": ("Open space con cucina moderna e divano letto, una seconda stanza indipendente con un altro divano letto e una camera matrimoniale. Verde salvia, grigio e legno, con un grande murale di statua classica e archi.",
             "An open-plan living area with a modern kitchen and sofa bed, a separate second room with another sofa bed, and a double bedroom. Sage green, grey and wood, with a large mural of a classical statue and arches."),
-  "work": ("Camera matrimoniale con scrivania, una cucina dove prepararti i pasti, lavatrice e asciugatrice per i turni lunghi. Cardarelli, Policlinico e Pascale sono a pochi minuti: qui sotto i tempi indicativi dalla via.",
-           "A double bedroom with a desk, a kitchen to prepare your own meals, and a washer and dryer for long shifts. Cardarelli, Policlinico and Pascale are a few minutes away: approximate times from the street below."),
+  "work": ("Camera matrimoniale con scrivania, due divani letto, una cucina dove prepararsi i pasti, lavatrice e asciugatrice: spazio per una famiglia o un piccolo gruppo, anche per soggiorni lunghi.",
+           "A double bedroom with a desk, two sofa beds, a kitchen to prepare your own meals, and a washer and dryer: room for a family or a small group, even for long stays."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("sofa","Due divani letto","Two sofa beds"),("hob","Cucina open space","Open-plan kitchen"),
             ("shower","Bagno con doccia","Bathroom with shower"),("washer","Lavatrice e asciugatrice","Washer and dryer"),("ac","Aria condizionata","Air conditioning")],
   "rooms": [
@@ -234,7 +236,7 @@ def head(name, title, desc, ogimg, jsonld=None, hero=None, nolang=False):
 def header(name, nolang=False):
     ix = "index.html"
     items = [(APT["blu"]["slug"] + ".html", aname("blu"), "bilocale.html"), (APT["verde"]["slug"] + ".html", aname("verde"), "trilocale.html"),
-             (ix + "#ospedali", T("Ospedali", "Hospitals"), ""), (ix + "#zona", T("Zona", "Location"), ""), (ix + "#faq", "FAQ", "")]
+             (ix + "#dintorni", T("Come muoversi", "Getting around"), ""), (ix + "#zona", T("Zona", "Location"), ""), (ix + "#faq", "FAQ", "")]
     lis = "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if cur == name else "", t) for h, t, cur in items)
     book = "#prenota" if name in ("index.html", "bilocale.html", "trilocale.html") else ix + "#prenota"
     ol = "en" if lang == "it" else "it"
@@ -246,9 +248,13 @@ def header(name, nolang=False):
         ix, NAME, P(), T("Menu", "Menu"), ico("menu", "i-open"), ico("close", "i-close"), lis, book, T("Prenota", "Book"), sw)
 
 def footer():
-    return '''<footer><div class="wrap cols">
-<div><h2>%(name)s</h2><address>%(addr)s<br>80131 %(city)s</address><p>Arenella (Rione Alto) · Vomero</p></div>
-<div><h2>%(apts)s</h2><p><a href="bilocale.html">%(blu)s</a><br><a href="trilocale.html">%(verde)s</a><br><a href="index.html#ospedali">%(hosp)s</a></p></div>
+    return '''<footer><div class="wrap">
+<div class="f-top"><a class="f-brand" href="index.html"><img src="%(p)sfavicon.svg" width="44" height="44" alt=""><span><strong>%(name)s</strong><small>%(tag)s</small></span></a>
+<a class="btn" href="index.html#prenota">%(bk)s</a></div>
+<div class="cols">
+<div><h2>%(where)s</h2><address>%(addr)s<br>80131 %(city)s</address><p>Arenella (Rione Alto) · Vomero</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Bernardo+Cavallino+115%%2FD%%2C+80131+Napoli" rel="noopener" target="_blank">%(gm)s</a></p></div>
+<div><h2>%(apts)s</h2><p><a href="bilocale.html">%(blu)s</a><br><a href="trilocale.html">%(verde)s</a><br><a href="index.html#prenota">%(bk)s</a></p></div>
+<div><h2>%(info2)s</h2><p><a href="index.html#dintorni">%(move)s</a><br><a href="index.html#zona">%(zona)s</a><br><a href="index.html#faq">%(faq)s</a></p></div>
 <div data-if="PHONE|EMAIL|WHATSAPP" hidden><h2>%(contact)s</h2>
 <p data-if="PHONE" hidden><a data-cfg="PHONE" data-href="tel:{v}" href="#" hidden></a></p>
 <p data-if="EMAIL" hidden><a data-cfg="EMAIL" data-href="mailto:{v}" href="#" hidden></a></p>
@@ -256,10 +262,13 @@ def footer():
 <div data-if="CIN_BILOCALE|CIN_TRILOCALE" hidden><h2>%(codes)s</h2>
 <p data-cfg="CIN_BILOCALE" data-tpl="%(blu)s · CIN {v}" hidden></p>
 <p data-cfg="CIN_TRILOCALE" data-tpl="%(verde)s · CIN {v}" hidden></p></div>
-<div><h2>%(info)s</h2><p><a href="privacy.html">Privacy</a><br><a href="cookie.html">Cookie</a><br><a href="%(olh)s" hreflang="%(ol)s" lang="%(ol)s">%(oln)s</a></p><p>© 2026 %(name)s</p></div>
+</div>
+<div class="f-bottom"><p>© 2026 %(name)s</p><p><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="%(olh)s" hreflang="%(ol)s" lang="%(ol)s">%(oln)s</a></p></div>
 </div></footer>
 ''' % dict(name=NAME, addr=ADDR, city=CITY, apts=T("Appartamenti", "Apartments"), contact=T("Contatti", "Contact"), codes=T("Codici identificativi", "Registration codes"),
-           blu=aname("blu"), verde=aname("verde"), hosp=T("Vicino agli ospedali", "Near the hospitals"), info=T("Informazioni", "Information"),
+           blu=aname("blu"), verde=aname("verde"), p=P(), tag=T("Due appartamenti al Vomero, Napoli", "Two apartments on the Vomero hill, Naples"),
+           bk=T("Prenota", "Book"), where=T("Dove siamo", "Where we are"), gm=T("Apri in Google Maps", "Open in Google Maps"),
+           info2=T("Informazioni utili", "Useful info"), move=T("Come muoversi", "Getting around"), zona=T("La zona", "The area"), faq=T("Domande frequenti", "FAQ"),
            olh=("en/index.html" if lang == "it" else "../index.html"), ol=("en" if lang == "it" else "it"), oln=("English" if lang == "it" else "Italiano"))
 
 def booking(apt=None):
@@ -313,6 +322,45 @@ OSM = ('<iframe class="map" title="%s" loading="lazy" referrerpolicy="no-referre
 def hosp_box():
     return '<div data-hosp hidden><div class="hosp-table"></div><p class="note">%s</p></div>' % T(
         "Tempi indicativi, calcolati dalla via; in auto traffico permettendo.", "Approximate times, calculated from the street; by car, traffic permitting.")
+# Tempi calcolati il 24/12/2026 su OpenStreetMap (routing a piedi e in auto) da inizio, metà e fine della via:
+# il civico 115 non è mappato. Metro: Rione Alto 8-18', Montedonzelli 12-19', Colli Aminei 12-23'.
+# Fermate bus in Via Cavallino 1-7'; linee ANM 139 e 150 da OSM. Auto senza traffico: Vanvitelli 5-6',
+# Plebiscito 10-11', Centrale 11-12', Beverello 12-13', Capodichino 15'.
+def rows(items):
+    return "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (T(*a), T(*b)) for a, b in items)
+def move_card(icon, title, items, note=""):
+    return ('<div class="move-card"><h3>%s%s</h3><table class="move"><tbody>%s</tbody></table>%s</div>'
+            % (ico(icon), T(*title), rows(items), ('<p class="note">%s</p>' % T(*note)) if note else ""))
+def move_grid():
+    m = move_card("metro", ("Metropolitana Linea 1", "Metro Line 1"), [
+        (("Rione Alto", "Rione Alto"), ("10–15 min a piedi", "10–15 min walk")),
+        (("Montedonzelli", "Montedonzelli"), ("circa 15 min a piedi", "about 15 min walk")),
+        (("Colli Aminei", "Colli Aminei"), ("15–20 min a piedi", "15–20 min walk"))],
+        ("Diretta per Vanvitelli, Museo, Toledo, Municipio (porto) e Garibaldi (stazione centrale).",
+         "Direct to Vanvitelli, Museo, Toledo, Municipio (port) and Garibaldi (central station)."))
+    b = move_card("bus", ("Autobus", "Buses"), [
+        (("Fermate in Via Cavallino", "Stops on Via Cavallino"), ("1–5 min a piedi", "1–5 min walk")),
+        (("Linea 139", "Line 139"), ("verso Piazza Dante", "to Piazza Dante")),
+        (("Linea 150", "Line 150"), ("verso Piazza Garibaldi (stazione)", "to Piazza Garibaldi (station)"))],
+        ("Linee ANM: orari e percorsi possono cambiare, verificali prima di partire.",
+         "ANM lines: timetables and routes may change, check them before you travel."))
+    c = move_card("car", ("In auto o in taxi", "By car or taxi"), [
+        (("Piazza Vanvitelli (Vomero)", "Piazza Vanvitelli (Vomero)"), ("circa 5 min", "about 5 min")),
+        (("Piazza del Plebiscito", "Piazza del Plebiscito"), ("circa 10 min", "about 10 min")),
+        (("Stazione Napoli Centrale", "Napoli Centrale station"), ("circa 12 min", "about 12 min")),
+        (("Porto, Molo Beverello", "Port, Molo Beverello"), ("circa 13 min", "about 13 min")),
+        (("Aeroporto di Capodichino", "Capodichino airport"), ("circa 15 min", "about 15 min"))],
+        ("Tempi senza traffico: nelle ore di punta servono di più.", "Times without traffic: allow longer at rush hour."))
+    h = ('<div class="move-card"><h3>%s%s</h3>%s</div>' % (ico("cross"), T("Ospedali in zona", "Hospitals nearby"), hosp_box()))
+    return '<div class="move-grid">%s%s%s%s</div>' % (m, b, c, h)
+
+def near_list():
+    li = [("metro", ("Metro Linea 1 Rione Alto: 10–15 min a piedi", "Metro Line 1 Rione Alto: 10–15 min walk")),
+          ("bus", ("Autobus 139 e 150 in Via Cavallino", "Buses 139 and 150 on Via Cavallino")),
+          ("car", ("Stazione centrale circa 12 min, aeroporto circa 15 min in auto", "Central station about 12 min, airport about 15 min by car"))]
+    return ('<ul class="near">%s</ul><p class="more"><a href="index.html#dintorni">%s</a></p>'
+            % ("".join('<li>%s<span>%s</span></li>' % (ico(i), T(*t)) for i, t in li), T("Tutti i tempi per muoversi", "All travel times")))
+
 def perks_list():
     return ('<ul class="checks">'
             '<li data-cfg="FLEX_CHECKIN" hidden></li><li data-cfg="LONG_STAY_DISCOUNT" hidden></li><li data-cfg="RECEIPT_FOR_REIMBURSEMENT" hidden></li></ul>')
@@ -338,12 +386,18 @@ def faq():
       '<span data-cfg="CHECKIN" data-tpl="Check-in {v}." hidden></span> <span data-cfg="CHECKOUT" data-tpl="Check-out {v}." hidden></span>', "CHECKIN|CHECKOUT"),
      (T("Dove si trovano gli appartamenti?", "Where are the apartments?"),
       T("In %s, a Napoli, all'Arenella (Rione Alto), sulla collina del Vomero." % ADDR, "At %s, Naples, in Arenella (Rione Alto), on the Vomero hill." % ADDR), ""),
-     (T("Sono adatti a chi lavora in ospedale?", "Are they suitable for people working at the hospital?"),
-      T("Sì: ogni appartamento ha una camera da letto con scrivania e una cucina dove prepararsi i pasti. Entrambi hanno lavatrice e asciugatrice; il Bilocale ha il Wi-Fi.",
-        "Yes: each apartment has a bedroom with a desk and a kitchen to prepare your own meals. Both have a washer and dryer; the One-Bedroom has Wi-Fi."), ""),
+     (T("Come si arriva in centro?", "How do I get to the city centre?"),
+      T("Con la metropolitana Linea 1 dalla stazione Rione Alto, a 10–15 minuti a piedi: è diretta per Vanvitelli, Museo, Toledo, Municipio (porto) e Garibaldi (stazione centrale). In Via Cavallino fermano anche gli autobus ANM 139 e 150. Tutti i tempi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>.",
+        "Take Metro Line 1 from Rione Alto station, a 10–15 minute walk: it runs directly to Vanvitelli, Museo, Toledo, Municipio (port) and Garibaldi (central station). ANM buses 139 and 150 also stop on Via Cavallino. All times are in the <a href=\"index.html#dintorni\">Getting around</a> section."), ""),
+     (T("Quanto dista l'aeroporto? E la stazione?", "How far is the airport? And the station?"),
+      T("In auto o in taxi, senza traffico, l'aeroporto di Capodichino è a circa 15 minuti e la stazione Napoli Centrale a circa 12. In metropolitana la stazione centrale si raggiunge con la Linea 1 fino a Garibaldi.",
+        "By car or taxi, without traffic, Capodichino airport is about 15 minutes away and Napoli Centrale station about 12. By metro, take Line 1 to Garibaldi for the central station."), ""),
+     (T("Si può lavorare da remoto?", "Can I work remotely?"),
+      T("Sì: ogni appartamento ha una camera con scrivania. Il Bilocale ha il Wi-Fi.",
+        "Yes: each apartment has a bedroom with a desk. The One-Bedroom has Wi-Fi."), ""),
      (T("Quali ospedali ci sono in zona?", "Which hospitals are in the area?"),
-      T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s. I tempi indicativi sono nella sezione <a href=\"#ospedali\">Ospedali</a>." % HOSP,
-        "Arenella is a hospital district of Naples: the area includes %s. Approximate times are in the <a href=\"#ospedali\">Hospitals</a> section." % HOSP_EN), ""),
+      T("Nella zona si trovano %s. I tempi indicativi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>." % HOSP,
+        "The area includes %s. Approximate times are in the <a href=\"index.html#dintorni\">Getting around</a> section." % HOSP_EN), ""),
      (T("Posso prenotare per più settimane?", "Can I book for several weeks?"),
       T("Gli appartamenti sono pensati per soggiorni brevi e medi.", "The apartments are meant for short and medium stays.")
       + ' <span data-if="EMAIL|WHATSAPP|PHONE|API_BASE" hidden>' + T("Scrivici le date che ti servono e ti rispondiamo.", "Tell us the dates you need and we will reply.") + '</span>'
@@ -382,17 +436,16 @@ def build_index():
 <section id="appartamenti"><div class="wrap"><span class="eyebrow">%(apts)s</span>
 <h2>%(bv)s</h2>
 <div class="cards">%(cards)s</div></div></section>
-<section id="ospedali" class="band"><div class="wrap"><span class="eyebrow on-dark">%(he)s</span>
+<section id="dintorni" class="band"><div class="wrap"><span class="eyebrow on-dark">%(he)s</span>
 <h2>%(hh)s</h2><p class="prose">%(hp)s</p>
+%(move)s
 <p class="prose strong" data-cfg="MONTHLY_STAYS" hidden></p>
-<div class="band-grid">
-<div class="table-card"><h3>%(tt)s</h3>%(hosp_box)s</div>
-<div class="perks">
+<div class="perks perks-row">
 <div class="perk" data-if="LONG_STAY_DISCOUNT" hidden>%(pi1)s<div><h3>%(pt1)s</h3><p data-cfg="LONG_STAY_DISCOUNT" hidden></p></div></div>
 <div class="perk" data-if="FLEX_CHECKIN" hidden>%(pi2)s<div><h3>%(pt2)s</h3><p data-cfg="FLEX_CHECKIN" hidden></p></div></div>
 <div class="perk" data-if="RECEIPT_FOR_REIMBURSEMENT" hidden>%(pi3)s<div><h3>%(pt3)s</h3><p data-cfg="RECEIPT_FOR_REIMBURSEMENT" hidden></p></div></div>
 <div class="perk">%(pi4)s<div><h3>%(pt4)s</h3><p>%(pp4)s</p></div></div>
-</div></div></div></section>
+</div></div></section>
 <section class="who"><div class="wrap"><span class="eyebrow">%(why)s</span>
 <h2>%(why2)s</h2>
 <div class="grid3">
@@ -411,39 +464,39 @@ def build_index():
 ''' % dict(
         hero=img("verde/hero-crop", alt("verde/hero-crop"), "100vw", eager=True, extra='class="pos-home"'),
         eb=T("Arenella · Napoli", "Arenella · Naples"),
-        h1=T("Appartamenti a due passi da Cardarelli, Policlinico e Pascale", "Apartments a short walk from Cardarelli, Policlinico and Pascale hospitals"),
-        lead=T("Per chi lavora in ospedale o ha un familiare ricoverato: due appartamenti curati, con cucina, per soggiorni di giorni, settimane o mesi. Benvenuti anche i turisti.",
-               "For those who work at the hospital or have a relative in care: two well-kept apartments with a kitchen, for stays of days, weeks or months. Tourists are welcome too."),
+        h1=T("La tua casa a Napoli, sulla collina del Vomero", "Your home in Naples, on the Vomero hill"),
+        lead=T("Due appartamenti curati all'Arenella, con cucina attrezzata, lavatrice e asciugatrice e aria condizionata. Per una vacanza, per lavoro o per un soggiorno di settimane.",
+               "Two well-kept apartments in Arenella, with a fitted kitchen, washer and dryer and air conditioning. For a holiday, for work or for a stay of several weeks."),
         disc=T("Scopri gli appartamenti", "Discover the apartments"), hosp=T("Vicino agli ospedali", "Near the hospitals"),
         apts=T("Gli appartamenti", "The apartments"), bv=T("Bilocale o Trilocale?", "One-Bedroom or Large Apartment?"), cards=cards,
-        hosp_box=hosp_box(), tt=T("Tempi dagli ospedali", "Times to the hospitals"),
-        he=T("Vicino agli ospedali", "Near the hospitals"), hh=T("Per chi viene in ospedale", "If you are coming to the hospital"),
-        hp=T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s. Gli appartamenti sono pensati per chi ha bisogno di fermarsi qualche giorno o qualche settimana." % HOSP,
-             "Arenella is a hospital district of Naples: the area includes %s. The apartments are meant for those who need to stay a few days or a few weeks." % HOSP_EN),
+        move=move_grid(),
+        he=T("Come muoversi", "Getting around"), hh=T("Metro, autobus e centro città", "Metro, buses and the city centre"),
+        hp=T("L'autobus ferma in Via Cavallino, la metropolitana Linea 1 è a pochi minuti a piedi e porta dritta in centro, al porto e alla stazione centrale.",
+             "The bus stops on Via Cavallino, and metro Line 1 is a few minutes' walk away, running straight to the centre, the port and the central station."),
         pi1=ico("calendar"), pt1=T("Soggiorni lunghi", "Long stays"),
-        pi2=ico("clock"), pt2=T("Arrivo dopo il turno", "Arriving after a shift"),
+        pi2=ico("clock"), pt2=T("Arrivo flessibile", "Flexible arrival"),
         pi3=ico("doc"), pt3=T("Per il rimborso", "For reimbursement"),
         pi4=ico("hob"), pt4=T("Come a casa", "Like home"),
         pp4=T("Cucina attrezzata, lavatrice e asciugatrice in ogni appartamento.", "A fitted kitchen, washer and dryer in each apartment."),
-        why=T("Per chi è pensato", "Who it is for"), why2=T("Una casa, non una camera d'albergo", "A home, not a hotel room"),
-        hi1=ico("desk"), ht1=T("Medici e personale sanitario", "Doctors and healthcare staff"),
-        hq1=T("Per turni, trasferte e rotazioni: una camera con scrivania, una cucina dove prepararti i pasti, lavatrice e asciugatrice in entrambi, Wi-Fi nel Bilocale.",
-              "For shifts, assignments and rotations: a bedroom with a desk, a kitchen to prepare your own meals, a washer and dryer in both, Wi-Fi in the One-Bedroom."),
-        hi2=ico("home"), ht2=T("Familiari di pazienti", "Patients' families"),
-        hq2=T("Mentre un tuo caro è in ospedale, uno spazio tuo dove cucinare e stare insieme. Il Bilocale ha una camera matrimoniale; il Trilocale in più due divani letto.",
-              "While a loved one is in hospital, a place of your own to cook and be together. The One-Bedroom has a double bedroom; the Large Apartment adds two sofa beds."),
-        hi3=ico("sun"), ht3=T("Turisti", "Tourists"),
-        hq3=T("Se vieni a Napoli in vacanza, la collina del Vomero è una base tranquilla, in appartamenti con carattere e cucina attrezzata.",
-              "If you are visiting Naples on holiday, the Vomero hill is a quiet base, in apartments with character and a fitted kitchen."),
+        why=T("Perché sceglierci", "Why stay with us"), why2=T("Una casa, non una camera d'albergo", "A home, not a hotel room"),
+        hi1=ico("sun"), ht1=T("In vacanza", "On holiday"),
+        hq1=T("Una base tranquilla sul Vomero, lontana dal caos ma collegata al centro: la sera torni in una casa vera, con cucina e un divano tutto tuo.",
+              "A quiet base on the Vomero, away from the bustle but connected to the centre: in the evening you come back to a real home, with a kitchen and a sofa of your own."),
+        hi2=ico("desk"), ht2=T("Per lavoro", "For work"),
+        hq2=T("Trasferte, corsi, incarichi di qualche settimana: una camera con scrivania, la cucina per i pasti, lavatrice e asciugatrice. Tariffe ridotte per i soggiorni lunghi.",
+              "Business trips, courses, assignments of a few weeks: a bedroom with a desk, a kitchen for your meals, a washer and dryer. Reduced rates for long stays."),
+        hi3=ico("home"), ht3=T("In famiglia o in gruppo", "With family or friends"),
+        hq3=T("Il Trilocale ha una camera matrimoniale e due divani letto: spazio per stare insieme, cucinare e organizzarsi senza rinunce.",
+              "The Large Apartment has a double bedroom and two sofa beds: room to be together, cook and settle in comfortably."),
         where=T("Dove siamo", "Where we are"), vom=T("Arenella e Vomero", "Arenella and Vomero"),
-        loc=T("Siamo all'Arenella (Rione Alto), sulla collina del Vomero: una zona residenziale dove si trovano diversi ospedali (%s)." % HOSP,
-              "We are in Arenella (Rione Alto), on the Vomero hill: a residential area home to several hospitals (%s)." % HOSP_EN),
+        loc=T("Siamo all'Arenella (Rione Alto), sulla collina del Vomero: un quartiere residenziale e tranquillo, con supermercati e farmacia a pochi minuti a piedi, l'autobus sotto casa e la metropolitana Linea 1 per arrivare in centro.",
+              "We are in Arenella (Rione Alto), on the Vomero hill: a quiet residential neighbourhood with supermarkets and a pharmacy a few minutes' walk away, the bus right outside and metro Line 1 to reach the city centre."),
         osm=T("Apri in Google Maps", "Open in Google Maps"),
         addr=ADDR, city=CITY, map=OSM % T("Mappa: Via Bernardo Cavallino, Napoli", "Map: Via Bernardo Cavallino, Naples"),
         booking=booking(), bk=T("Scegli le date", "Choose your dates"), faqh=T("Domande frequenti", "Frequently asked questions"), faq=faq())
-    d = T("Appartamenti all'Arenella, a Napoli, vicino a Cardarelli, Policlinico Federico II, Monaldi, CTO e Pascale: per personale sanitario, familiari di pazienti e turisti. Via Bernardo Cavallino 115/D.",
-          "Apartments in Arenella, Naples, close to Cardarelli, Policlinico Federico II, Monaldi, CTO and Pascale hospitals: for healthcare staff, patients' families and tourists. Via Bernardo Cavallino 115/D.")
-    page("index.html", T("Cavallino Apartments · Appartamenti vicino agli ospedali, Arenella, Napoli", "Cavallino Apartments · Apartments near the hospitals, Arenella, Naples"),
+    d = T("Due appartamenti con cucina all'Arenella, sulla collina del Vomero a Napoli: per vacanze, lavoro e soggiorni lunghi. Metro e autobus vicini. Via Bernardo Cavallino 115/D.",
+          "Two apartments with a kitchen in Arenella, on the Vomero hill in Naples: for holidays, work and long stays. Metro and buses nearby. Via Bernardo Cavallino 115/D.")
+    page("index.html", T("Cavallino Apartments · Appartamenti al Vomero, Napoli", "Cavallino Apartments · Apartments in Vomero, Naples"),
          d, "img/og-home.jpg", body, lodging(NAME, d, "img/og-home.jpg", "index.html" if lang == "it" else "en/index.html"), hero="verde/hero-crop")
 
 def build_apt(a):
@@ -500,11 +553,11 @@ def build_apt(a):
            chips=chips(a), mos=mos, grid=ico("grid"), showall=T("Mostra tutte le foto", "Show all photos"), total=total,
            how=T("Come è fatto", "What it is like"), intro=T(*d["intro"]), mg=T("Fino a {v} ospiti", "Up to {v} guests"),
            pr=T("Da {v} € a notte", "From €{v} per night"), cin=d["cin"], rbr=T("Stanza per stanza", "Room by room"),
-           wk=T("Per chi lavora in ospedale", "For hospital staff"), work=T(*d["work"]), hbox=hosp_box(), perks=perks_list(),
+           wk=T("Comodità", "Comforts"), work=T(*d["work"]), hbox=near_list(), perks=perks_list(),
            rooms=rooms, find=T("Cosa trovi", "What you will find"), amen=amen, booking=booking(a),
            oth=T("Vuoi vedere anche l'altro?", "Want to see the other one?"), ocls="sage" if other == "verde" else "dark",
            oslug=APT[other]["slug"], oname=aname(other))
-    desc = T("%s all'Arenella, Napoli, vicino agli ospedali: " % nm, "%s in Arenella, Naples, close to the hospitals: " % nm) + T(*d["tagline"])
+    desc = T("%s all'Arenella, sulla collina del Vomero a Napoli: " % nm, "%s in Arenella, on the Vomero hill in Naples: " % nm) + T(*d["tagline"])
     path = (d["slug"] + ".html") if lang == "it" else "en/%s.html" % d["slug"]
     page(d["slug"] + ".html", "%s · %s · %s" % (nm, NAME, T("Arenella, Napoli", "Arenella, Naples")), desc, d["og"], body,
          lodging("%s – %s" % (NAME, nm), desc, d["og"], path), hero=d["hero"])

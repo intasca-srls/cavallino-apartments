@@ -36,7 +36,7 @@ window.CONFIG = {
     { name: "CTO",                      walk: { it: "circa 30 min", en: "about 30 min" }, car: "5–10 min" }
   ],
   // Frasi confermate dal titolare (testo o {it,en}); vuote = non mostrate
-  FLEX_CHECKIN: { it: "Check-in flessibile, anche a tarda ora dopo un turno.", en: "Flexible check-in, even late after a shift." },
+  FLEX_CHECKIN: { it: "Check-in flessibile, anche in tarda serata.", en: "Flexible check-in, even late in the evening." },
   LONG_STAY_DISCOUNT: { it: "Tariffe ridotte per soggiorni di più settimane.", en: "Reduced rates for stays of several weeks." },
   RECEIPT_FOR_REIMBURSEMENT: "",   // tolto su richiesta del titolare (24/12)
   MONTHLY_STAYS: { it: "Soggiorni di settimane e di mesi.", en: "Stays of weeks and months." },
