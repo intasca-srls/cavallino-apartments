@@ -136,10 +136,10 @@ APT = {
               "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and a small balcony."),
   "intro": ("Una zona giorno aperta con cucina a vista, una camera matrimoniale e un piccolo balcone con tavolino. I toni sono quelli del mare e della sabbia, con dettagli senape e grandi immagini di statue classiche sulle pareti.",
             "An open living area with kitchen, a double bedroom and a small balcony with a bistro table. The tones are sea and sand, with mustard details and large images of classical statues on the walls."),
-  "work": ("Camera matrimoniale con scrivania, Wi-Fi e una cucina dove prepararti i pasti. Cardarelli, Policlinico e Pascale sono a pochi minuti: qui sotto i tempi indicativi dalla via.",
-           "A double bedroom with a desk, Wi-Fi and a kitchen to prepare your own meals. Cardarelli, Policlinico and Pascale are a few minutes away: approximate times from the street below."),
+  "work": ("Camera matrimoniale con scrivania, Wi-Fi, una cucina dove prepararti i pasti, lavatrice e asciugatrice. Cardarelli, Policlinico e Pascale sono a pochi minuti: qui sotto i tempi indicativi dalla via.",
+           "A double bedroom with a desk, Wi-Fi, a kitchen to prepare your own meals, and a washer and dryer. Cardarelli, Policlinico and Pascale are a few minutes away: approximate times from the street below."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("hob","Cucina a vista","Open kitchen"),("shower","Bagno con doccia","Bathroom with shower"),
-            ("ac","Aria condizionata","Air conditioning"),("balcony","Balcone","Balcony"),("wifi","Wi-Fi","Wi-Fi")],
+            ("ac","Aria condizionata","Air conditioning"),("balcony","Balcone","Balcony"),("wifi","Wi-Fi","Wi-Fi"),("washer","Lavatrice e asciugatrice","Washer and dryer")],
   "rooms": [
    ("soggiorno", ("Zona giorno","Living area"), ("Ambiente aperto con divano color petrolio, TV a parete e un tavolo rotondo con quattro sedie. Le pareti portano grandi immagini di statue classiche.","An open space with a teal sofa, wall-mounted TV and a round table with four chairs. The walls feature large images of classical statues."), 4),
    ("cucina", ("Cucina","Kitchen"), ("Cucina a vista con forno, piano a induzione, microonde, bollitore e macchina per il caffè a capsule.","Open kitchen with oven, induction hob, microwave, kettle and capsule coffee machine."), 3),
@@ -154,7 +154,7 @@ APT = {
    ("kitchen","kettle","Bollitore","Kettle"), ("kitchen","coffee","Macchina caffè a capsule","Capsule coffee machine"),
    ("bath","shower","Doccia a pioggia","Rain shower"), ("bath","drop","Bidet","Bidet"), ("bath","towel","Termoarredo","Towel radiator"), ("bath","bottle","Prodotti di cortesia","Courtesy toiletries"),
    ("comfort","ac","Aria condizionata in camera","Air conditioning in the bedroom"), ("comfort","tv","TV in soggiorno e in camera","TV in living room and bedroom"),
-   ("comfort","sofa","Divano","Sofa"), ("comfort","balcony","Balcone con tavolino","Balcony with bistro table"),
+   ("comfort","sofa","Divano","Sofa"), ("comfort","balcony","Balcone con tavolino","Balcony with bistro table"), ("comfort","washer","Lavatrice e asciugatrice","Washing machine and dryer"),
    ("work","desk","Scrivania","Desk"), ("work","wifi","Wi-Fi","Wi-Fi")],
  },
  "verde": {
@@ -329,7 +329,7 @@ def faq():
       T("Sì, in entrambi gli appartamenti ci sono forno, piano a induzione, microonde e macchina per il caffè a capsule.",
         "Yes, both apartments have an oven, induction hob, microwave and capsule coffee machine."), ""),
      (T("C'è la lavatrice?", "Is there a washing machine?"),
-      T("Il Trilocale ha lavatrice e asciugatrice.", "The Large Apartment has a washing machine and a dryer."), ""),
+      T("Sì, entrambi gli appartamenti hanno lavatrice e asciugatrice.", "Yes, both apartments have a washing machine and a dryer."), ""),
      (T("Quanti ospiti può ospitare ogni appartamento?", "How many guests does each apartment sleep?"),
       '<span data-cfg="MAX_GUESTS.bilocale" data-tpl="%s" hidden></span> <span data-cfg="MAX_GUESTS.trilocale" data-tpl="%s" hidden></span>'
       % (T("Il Bilocale: fino a {v} ospiti.", "The One-Bedroom: up to {v} guests."),
@@ -339,8 +339,8 @@ def faq():
      (T("Dove si trovano gli appartamenti?", "Where are the apartments?"),
       T("In %s, a Napoli, all'Arenella (Rione Alto), sulla collina del Vomero." % ADDR, "At %s, Naples, in Arenella (Rione Alto), on the Vomero hill." % ADDR), ""),
      (T("Sono adatti a chi lavora in ospedale?", "Are they suitable for people working at the hospital?"),
-      T("Sì: ogni appartamento ha una camera da letto con scrivania e una cucina dove prepararsi i pasti. Il Bilocale ha il Wi-Fi; il Trilocale ha lavatrice e asciugatrice.",
-        "Yes: each apartment has a bedroom with a desk and a kitchen to prepare your own meals. The One-Bedroom has Wi-Fi; the Large Apartment has a washer and dryer."), ""),
+      T("Sì: ogni appartamento ha una camera da letto con scrivania e una cucina dove prepararsi i pasti. Entrambi hanno lavatrice e asciugatrice; il Bilocale ha il Wi-Fi.",
+        "Yes: each apartment has a bedroom with a desk and a kitchen to prepare your own meals. Both have a washer and dryer; the One-Bedroom has Wi-Fi."), ""),
      (T("Quali ospedali ci sono in zona?", "Which hospitals are in the area?"),
       T("L'Arenella è un'area ospedaliera di Napoli: nella zona si trovano %s. I tempi indicativi sono nella sezione <a href=\"#ospedali\">Ospedali</a>." % HOSP,
         "Arenella is a hospital district of Naples: the area includes %s. Approximate times are in the <a href=\"#ospedali\">Hospitals</a> section." % HOSP_EN), ""),
@@ -403,7 +403,7 @@ def build_index():
 <h2>%(vom)s</h2>
 <p>%(loc)s</p>
 <address>%(addr)s<br>80131 %(city)s</address>
-<p><a class="link" href="https://www.openstreetmap.org/#map=16/40.86025/14.22825" rel="noopener" target="_blank">%(osm)s</a></p></div>
+<p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Bernardo+Cavallino+115%%2FD%%2C+80131+Napoli" rel="noopener" target="_blank">%(osm)s</a></p></div>
 %(map)s</div></section>
 %(booking)s
 <section id="faq"><div class="wrap narrow"><span class="eyebrow">FAQ</span><h2>%(faqh)s</h2>
@@ -424,11 +424,11 @@ def build_index():
         pi2=ico("clock"), pt2=T("Arrivo dopo il turno", "Arriving after a shift"),
         pi3=ico("doc"), pt3=T("Per il rimborso", "For reimbursement"),
         pi4=ico("hob"), pt4=T("Come a casa", "Like home"),
-        pp4=T("Cucina attrezzata in ogni appartamento; lavatrice e asciugatrice nel Trilocale.", "A fitted kitchen in each apartment; washer and dryer in the Large Apartment."),
+        pp4=T("Cucina attrezzata, lavatrice e asciugatrice in ogni appartamento.", "A fitted kitchen, washer and dryer in each apartment."),
         why=T("Per chi è pensato", "Who it is for"), why2=T("Una casa, non una camera d'albergo", "A home, not a hotel room"),
         hi1=ico("desk"), ht1=T("Medici e personale sanitario", "Doctors and healthcare staff"),
-        hq1=T("Per turni, trasferte e rotazioni: una camera con scrivania, una cucina dove prepararti i pasti, Wi-Fi nel Bilocale, lavatrice e asciugatrice nel Trilocale.",
-              "For shifts, assignments and rotations: a bedroom with a desk, a kitchen to prepare your own meals, Wi-Fi in the One-Bedroom, washer and dryer in the Large Apartment."),
+        hq1=T("Per turni, trasferte e rotazioni: una camera con scrivania, una cucina dove prepararti i pasti, lavatrice e asciugatrice in entrambi, Wi-Fi nel Bilocale.",
+              "For shifts, assignments and rotations: a bedroom with a desk, a kitchen to prepare your own meals, a washer and dryer in both, Wi-Fi in the One-Bedroom."),
         hi2=ico("home"), ht2=T("Familiari di pazienti", "Patients' families"),
         hq2=T("Mentre un tuo caro è in ospedale, uno spazio tuo dove cucinare e stare insieme. Il Bilocale ha una camera matrimoniale; il Trilocale in più due divani letto.",
               "While a loved one is in hospital, a place of your own to cook and be together. The One-Bedroom has a double bedroom; the Large Apartment adds two sofa beds."),
@@ -438,7 +438,7 @@ def build_index():
         where=T("Dove siamo", "Where we are"), vom=T("Arenella e Vomero", "Arenella and Vomero"),
         loc=T("Siamo all'Arenella (Rione Alto), sulla collina del Vomero: una zona residenziale dove si trovano diversi ospedali (%s)." % HOSP,
               "We are in Arenella (Rione Alto), on the Vomero hill: a residential area home to several hospitals (%s)." % HOSP_EN),
-        osm=T("Apri la mappa su OpenStreetMap", "Open the map on OpenStreetMap"),
+        osm=T("Apri in Google Maps", "Open in Google Maps"),
         addr=ADDR, city=CITY, map=OSM % T("Mappa: Via Bernardo Cavallino, Napoli", "Map: Via Bernardo Cavallino, Naples"),
         booking=booking(), faqh=T("Domande frequenti", "Frequently asked questions"), faq=faq())
     d = T("Appartamenti all'Arenella, a Napoli, vicino a Cardarelli, Policlinico Federico II, Monaldi, CTO e Pascale: per personale sanitario, familiari di pazienti e turisti. Via Bernardo Cavallino 115/D.",

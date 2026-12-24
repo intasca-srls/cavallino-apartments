@@ -38,7 +38,7 @@ window.CONFIG = {
   // Frasi confermate dal titolare (testo o {it,en}); vuote = non mostrate
   FLEX_CHECKIN: { it: "Check-in flessibile, anche a tarda ora dopo un turno.", en: "Flexible check-in, even late after a shift." },
   LONG_STAY_DISCOUNT: { it: "Tariffe ridotte per soggiorni di più settimane.", en: "Reduced rates for stays of several weeks." },
-  RECEIPT_FOR_REIMBURSEMENT: { it: "Documentazione del soggiorno intestata, per chi chiede il rimborso all'ospedale o all'azienda.", en: "Stay documentation issued in your name, for those claiming reimbursement from the hospital or employer." },
+  RECEIPT_FOR_REIMBURSEMENT: "",   // tolto su richiesta del titolare (24/12)
   MONTHLY_STAYS: { it: "Soggiorni di settimane e di mesi.", en: "Stays of weeks and months." },
 
   // Backend prenotazioni (InTasca 360). Vuoto = modulo di richiesta via email/WhatsApp
