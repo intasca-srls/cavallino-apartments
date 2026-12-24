@@ -1,5 +1,20 @@
 # Da confermare prima della pubblicazione
 
+**Stato al 24/12/2026.** L'anteprima è online su https://intasca-srls.github.io/cavallino-apartments/ ed è nascosta ai motori di ricerca.
+
+Prossimi passi, in ordine:
+1. CIN dei due alloggi: si chiede con lo SPID della proprietaria su bdsr.ministeroturismo.gov.it, oppure si verifica con la professionista se è già stato richiesto.
+2. SUAP del secondo alloggio: la ricevuta in nostro possesso riguarda solo il SUB 5.
+3. Dati del sito (elenco sotto).
+4. OK per il dominio cavallinoapartments.it (circa 10–15 € l'anno).
+5. Account Beds24: circa 23–24 € al mese con due alloggi e due canali.
+6. Annunci su Booking e Airbnb, a nome della proprietaria.
+7. Stripe, sempre a nome della proprietaria.
+8. Collegamento a InTasca 360 secondo `API-CONTRATTO.md`.
+9. Alloggiati Web e tassa di soggiorno.
+
+Per andare in produzione: `PREVIEW=0 python -E -P strumenti/genera.py <URL>`.
+
 Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte del sito che lo usa resta nascosta (nessun segnaposto visibile).
 
 ## Dati del sito (config.js)
