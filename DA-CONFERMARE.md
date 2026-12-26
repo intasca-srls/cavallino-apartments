@@ -22,7 +22,7 @@ Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte
 - `PHONE`, `EMAIL`, `WHATSAPP` (solo cifre con prefisso, es. 39081...): senza almeno email o WhatsApp (o `API_BASE`) il box di prenotazione e i link "Prenota" spariscono.
 - `OWNER_NAME`, `OWNER_ADDRESS`, `OWNER_VAT`, `PRIVACY_EMAIL`: titolare del trattamento per privacy/cookie.
 - `PRICES.bilocale`, `PRICES.trilocale`: prezzo "da" a notte.
-- `MAX_GUESTS.bilocale`, `MAX_GUESTS.trilocale`: ospiti massimi (Trilocale: probabile 6, da confermare). Valida anche il numero di ospiti nel modulo.
+- `MAX_GUESTS.bilocale`, `MAX_GUESTS.trilocale`: ospiti massimi. 26/12: 4 il Bilocale, 6 il Trilocale (il titolare ha detto «app. 1 max 6, app. 2 max 4»: abbinati in base ai letti). Valida anche il numero di ospiti nel modulo.
 - `CHECKIN`, `CHECKOUT`: orari (compaiono nelle FAQ).
 - `API_BASE`: indirizzo del backend InTasca 360 (vedi API-CONTRATTO.md).
 
@@ -31,12 +31,12 @@ Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte
 - `MONTHLY_STAYS`, `LONG_STAY_DISCOUNT` (tariffe ridotte per piu' settimane, senza percentuale), `FLEX_CHECKIN` (anche a tarda ora dopo un turno, nessuna promessa 24h), `RECEIPT_FOR_REIMBURSEMENT`.
 - DA DECIDERE (titolare): il tipo di documento fiscale per `RECEIPT_FOR_REIMBURSEMENT`. Il sito scrive solo "documentazione del soggiorno intestata, per chi chiede il rimborso all'ospedale o all'azienda" e non usa la parola "fattura" (locazione breve non in regime d'impresa).
 - Indirizzo: Via Bernardo Cavallino 115/D (il civico non e' in OpenStreetMap: la mappa mostra la via, senza segnaposto).
-- Affermazioni da verificare: "Arenella (Rione Alto)" come zona; elenco ospedali "nella zona"; Wi-Fi solo nel Bilocale; Trilocale con "due divani letto in piu'".
+- Affermazioni da verificare: "Arenella (Rione Alto)" come zona; elenco ospedali "nella zona"; Trilocale con "due divani letto in piu'".
 
 ## Fatti non dichiarati sul sito (verificare e, se veri, aggiungere)
 - Piano, ascensore, parcheggio, metri quadri.
 - Distanze da metro/funicolare/centro/attrazioni (quelle degli ospedali sono gia' in config) (la zona è descritta solo in modo generico).
-- Wi-Fi nel Trilocale (nelle foto compare solo il router del Bilocale): oggi è elencato solo per il Bilocale.
+- Wi-Fi: confermato in entrambi (26/12).
 - Biancheria, prodotti di cortesia nel Trilocale, culle, animali, fumo, politica di cancellazione, cauzione, tassa di soggiorno.
 - Numero di posti letto effettivo (Bilocale: il divano è un letto?).
 

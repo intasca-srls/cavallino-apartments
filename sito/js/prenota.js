@@ -30,13 +30,17 @@
     var n=(parseInt(i.value,10)||1)+(+b.dataset.step),mx=parseInt(i.max,10)||99;
     i.value=Math.max(1,Math.min(mx,n));i.dispatchEvent(new Event("change",{bubbles:true}));
   });
+  // Ospiti massimi dell'appartamento scelto (valgono anche senza canale); se si cambia casa il numero scende al massimo
+  var f=box.querySelector("form"), $=function(n){return f.elements[n]};
+  function maxFor(){var m=(C.MAX_GUESTS||{})[$("alloggio").value];return m?parseInt(m,10):0}
+  function syncMax(){var m=maxFor(),o=$("ospiti");if(m){o.max=m;if(+o.value>m)o.value=m}else o.removeAttribute("max")}
+  $("alloggio").addEventListener("change",syncMax);
   // Nessun canale ancora configurato: restano calendario, appartamento e ospiti; i pulsanti d'invio arrivano col primo canale
   if(!api&&!hasMail&&!hasWa){
     var ms=/[?&]alloggio=(bilocale|trilocale)/.exec(location.search),sel=box.querySelector("select");
     if(ms&&sel&&!box.dataset.apt)sel.value=ms[1];
-    return;
+    syncMax();return;
   }
-  var f=box.querySelector("form"), $=function(n){return f.elements[n]};
   var msg=box.querySelector(".bmsg"), more=box.querySelector(".bmore"), msgData=box.querySelectorAll(".msgdata");
   var bGo=box.querySelector('[data-act="go"]'), bPay=box.querySelector('[data-act="pay"]'),
       bMail=box.querySelector('[data-act="mail"]'), bWa=box.querySelector('[data-act="wa"]');
@@ -44,9 +48,7 @@
   function say(t,err){msg.textContent=t;msg.className="bmsg"+(err?" err":"");msg.hidden=!t}
   var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
   var today=iso(new Date());
-  function maxFor(){var m=(C.MAX_GUESTS||{})[$("alloggio").value];return m?parseInt(m,10):0}
-  function syncMax(){var m=maxFor();if(m)$("ospiti").max=m;else $("ospiti").removeAttribute("max")}
-  $("alloggio").addEventListener("change",function(){syncMax();reset()});
+  $("alloggio").addEventListener("change",function(){reset()});
   syncMax();
 
   // modalità

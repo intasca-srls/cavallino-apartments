@@ -171,7 +171,7 @@ APT = {
   "work": ("Camera matrimoniale con scrivania, due divani letto, una cucina dove prepararsi i pasti, lavatrice e asciugatrice: spazio per una famiglia o un piccolo gruppo, anche per soggiorni lunghi.",
            "A double bedroom with a desk, two sofa beds, a kitchen to prepare your own meals, and a washer and dryer: room for a family or a small group, even for long stays."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("sofa","Due divani letto","Two sofa beds"),("hob","Cucina open space","Open-plan kitchen"),
-            ("shower","Bagno con doccia","Bathroom with shower"),("washer","Lavatrice e asciugatrice","Washer and dryer"),("ac","Aria condizionata","Air conditioning")],
+            ("shower","Bagno con doccia","Bathroom with shower"),("washer","Lavatrice e asciugatrice","Washer and dryer"),("ac","Aria condizionata","Air conditioning"),("wifi","Wi-Fi","Wi-Fi")],
   "rooms": [
    ("soggiorno", ("Zona giorno e cucina","Living area and kitchen"), ("Open space con cucina moderna scura (forno, piano a induzione, doppio lavello, microonde, macchina caffè a capsule), separé in listelli di legno e parete verde con TV.","Open plan with a modern dark kitchen (oven, induction hob, double sink, microwave, capsule coffee machine), a wooden slat divider and a green feature wall with TV."), 5),
    ("divano-letto", ("Divano letto","Sofa bed"), ("Il divano della zona giorno si apre in un letto matrimoniale.","The sofa in the living area opens into a double bed."), 1),
@@ -188,7 +188,7 @@ APT = {
    ("bath","shower","Doccia walk-in","Walk-in shower"), ("bath","drop","Bidet","Bidet"), ("bath","towel","Termoarredo","Towel radiator"),
    ("comfort","ac","Aria condizionata in camera","Air conditioning in the bedroom"), ("comfort","tv","TV in soggiorno e in camera","TV in living room and bedroom"),
    ("comfort","washer","Lavatrice e asciugatrice","Washing machine and dryer"),
-   ("work","desk","Scrivania","Desk")],
+   ("work","desk","Scrivania","Desk"), ("work","wifi","Wi-Fi","Wi-Fi")],
  },
 }
 GROUPS = [("sleep", "Dormire", "Sleeping"), ("kitchen", "Cucina", "Kitchen"), ("bath", "Bagno", "Bathroom"), ("comfort", "Comfort", "Comfort"), ("work", "Lavoro", "Work")]
@@ -407,8 +407,8 @@ def faq():
       T("Sì, su richiesta: ti veniamo a prendere e ti riaccompagniamo all'aeroporto, alla stazione centrale o al porto. È a pagamento: il prezzo te lo diamo quando prenoti.",
         "Yes, on request: we can pick you up and take you back to the airport, the central station or the port. It is a paid service: we will give you the price when you book."), ""),
      (T("Si può lavorare da remoto?", "Can I work remotely?"),
-      T("Sì: ogni appartamento ha una camera con scrivania. Il Bilocale ha il Wi-Fi.",
-        "Yes: each apartment has a bedroom with a desk. The One-Bedroom has Wi-Fi."), ""),
+      T("Sì: ogni appartamento ha il Wi-Fi e una camera con scrivania.",
+        "Yes: each apartment has Wi-Fi and a bedroom with a desk."), ""),
      (T("Quali ospedali ci sono in zona?", "Which hospitals are in the area?"),
       T("Nella zona si trovano %s. I tempi indicativi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>." % HOSP,
         "The area includes %s. Approximate times are in the <a href=\"index.html#dintorni\">Getting around</a> section." % HOSP_EN), ""),

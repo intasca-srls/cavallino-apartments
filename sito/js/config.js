@@ -24,7 +24,7 @@ window.CONFIG = {
   CHECKOUT: "",          // es. "entro le 10:30"
 
   // Ospiti massimi per alloggio (numero)
-  MAX_GUESTS: { bilocale: "", trilocale: "" },
+  MAX_GUESTS: { bilocale: 4, trilocale: 6 },
 
   // Frasi opzionali: se valorizzate (testo libero, oppure {it:"...", en:"..."} per le due lingue) compaiono; vuote = nascoste
   // Tempi indicativi dalla via (calcolati su routing OSM; il civico non e' mappato). In auto: traffico permettendo.
