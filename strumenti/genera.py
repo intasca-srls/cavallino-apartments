@@ -225,7 +225,7 @@ def head(name, title, desc, ogimg, jsonld=None, hero=None, nolang=False):
 <link rel="apple-touch-icon" href="%(p)sapple-touch-icon.png">
 <link rel="manifest" href="%(p)ssite.webmanifest">
 %(pre)s
-<link rel="stylesheet" href="%(p)scss/style.css">
+<link rel="stylesheet" href="%(p)scss/style.css"><noscript><style>.booking{display:none}</style></noscript>
 %(ld)s
 </head>
 <body>
@@ -242,11 +242,11 @@ def header(name, nolang=False):
     book = "#prenota" if name in ("index.html", "bilocale.html", "trilocale.html") else ix + "#prenota"
     ol = "en" if lang == "it" else "it"
     sw = "" if nolang else '<li><a class="lang" href="%s" hreflang="%s" lang="%s" aria-label="%s">%s</a></li>' % (
-        other_lang_href(name), ol, ol, "English" if ol == "en" else "Italiano", ol.upper())
-    return ('<header class="top"><div class="wrap nav">\n<a class="brand" href="%s" aria-label="%s"><img src="%sfavicon.svg" width="34" height="34" alt=""><span>Cavallino<small>Apartments · Napoli</small></span></a>\n'
+        other_lang_href(name), ol, ol, "EN, English" if ol == "en" else "IT, Italiano", ol.upper())
+    return ('<header class="top"><div class="wrap nav">\n<a class="brand" href="%s"><img src="%sfavicon.svg" width="34" height="34" alt=""><span>Cavallino <small>Apartments · Napoli</small></span></a>\n'
             '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="%s">%s%s</button>\n'
             '<ul id="menu">%s<li><a class="btn sm" href="%s" data-needs-booking>%s</a></li>%s</ul>\n</div></header>\n') % (
-        ix, NAME, P(), T("Menu", "Menu"), ico("menu", "i-open"), ico("close", "i-close"), lis, book, T("Prenota", "Book"), sw)
+        ix, P(), T("Menu", "Menu"), ico("menu", "i-open"), ico("close", "i-close"), lis, book, T("Prenota", "Book"), sw)
 
 def footer():
     return '''<footer><div class="wrap">
@@ -274,33 +274,37 @@ def footer():
 
 def booking(apt=None):
     opts = "".join('<option value="%s"%s>%s</option>' % (PUB[a], " selected" if a == apt else "", aname(a)) for a in APT)
-    return '''<section class="booking" id="prenota" hidden><div class="wrap">
-<span class="eyebrow on-dark">%(book)s</span>
-<h2>%(choose)s</h2>
+    return '''<section class="booking" id="prenota"><div class="wrap">
+<h2 class="sr">%(choose)s</h2>
 <div class="bbox"><form novalidate>
+<div class="bbar">
+<div class="bf"><label for="b-alloggio">%(apt)s</label><select id="b-alloggio" name="alloggio">%(opts)s</select></div>
+<div class="bf bf-date"><span class="lbl" id="b-date-l">%(dates)s</span><button type="button" id="b-date" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="b-date-l b-date-v"><span id="b-date-v">%(add)s</span></button>
+<input type="hidden" id="b-dal" name="dal"><input type="hidden" id="b-al" name="al"></div>
+<div class="bf bf-guests"><label for="b-ospiti">%(guests)s</label><div class="step"><button type="button" data-step="-1" aria-label="%(less)s">&minus;</button><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required><button type="button" data-step="1" aria-label="%(more)s">+</button></div></div>
+<button class="btn bgo" type="button" data-act="go" hidden>%(book)s</button>
+</div>
+<dialog class="cal" id="b-cal" aria-labelledby="b-cal-h"></dialog>
+<p class="bmsg" role="status" aria-live="polite" hidden></p>
+<div class="bmore" hidden>
 <div class="bgrid">
-<div class="full"><label for="b-alloggio">%(apt)s</label><select id="b-alloggio" name="alloggio">%(opts)s</select></div><div class="full"><span class="lbl" id="b-cal-l">%(dates)s</span><div class="cal" id="b-cal" role="group" aria-labelledby="b-cal-l"></div></div>
-<div><label for="b-dal">%(cin)s</label><input type="date" id="b-dal" name="dal" required></div>
-<div><label for="b-al">%(cout)s</label><input type="date" id="b-al" name="al" required></div>
-<div class="full"><label for="b-ospiti">%(guests)s</label><input type="number" id="b-ospiti" name="ospiti" min="1" value="2" inputmode="numeric" required></div>
-<div class="guestdata"><label for="b-nome">%(name)s</label><input id="b-nome" name="nome" autocomplete="name"></div>
-<div class="guestdata"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email"></div>
-<div class="guestdata full"><label for="b-tel">%(phone)s</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
+<div><label for="b-nome">%(name)s</label><input id="b-nome" name="nome" autocomplete="name"></div>
+<div><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email" spellcheck="false"></div>
+<div><label for="b-tel">%(phone)s</label><input type="tel" id="b-tel" name="telefono" autocomplete="tel"></div>
 <div class="msgdata full"><label for="b-msg">%(msg)s</label><textarea id="b-msg" name="messaggio"></textarea></div>
 </div>
-<p class="bmsg" role="status" aria-live="polite" hidden></p>
 <div class="bact">
-<button class="btn" type="button" data-act="check">%(check)s</button>
 <button class="btn" type="button" data-act="pay" hidden>%(pay)s</button>
 <button class="btn dark" type="button" data-act="mail" hidden>%(mail)s</button>
 <button class="btn sage" type="button" data-act="wa" hidden>%(wa)s</button>
 </div>
 <p class="note">%(note)s <a href="privacy.html">%(pn)s</a>.</p>
+</div>
 </form></div></div></section>
-''' % dict(book=T("Prenota", "Book"), dates=T("Date del soggiorno", "Dates of your stay"), choose=T("Scegli le date", "Choose your dates"), apt=T("Appartamento", "Apartment"), opts=opts,
-           cin=T("Arrivo", "Check-in"), cout=T("Partenza", "Check-out"), guests=T("Ospiti", "Guests"),
+''' % dict(book=T("Prenota", "Book"), dates=T("Arrivo – Partenza", "Check-in – Check-out"), add=T("Scegli le date", "Choose dates"), less=T("Un ospite in meno", "One guest fewer"), more=T("Un ospite in più", "One more guest"), choose=T("Scegli le date", "Choose your dates"), apt=T("Appartamento", "Apartment"), opts=opts,
+           guests=T("Ospiti", "Guests"),
            name=T("Nome e cognome", "Full name"), phone=T("Telefono", "Phone"), msg=T("Messaggio (facoltativo)", "Message (optional)"),
-           check=T("Verifica disponibilità", "Check availability"), pay=T("Prenota e paga", "Book and pay"),
+           pay=T("Prenota e paga", "Book and pay"),
            mail=T("Invia richiesta via email", "Send request by email"), wa=T("Scrivi su WhatsApp", "Message on WhatsApp"),
            note=T("I dati inseriti servono solo a rispondere alla tua richiesta. Vedi la", "The details you enter are used only to answer your request. See the"),
            pn=T("informativa privacy", "privacy notice"))
@@ -329,8 +333,9 @@ def hosp_box():
 # Plebiscito 10-11', Centrale 11-12', Beverello 12-13', Capodichino 15'.
 def rows(items):
     return "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (T(*a), T(*b)) for a, b in items)
+# <details>: aperti di base; sul telefono site.js lascia aperto solo il primo
 def move_card(icon, title, items, note=""):
-    return ('<div class="move-card"><h3>%s%s</h3><table class="move"><tbody>%s</tbody></table>%s</div>'
+    return ('<details class="move-card" open><summary><h3>%s%s</h3></summary><div class="mv"><table class="move"><tbody>%s</tbody></table>%s</div></details>'
             % (ico(icon), T(*title), rows(items), ('<p class="note">%s</p>' % T(*note)) if note else ""))
 def move_grid():
     m = move_card("metro", ("Metropolitana Linea 1", "Metro Line 1"), [
@@ -352,7 +357,7 @@ def move_grid():
         (("Porto, Molo Beverello", "Port, Molo Beverello"), ("circa 13 min", "about 13 min")),
         (("Aeroporto di Capodichino", "Capodichino airport"), ("circa 15 min", "about 15 min"))],
         ("Tempi senza traffico: nelle ore di punta servono di più.", "Times without traffic: allow longer at rush hour."))
-    h = ('<div class="move-card"><h3>%s%s</h3>%s</div>' % (ico("cross"), T("Ospedali in zona", "Hospitals nearby"), hosp_box()))
+    h = ('<details class="move-card" open><summary><h3>%s%s</h3></summary><div class="mv">%s</div></details>' % (ico("cross"), T("Ospedali in zona", "Hospitals nearby"), hosp_box()))
     s = ('<div class="shuttle">%s<div><h3>%s</h3><p>%s</p></div></div>'
          % (ico("van"), T("Navetta su richiesta", "Shuttle on request"),
             T("Ti veniamo a prendere e ti riaccompagniamo: aeroporto di Capodichino, stazione centrale o porto. È un servizio a pagamento: chiedici il prezzo quando prenoti.",
@@ -448,12 +453,10 @@ def build_index():
 <section id="dintorni" class="band"><div class="wrap"><span class="eyebrow on-dark">%(he)s</span>
 <h2>%(hh)s</h2><p class="prose">%(hp)s</p>
 %(move)s
-<p class="prose strong" data-cfg="MONTHLY_STAYS" hidden></p>
 <div class="perks perks-row">
-<div class="perk" data-if="LONG_STAY_DISCOUNT" hidden>%(pi1)s<div><h3>%(pt1)s</h3><p data-cfg="LONG_STAY_DISCOUNT" hidden></p></div></div>
+<div class="perk" data-if="LONG_STAY_DISCOUNT" hidden>%(pi1)s<div><h3>%(pt1)s</h3><p><span data-cfg="MONTHLY_STAYS" hidden></span> <span data-cfg="LONG_STAY_DISCOUNT" hidden></span></p></div></div>
 <div class="perk" data-if="FLEX_CHECKIN" hidden>%(pi2)s<div><h3>%(pt2)s</h3><p data-cfg="FLEX_CHECKIN" hidden></p></div></div>
 <div class="perk" data-if="RECEIPT_FOR_REIMBURSEMENT" hidden>%(pi3)s<div><h3>%(pt3)s</h3><p data-cfg="RECEIPT_FOR_REIMBURSEMENT" hidden></p></div></div>
-<div class="perk">%(pi4)s<div><h3>%(pt4)s</h3><p>%(pp4)s</p></div></div>
 </div></div></section>
 <section class="who"><div class="wrap"><span class="eyebrow">%(why)s</span>
 <h2>%(why2)s</h2>
@@ -485,8 +488,6 @@ def build_index():
         pi1=ico("calendar"), pt1=T("Soggiorni lunghi", "Long stays"),
         pi2=ico("clock"), pt2=T("Arrivo flessibile", "Flexible arrival"),
         pi3=ico("doc"), pt3=T("Per il rimborso", "For reimbursement"),
-        pi4=ico("hob"), pt4=T("Come a casa", "Like home"),
-        pp4=T("Cucina attrezzata, lavatrice e asciugatrice in ogni appartamento.", "A fitted kitchen, washer and dryer in each apartment."),
         why=T("Perché sceglierci", "Why stay with us"), why2=T("Una casa, non una camera d'albergo", "A home, not a hotel room"),
         hi1=ico("sun"), ht1=T("In vacanza", "On holiday"),
         hq1=T("Una base tranquilla sul Vomero, lontana dal caos ma collegata al centro: la sera torni in una casa vera, con cucina e un divano tutto tuo.",

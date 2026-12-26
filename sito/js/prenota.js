@@ -24,42 +24,43 @@
   var hasMail=!!(C.EMAIL&&C.EMAIL.trim()), waNum=(C.WHATSAPP||"").replace(/\D/g,""), hasWa=!!waNum;
   if(!box) return;
   box.hidden=false;
+  // Ospiti con − e +
+  box.querySelector(".step").addEventListener("click",function(e){
+    var b=e.target.closest("[data-step]"),i=document.getElementById("b-ospiti");if(!b)return;
+    var n=(parseInt(i.value,10)||1)+(+b.dataset.step),mx=parseInt(i.max,10)||99;
+    i.value=Math.max(1,Math.min(mx,n));i.dispatchEvent(new Event("change",{bubbles:true}));
+  });
   // Nessun canale ancora configurato: restano calendario, appartamento e ospiti; i pulsanti d'invio arrivano col primo canale
   if(!api&&!hasMail&&!hasWa){
-    box.querySelectorAll(".guestdata,.msgdata,.bact,.note,.bmsg").forEach(function(e){e.hidden=true});
     var ms=/[?&]alloggio=(bilocale|trilocale)/.exec(location.search),sel=box.querySelector("select");
     if(ms&&sel&&!box.dataset.apt)sel.value=ms[1];
     return;
   }
   var f=box.querySelector("form"), $=function(n){return f.elements[n]};
-  var msg=box.querySelector(".bmsg"), guestData=box.querySelectorAll(".guestdata"), msgData=box.querySelectorAll(".msgdata");
-  var bCheck=box.querySelector('[data-act="check"]'), bPay=box.querySelector('[data-act="pay"]'),
+  var msg=box.querySelector(".bmsg"), more=box.querySelector(".bmore"), msgData=box.querySelectorAll(".msgdata");
+  var bGo=box.querySelector('[data-act="go"]'), bPay=box.querySelector('[data-act="pay"]'),
       bMail=box.querySelector('[data-act="mail"]'), bWa=box.querySelector('[data-act="wa"]');
   function show(el,on){el.hidden=!on}
   function say(t,err){msg.textContent=t;msg.className="bmsg"+(err?" err":"");msg.hidden=!t}
   var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
   var today=iso(new Date());
-  $("dal").min=today;$("al").min=today;
-  $("dal").addEventListener("change",function(){
-    if($("dal").value){var d=new Date($("dal").value+"T12:00:00");d.setDate(d.getDate()+1);$("al").min=iso(d);
-      if($("al").value&&$("al").value<=$("dal").value)$("al").value=""}
-  });
   function maxFor(){var m=(C.MAX_GUESTS||{})[$("alloggio").value];return m?parseInt(m,10):0}
   function syncMax(){var m=maxFor();if(m)$("ospiti").max=m;else $("ospiti").removeAttribute("max")}
   $("alloggio").addEventListener("change",function(){syncMax();reset()});
   syncMax();
 
   // modalità
-  show(bCheck,!!api);show(bPay,false);
-  guestData.forEach(function(e){show(e,!api)});
+  // i dati personali si chiedono solo dopo le date
+  show(bGo,true);show(bPay,!!api);
   msgData.forEach(function(e){show(e,!api)});
   show(bMail,!api&&hasMail);show(bWa,!api&&hasWa);
-  function reset(){if(api){show(bPay,false);show(bCheck,true);guestData.forEach(function(e){show(e,false)})}say("")}
+  function reset(){if(api)show(more,false);say("")}
   ["dal","al","ospiti"].forEach(function(n){$(n).addEventListener("change",reset)});
 
   function valid(needName){
     var d=$("dal").value,a=$("al").value;
-    if(!d||!a||d<today||a<=d){say(T.dates,true);return false}
+    if(!d||!a){document.getElementById("b-date").click();return false}
+    if(d<today||a<=d){say(T.dates,true);return false}
     var g=parseInt($("ospiti").value,10);
     if(!g||g<1){say(T.guests,true);return false}
     var m=maxFor();if(m&&g>m){say(T.maxg.replace("{n}",m),true);return false}
@@ -72,20 +73,21 @@
   }
   function q(){return "alloggio="+encodeURIComponent($("alloggio").value)+"&dal="+$("dal").value+"&al="+$("al").value+"&ospiti="+$("ospiti").value}
 
-  bCheck.addEventListener("click",function(){
+  bGo.addEventListener("click",function(){
     if(!valid(false))return;
+    if(!api){show(more,true);$("nome").focus();return}
     say(T.checking);
     fetch(api+"/disponibilita?"+q(),{headers:{Accept:"application/json"}})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
       .then(function(j){
         if(j&&j.disponibile){
           var t=(j.totale!==undefined&&j.totale!==null)?new Intl.NumberFormat(lang==="it"?"it-IT":"en-GB",{style:"currency",currency:j.valuta||"EUR"}).format(j.totale):"";
-          say(t?T.ok.replace("{t}",t):T.ok.replace(" Total: {t}.",""));
-          guestData.forEach(function(e){show(e,true)});show(bPay,true);show(bCheck,false);
+          say(t?T.ok.replace("{t}",t):T.ok.replace(/ \S+: \{t\}\./,""));
+          show(more,true);$("nome").focus();
         }else say(T.ko,true);
       }).catch(function(){say(T.err,true)});
   });
-  f.addEventListener("submit",function(e){e.preventDefault();if(api&&!bPay.hidden)pay()});
+  f.addEventListener("submit",function(e){e.preventDefault();if(api&&!more.hidden)pay();else bGo.click()});
   function pay(){
     if(!valid(true))return;
     say(T.going);
@@ -100,9 +102,10 @@
   }
   bPay.addEventListener("click",pay);
 
+  function day(s){return new Date(s+"T12:00:00").toLocaleDateString(lang==="it"?"it-IT":"en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"})}
   function text(){
     var a=T[$("alloggio").value];
-    return {s:T.sub.replace("{a}",a),b:T.body.replace("{a}",a).replace("{d}",$("dal").value).replace("{p}",$("al").value)
+    return {s:T.sub.replace("{a}",a),b:T.body.replace("{a}",a).replace("{d}",day($("dal").value)).replace("{p}",day($("al").value))
       .replace("{g}",$("ospiti").value).replace("{n}",$("nome").value.trim()).replace("{t}",$("telefono").value.trim())
       .replace("{e}",$("email").value.trim()).replace("{m}",$("messaggio").value.trim())};
   }

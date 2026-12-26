@@ -24,6 +24,10 @@
     el.hidden=false;
   });
 
+  // Telefono: delle schede "Come muoversi" resta aperta solo la prima
+  if(window.matchMedia("(max-width:699px)").matches)
+    document.querySelectorAll(".move-card ~ .move-card").forEach(function(d){d.open=false});
+
   // Tabella tempi ospedali (config.HOSPITAL_DISTANCES = array)
   var HD=C.HOSPITAL_DISTANCES;
   if(Array.isArray(HD)&&HD.length){
@@ -74,7 +78,8 @@
     var secs=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
     if(secs.length&&document.getElementById("appartamenti")){
       var io=new IntersectionObserver(function(es){es.forEach(function(en){
-        if(en.isIntersecting){Object.keys(map).forEach(function(k){map[k].removeAttribute("aria-current")});map[en.target.id].setAttribute("aria-current","true")}})},
+        if(!en.isIntersecting){map[en.target.id].removeAttribute("aria-current");return}
+        {Object.keys(map).forEach(function(k){map[k].removeAttribute("aria-current")});map[en.target.id].setAttribute("aria-current","true")}})},
         {rootMargin:"-30% 0px -60% 0px"});
       secs.forEach(function(s){io.observe(s)});
     }
