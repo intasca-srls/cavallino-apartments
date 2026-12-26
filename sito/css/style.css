@@ -397,3 +397,8 @@ footer .cols a,footer .f-bottom a{display:inline-block;padding:.3rem 0}
   footer .cols a,footer .f-bottom a{padding:.65rem 0;min-width:44px}
   footer h2{margin-bottom:.3rem}
 }
+/* firma in fondo */
+footer .f-bottom{align-items:center}
+footer .f-bottom .made{display:block}
+footer .f-bottom .made a{font-weight:600}
+.heart{width:1.05em;height:1.05em;fill:#4da3ff;vertical-align:-.15em}

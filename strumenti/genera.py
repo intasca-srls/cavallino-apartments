@@ -262,9 +262,9 @@ def footer():
 <p data-cfg="CIN_BILOCALE" data-tpl="%(blu)s · CIN {v}" hidden></p>
 <p data-cfg="CIN_TRILOCALE" data-tpl="%(verde)s · CIN {v}" hidden></p></div>
 </div>
-<div class="f-bottom"><p>© 2026 %(name)s</p><p><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="%(olh)s" hreflang="%(ol)s" lang="%(ol)s">%(oln)s</a></p></div>
+<div class="f-bottom"><p>© 2026 %(name)s</p><p class="made">%(made)s <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="%(heart)s"><path d="M12 21C5 15.6 2 12.2 2 8.2A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 10 2.2c0 4-3 7.4-10 12.8z"/></svg> %(by)s <a href="https://intasca360.it" rel="noopener" target="_blank">InTasca 360</a></p><p><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a><a href="%(olh)s" hreflang="%(ol)s" lang="%(ol)s">%(oln)s</a></p></div>
 </div></footer>
-''' % dict(name=NAME, addr=ADDR, city=CITY, apts=T("Appartamenti", "Apartments"), contact=T("Contatti", "Contact"), codes=T("Codici identificativi", "Registration codes"),
+''' % dict(made=T("Realizzato con", "Made with"), heart=T("amore", "love"), by=T("da", "by"), name=NAME, addr=ADDR, city=CITY, apts=T("Appartamenti", "Apartments"), contact=T("Contatti", "Contact"), codes=T("Codici identificativi", "Registration codes"),
            blu=aname("blu"), verde=aname("verde"), p=P(), tag=T("Due appartamenti al Vomero, Napoli", "Two apartments on the Vomero hill, Naples"),
            bk=T("Prenota", "Book"), where=T("Dove siamo", "Where we are"), gm=T("Apri in Google Maps", "Open in Google Maps"),
            info2=T("Informazioni utili", "Useful info"), move=T("Come muoversi", "Getting around"), zona=T("La zona", "The area"), faq=T("Domande frequenti", "FAQ"),
