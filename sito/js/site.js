@@ -24,6 +24,11 @@
     el.hidden=false;
   });
 
+  // data-unless: il contrario di data-if, si vede solo se tutti i valori sono vuoti
+  document.querySelectorAll("[data-unless]").forEach(function(el){
+    el.hidden=el.getAttribute("data-unless").split("|").some(function(k){return filled(get(k))});
+  });
+
   // Telefono: delle schede "Come muoversi" resta aperta solo la prima
   if(window.matchMedia("(max-width:699px)").matches)
     document.querySelectorAll(".move-card ~ .move-card").forEach(function(d){d.open=false});

@@ -134,19 +134,17 @@ APT = {
  "blu": {
   "slug": "bilocale", "nome": ("Il Bilocale", "The One-Bedroom"), "cin": "CIN_BILOCALE",
   "hero": "blu/hero", "card": "blu/hero", "og": "img/og-bilocale.jpg",
-  "mosaic": ["blu/soggiorno-3", "blu/camera-1", "blu/cucina-1", "blu/bagno-2", "blu/balcone-1"],
+  "mosaic": ["blu/soggiorno-1", "blu/camera-2", "blu/cucina-1", "blu/bagno-1", "blu/balcone-1"],
   "tagline": ("Blu, beige e un tocco di senape. Un appartamento luminoso, con statue classiche alle pareti e due balconi: uno grande in soggiorno, uno piccolo in camera.",
               "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and two balconies: a large one off the living room, a small one off the bedroom."),
   "intro": ("Un appartamento moderno e curato nei dettagli, dove il design contemporaneo incontra l'arte classica napoletana.</p><p class=\"prose\">Appena entri trovi un ampio ambiente open space, luminoso e accogliente: da un lato un comodo divano color petrolio con TV a parete, perfetto per rilassarsi, dall'altro la zona pranzo con tavolo rotondo bianco e quattro sedie nere di design, con al centro un vaso di rose blu che dà un tocco di colore.</p><p class=\"prose\">La cucina è a vista, moderna e completamente attrezzata, con mobili chiari e piano in legno.</p><p class=\"prose\">Quello che rende speciale l'appartamento sono le pareti: grandi murales con immagini di statue classiche in bianco e nero, che creano un'atmosfera elegante e unica, quasi da galleria d'arte.",
             "A modern apartment with carefully chosen details, where contemporary design meets classical Neapolitan art.</p><p class=\"prose\">As you walk in you find a large, bright and welcoming open space: on one side a comfortable teal sofa with a wall-mounted TV, perfect for relaxing; on the other the dining area, with a round white table, four black designer chairs and a vase of blue roses in the centre for a touch of colour.</p><p class=\"prose\">The kitchen is open-plan, modern and fully equipped, with light units and a wooden worktop.</p><p class=\"prose\">What makes the apartment special is its walls: large murals of classical statues in black and white, creating an elegant, one-of-a-kind atmosphere, almost like an art gallery."),
-  "work": ("Camera matrimoniale con scrivania, Wi-Fi, una cucina dove prepararti i pasti, lavatrice e asciugatrice: tutto quello che serve per qualche notte o per qualche settimana.",
-           "A double bedroom with a desk, Wi-Fi, a kitchen to prepare your own meals, and a washer and dryer: everything you need for a few nights or a few weeks."),
-  "facts": [("bed","Camera matrimoniale","Double bedroom"),("hob","Cucina a vista","Open kitchen"),("shower","Bagno con doccia","Bathroom with shower"),
-            ("ac","Aria condizionata","Air conditioning"),("balcony","Due balconi","Two balconies"),("wifi","Wi-Fi","Wi-Fi"),("washer","Lavatrice e asciugatrice","Washer and dryer")],
+  "facts": [("bed","Camera matrimoniale","Double bedroom"),("balcony","Due balconi","Two balconies"),("hob","Cucina a vista","Open kitchen"),
+            ("ac","Aria condizionata","Air conditioning"),("wifi","Wi-Fi","Wi-Fi")],
   "rooms": [
    ("soggiorno", ("Zona giorno","Living area"), ("Ambiente aperto con divano color petrolio, TV a parete e un tavolo rotondo con quattro sedie. Le pareti portano grandi immagini di statue classiche.","An open space with a teal sofa, wall-mounted TV and a round table with four chairs. The walls feature large images of classical statues."), 4),
-   ("cucina", ("Cucina","Kitchen"), ("Cucina a vista con forno, piano a induzione, microonde, bollitore e macchina per il caffè a capsule.","Open kitchen with oven, induction hob, microwave, kettle and capsule coffee machine."), 3),
    ("camera", ("Camera da letto","Bedroom"), ("Camera matrimoniale con armadio, scrivania, portabagagli, TV e aria condizionata.","Double bedroom with wardrobe, desk, luggage rack, TV and air conditioning."), 5),
+   ("cucina", ("Cucina","Kitchen"), ("Cucina a vista con forno, piano a induzione, microonde, bollitore e macchina per il caffè a capsule.","Open kitchen with oven, induction hob, microwave, kettle and capsule coffee machine."), 3),
    ("bagno", ("Bagno","Bathroom"), ("Doccia a pioggia, bidet, termoarredo e prodotti di cortesia.","Rain shower, bidet, towel radiator and courtesy toiletries."), 4),
    ("balcone", ("Due balconi","Two balconies"), ("Un balcone grande in soggiorno e uno piccolo in camera da letto, con un tavolino da bistrot per stare all'aperto.","A large balcony off the living room and a small one off the bedroom, with a bistro table for sitting outside."), 2),
    ("dettaglio", ("Dettagli","Details"), ("Particolari dell'arredo.","Furnishing details."), 3),
@@ -163,20 +161,18 @@ APT = {
  "verde": {
   "slug": "trilocale", "nome": ("Il Trilocale","The Large Apartment"), "cin": "CIN_TRILOCALE",
   "hero": "verde/hero-crop", "card": "verde/soggiorno-1", "og": "img/og-trilocale.jpg",
-  "mosaic": ["verde/soggiorno-1", "verde/soggiorno-4", "verde/camera-1", "verde/seconda-stanza-2", "verde/bagno-3"],
+  "mosaic": ["verde/soggiorno-1", "verde/camera-1", "verde/soggiorno-2", "verde/seconda-stanza-1", "verde/bagno-1"],
   "tagline": ("Verde salvia, grigio e legno. Più spazio, due divani letto e un grande murale con archi e statua classica.",
               "Sage green, grey and wood. More space, two sofa beds and a large mural with arches and a classical statue."),
   "intro": ("Open space con cucina moderna e divano letto, una seconda stanza indipendente con un altro divano letto e una camera matrimoniale. Verde salvia, grigio e legno, con un grande murale di statua classica e archi.",
             "An open-plan living area with a modern kitchen and sofa bed, a separate second room with another sofa bed, and a double bedroom. Sage green, grey and wood, with a large mural of a classical statue and arches."),
-  "work": ("Camera matrimoniale con scrivania, due divani letto, una cucina dove prepararsi i pasti, lavatrice e asciugatrice: spazio per una famiglia o un piccolo gruppo, anche per soggiorni lunghi.",
-           "A double bedroom with a desk, two sofa beds, a kitchen to prepare your own meals, and a washer and dryer: room for a family or a small group, even for long stays."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("sofa","Due divani letto","Two sofa beds"),("hob","Cucina open space","Open-plan kitchen"),
-            ("shower","Bagno con doccia","Bathroom with shower"),("washer","Lavatrice e asciugatrice","Washer and dryer"),("ac","Aria condizionata","Air conditioning"),("wifi","Wi-Fi","Wi-Fi")],
+            ("ac","Aria condizionata","Air conditioning"),("wifi","Wi-Fi","Wi-Fi")],
   "rooms": [
    ("soggiorno", ("Zona giorno e cucina","Living area and kitchen"), ("Open space con cucina moderna scura (forno, piano a induzione, doppio lavello, microonde, macchina caffè a capsule), separé in listelli di legno e parete verde con TV.","Open plan with a modern dark kitchen (oven, induction hob, double sink, microwave, capsule coffee machine), a wooden slat divider and a green feature wall with TV."), 5),
+   ("camera", ("Camera da letto","Bedroom"), ("Camera matrimoniale con panca imbottita, scrivania, TV, aria condizionata, armadio e cassettiera.","Double bedroom with upholstered bench, desk, TV, air conditioning, wardrobe and chest of drawers."), 4),
    ("divano-letto", ("Divano letto","Sofa bed"), ("Il divano della zona giorno si apre in un letto matrimoniale.","The sofa in the living area opens into a double bed."), 1),
    ("seconda-stanza", ("Seconda stanza","Second room"), ("Una stanza separata con un altro divano letto matrimoniale.","A separate room with another double sofa bed."), 3),
-   ("camera", ("Camera da letto","Bedroom"), ("Camera matrimoniale con panca imbottita, scrivania, TV, aria condizionata, armadio e cassettiera.","Double bedroom with upholstered bench, desk, TV, air conditioning, wardrobe and chest of drawers."), 4),
    ("bagno", ("Bagno","Bathroom"), ("Doccia walk-in, bidet e termoarredo.","Walk-in shower, bidet and towel radiator."), 3),
    ("lavanderia", ("Lavanderia","Laundry"), ("Lavatrice e asciugatrice.","Washing machine and dryer."), 1),
    ("dettaglio", ("Dettagli","Details"), ("Particolari dell'arredo.","Furnishing details."), 2),
@@ -224,6 +220,8 @@ def head(name, title, desc, ogimg, jsonld=None, hero=None, nolang=False):
 <link rel="icon" href="%(p)sfavicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="%(p)sapple-touch-icon.png">
 <link rel="manifest" href="%(p)ssite.webmanifest">
+<link rel="preload" href="%(p)sfonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="%(p)sfonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 %(pre)s
 <link rel="stylesheet" href="%(p)scss/style.css"><noscript><style>.booking{display:none}</style></noscript>
 %(ld)s
@@ -286,6 +284,8 @@ def booking(apt=None):
 </div>
 <dialog class="cal" id="b-cal" aria-labelledby="b-cal-h"></dialog>
 <p class="bmsg" role="status" aria-live="polite" hidden></p>
+<div class="bnext" hidden><p class="bsum"></p><p class="bwait" data-unless="API_BASE|EMAIL|WHATSAPP" hidden>%(wait)s</p>
+<button class="btn dark" type="button" data-act="copy">%(copy)s</button><p class="bcopied" role="status" aria-live="polite"></p></div>
 <div class="bmore" hidden>
 <div class="bgrid">
 <div><label for="b-nome">%(name)s</label><input id="b-nome" name="nome" autocomplete="name"></div>
@@ -301,7 +301,9 @@ def booking(apt=None):
 <p class="note">%(note)s <a href="privacy.html">%(pn)s</a>.</p>
 </div>
 </form></div></div></section>
-''' % dict(book=T("Prenota", "Book"), dates=T("Arrivo – Partenza", "Check-in – Check-out"), add=T("Scegli le date", "Choose dates"), less=T("Un ospite in meno", "One guest fewer"), more=T("Un ospite in più", "One more guest"), choose=T("Scegli le date", "Choose your dates"), apt=T("Appartamento", "Apartment"), opts=opts,
+''' % dict(copy=T("Copia il link con queste date", "Copy the link with these dates"),
+           wait=T("Le richieste online non sono ancora aperte. Intanto puoi salvare le date: il link le riapre già compilate, anche per chi viaggia con te.", "Online requests are not open yet. In the meantime you can save your dates: the link opens them already filled in, for your travel companions too."),
+           book=T("Prenota", "Book"), dates=T("Arrivo – Partenza", "Check-in – Check-out"), add=T("Scegli le date", "Choose dates"), less=T("Un ospite in meno", "One guest fewer"), more=T("Un ospite in più", "One more guest"), choose=T("Scegli le date", "Choose your dates"), apt=T("Appartamento", "Apartment"), opts=opts,
            guests=T("Ospiti", "Guests"),
            name=T("Nome e cognome", "Full name"), phone=T("Telefono", "Phone"), msg=T("Messaggio (facoltativo)", "Message (optional)"),
            pay=T("Prenota e paga", "Book and pay"),
@@ -321,8 +323,13 @@ def lodging(name_, desc, image, path):
             "address": {"@type": "PostalAddress", "streetAddress": ADDR, "addressLocality": CITY,
                         "postalCode": "80131", "addressRegion": "NA", "addressCountry": "IT"}}
 
-OSM = ('<iframe class="map" title="%s" loading="lazy" referrerpolicy="no-referrer" '
-       'src="https://www.openstreetmap.org/export/embed.html?bbox=14.2235%%2C40.8560%%2C14.2330%%2C40.8645&amp;layer=mapnik"></iframe>')
+# Mappa disegnata da strumenti/mappa.py: cerchio sulla zona (il civico non si indica), nessuna richiesta a terzi
+def area_map():
+    return ('<figure class="map-fig"><img class="map" src="%simg/mappa.svg" width="900" height="600" loading="lazy" decoding="async" alt="%s">'
+            '<figcaption>%s © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a></figcaption></figure>'
+            % (P(), T("Mappa della zona: il cerchio copre Via Bernardo Cavallino, tra le stazioni della metropolitana Rione Alto e Montedonzelli",
+                      "Map of the area: the circle covers Via Bernardo Cavallino, between Rione Alto and Montedonzelli metro stations"),
+               T("Il cerchio indica la zona. Dati mappa", "The circle shows the area. Map data")))
 
 def hosp_box():
     return '<div data-hosp hidden><div class="hosp-table"></div><p class="note">%s</p></div>' % T(
@@ -379,43 +386,28 @@ def perks_list():
 def faq():
     q = [
      (T("Come prenoto?", "How do I book?"),
-      T("Scegli appartamento, date e numero di ospiti nel modulo di prenotazione. Se la prenotazione online non è ancora attiva, ci mandi una richiesta e ti rispondiamo noi.",
-        "Choose the apartment, dates and number of guests in the booking form. If online booking is not active yet, send us a request and we will reply."), ""),
-     (T("Che differenza c'è tra i due appartamenti?", "What is the difference between the two apartments?"),
-      T("Il Bilocale ha una zona giorno con cucina, una camera matrimoniale e due balconi. Il Trilocale ha un open space con cucina e divano letto, una seconda stanza con un altro divano letto, una camera matrimoniale e la lavanderia.",
-        "The One-Bedroom has a living area with kitchen, a double bedroom and two balconies. The Large Apartment has an open-plan kitchen and living area with a sofa bed, a second room with another sofa bed, a double bedroom and a laundry."), ""),
-     (T("La cucina è attrezzata?", "Is the kitchen equipped?"),
-      T("Sì, in entrambi gli appartamenti ci sono forno, piano a induzione, microonde e macchina per il caffè a capsule.",
-        "Yes, both apartments have an oven, induction hob, microwave and capsule coffee machine."), ""),
-     (T("C'è la lavatrice?", "Is there a washing machine?"),
-      T("Sì, entrambi gli appartamenti hanno lavatrice e asciugatrice.", "Yes, both apartments have a washing machine and a dryer."), ""),
-     (T("Quanti ospiti può ospitare ogni appartamento?", "How many guests does each apartment sleep?"),
-      '<span data-cfg="MAX_GUESTS.bilocale" data-tpl="%s" hidden></span> <span data-cfg="MAX_GUESTS.trilocale" data-tpl="%s" hidden></span>'
-      % (T("Il Bilocale: fino a {v} ospiti.", "The One-Bedroom: up to {v} guests."),
-         T("Il Trilocale: fino a {v} ospiti.", "The Large Apartment: up to {v} guests.")), "MAX_GUESTS.bilocale|MAX_GUESTS.trilocale"),
+      T("Scegli appartamento, date e numero di ospiti nella barra in alto.", "Choose the apartment, dates and number of guests in the bar at the top.")
+      + ' <span data-if="API_BASE" hidden>' + T("Vedi subito se è libero e paghi online.", "You see at once whether it is available and pay online.") + '</span>'
+      + ' <span data-if="EMAIL|WHATSAPP" hidden>' + T("Ci mandi la richiesta e ti rispondiamo noi.", "Send us the request and we will reply.") + '</span>'
+      + ' <span data-unless="API_BASE|EMAIL|WHATSAPP" hidden>' + T("Le richieste online non sono ancora aperte: intanto puoi salvare le date con un link.", "Online requests are not open yet: in the meantime you can save your dates with a link.") + '</span>', ""),
+     (T("Che differenza c'è tra i due appartamenti e in quanti si può stare?", "How do the two apartments differ and how many people do they sleep?"),
+      T("Il Bilocale ha una camera matrimoniale e due balconi", "The One-Bedroom has a double bedroom and two balconies")
+      + '<span data-cfg="MAX_GUESTS.bilocale" data-tpl="%s" hidden></span>. ' % T(": fino a {v} ospiti", ": up to {v} guests")
+      + T("Il Trilocale ha una camera matrimoniale, una seconda stanza e due divani letto", "The Large Apartment has a double bedroom, a second room and two sofa beds")
+      + '<span data-cfg="MAX_GUESTS.trilocale" data-tpl="%s" hidden></span>.' % T(": fino a {v} ospiti", ": up to {v} guests"), ""),
      (T("Quali sono gli orari di arrivo e partenza?", "What are the check-in and check-out times?"),
       '<span data-cfg="CHECKIN" data-tpl="Check-in {v}." hidden></span> <span data-cfg="CHECKOUT" data-tpl="Check-out {v}." hidden></span>', "CHECKIN|CHECKOUT"),
-     (T("Dove si trovano gli appartamenti?", "Where are the apartments?"),
-      T("In %s, a Napoli, all'Arenella (Rione Alto), sulla collina del Vomero." % ADDR, "At %s, Naples, in Arenella (Rione Alto), on the Vomero hill." % ADDR), ""),
+     (T("Cosa trovo in casa?", "What will I find in the apartment?"),
+      T("In entrambi: cucina con forno, piano a induzione, microonde e macchina per il caffè a capsule, lavatrice e asciugatrice, Wi-Fi e una scrivania in camera.",
+        "In both: a kitchen with oven, induction hob, microwave and capsule coffee machine, a washing machine and dryer, Wi-Fi and a desk in the bedroom."), ""),
      (T("Come si arriva in centro?", "How do I get to the city centre?"),
-      T("Con la metropolitana Linea 1 dalla stazione Rione Alto, a 10–15 minuti a piedi: è diretta per Vanvitelli, Museo, Toledo, Municipio (porto) e Garibaldi (stazione centrale). In Via B. Cavallino fermano anche gli autobus ANM 139 e 150. Tutti i tempi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>.",
-        "Take Metro Line 1 from Rione Alto station, a 10–15 minute walk: it runs directly to Vanvitelli, Museo, Toledo, Municipio (port) and Garibaldi (central station). ANM buses 139 and 150 also stop on Via B. Cavallino. All times are in the <a href=\"index.html#dintorni\">Getting around</a> section."), ""),
-     (T("Quanto dista l'aeroporto? E la stazione?", "How far is the airport? And the station?"),
-      T("In auto o in taxi, senza traffico, l'aeroporto di Capodichino è a circa 15 minuti e la stazione Napoli Centrale a circa 12. In metropolitana la stazione centrale si raggiunge con la Linea 1 fino a Garibaldi.",
-        "By car or taxi, without traffic, Capodichino airport is about 15 minutes away and Napoli Centrale station about 12. By metro, take Line 1 to Garibaldi for the central station."), ""),
-     (T("C'è una navetta?", "Is there a shuttle?"),
-      T("Sì, su richiesta: ti veniamo a prendere e ti riaccompagniamo all'aeroporto, alla stazione centrale o al porto. È a pagamento: il prezzo te lo diamo quando prenoti.",
-        "Yes, on request: we can pick you up and take you back to the airport, the central station or the port. It is a paid service: we will give you the price when you book."), ""),
-     (T("Si può lavorare da remoto?", "Can I work remotely?"),
-      T("Sì: ogni appartamento ha il Wi-Fi e una camera con scrivania.",
-        "Yes: each apartment has Wi-Fi and a bedroom with a desk."), ""),
-     (T("Quali ospedali ci sono in zona?", "Which hospitals are in the area?"),
-      T("Nella zona si trovano %s. I tempi indicativi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>." % HOSP,
-        "The area includes %s. Approximate times are in the <a href=\"index.html#dintorni\">Getting around</a> section." % HOSP_EN), ""),
+      T("Con la metropolitana Linea 1 da Rione Alto, a 10–15 minuti a piedi, oppure con gli autobus ANM 139 e 150 che fermano in Via B. Cavallino. Tutti i tempi sono in <a href=\"index.html#dintorni\">Come muoversi</a>.",
+        "Take Metro Line 1 from Rione Alto, a 10–15 minute walk, or ANM buses 139 and 150, which stop on Via B. Cavallino. All times are in <a href=\"index.html#dintorni\">Getting around</a>."), ""),
+     (T("Venite a prenderci in aeroporto o in stazione?", "Can you pick us up from the airport or the station?"),
+      T("Sì, su richiesta e a pagamento: aeroporto, stazione centrale o porto, andata e ritorno. Il prezzo te lo diamo quando prenoti.",
+        "Yes, on request and for a fee: airport, central station or port, both ways. We will give you the price when you book."), ""),
      (T("Posso prenotare per più settimane?", "Can I book for several weeks?"),
-      T("Gli appartamenti sono pensati per soggiorni brevi e medi.", "The apartments are meant for short and medium stays.")
-      + ' <span data-if="EMAIL|WHATSAPP|PHONE|API_BASE" hidden>' + T("Scrivici le date che ti servono e ti rispondiamo.", "Tell us the dates you need and we will reply.") + '</span>'
-      + ' <span data-cfg="MONTHLY_STAYS" hidden></span> <span data-cfg="LONG_STAY_DISCOUNT" hidden></span>', ""),
+      '<span data-cfg="MONTHLY_STAYS" hidden></span> <span data-cfg="LONG_STAY_DISCOUNT" hidden></span>', "MONTHLY_STAYS|LONG_STAY_DISCOUNT"),
     ]
     out = ""
     for qq, aa, cond in q:
@@ -465,6 +457,8 @@ def build_index():
 <div class="who-card">%(hi2)s<h3>%(ht2)s</h3><p>%(hq2)s</p></div>
 <div class="who-card">%(hi3)s<h3>%(ht3)s</h3><p>%(hq3)s</p></div>
 </div></div></section>
+<section data-if="HOST_TEXT" hidden><div class="wrap narrow"><span class="eyebrow">%(hoe)s</span>
+<h2 data-cfg="HOST_NAME" hidden></h2><p class="lines" data-cfg="HOST_TEXT" hidden></p></div></section>
 <section id="zona" class="zone"><div class="wrap loc"><div><span class="eyebrow">%(where)s</span>
 <h2>%(vom)s</h2>
 <p>%(loc)s</p>
@@ -498,11 +492,11 @@ def build_index():
         hi3=ico("home"), ht3=T("In famiglia o in gruppo", "With family or friends"),
         hq3=T("Il Trilocale ha una camera matrimoniale e due divani letto: spazio per stare insieme, cucinare e organizzarsi senza rinunce.",
               "The Large Apartment has a double bedroom and two sofa beds: room to be together, cook and settle in comfortably."),
-        where=T("Dove siamo", "Where we are"), vom=T("Arenella e Vomero", "Arenella and Vomero"),
+        hoe=T("Chi ti ospita", "Your host"), where=T("Dove siamo", "Where we are"), vom=T("Arenella e Vomero", "Arenella and Vomero"),
         loc=T("Siamo all'Arenella (Rione Alto), sulla collina del Vomero: un quartiere residenziale e tranquillo, con supermercati e farmacia a pochi minuti a piedi, l'autobus sotto casa e la metropolitana Linea 1 per arrivare in centro.",
               "We are in Arenella (Rione Alto), on the Vomero hill: a quiet residential neighbourhood with supermarkets and a pharmacy a few minutes' walk away, the bus right outside and metro Line 1 to reach the city centre."),
         osm=T("Apri in Google Maps", "Open in Google Maps"),
-        addr=ADDR, city=CITY, map=OSM % T("Mappa: Via Bernardo Cavallino, Napoli", "Map: Via Bernardo Cavallino, Naples"),
+        addr=ADDR, city=CITY, map=area_map(),
         booking=booking(), bk=T("Scegli le date", "Choose your dates"), faqh=T("Domande frequenti", "Frequently asked questions"), faq=faq())
     d = T("Due appartamenti con cucina all'Arenella, sulla collina del Vomero a Napoli: per vacanze, lavoro e soggiorni lunghi. Metro e autobus vicini. Via Bernardo Cavallino 115/D.",
           "Two apartments with a kitchen in Arenella, on the Vomero hill in Naples: for holidays, work and long stays. Metro and buses nearby. Via Bernardo Cavallino 115/D.")
@@ -542,29 +536,33 @@ def build_apt(a):
 <section class="apt-body"><div class="wrap apt-layout"><div class="apt-main">
 <span class="eyebrow">%(theapt)s</span>
 <h2>%(how)s</h2><p class="prose">%(intro)s</p>
-<div class="work-box"><h3>%(wk)s</h3><p>%(work)s</p>%(hbox)s%(perks)s</div>
+<div class="work-box"><h3>%(wk)s</h3>%(hbox)s%(perks)s</div>
 <h2 class="sub">%(rbr)s</h2>
 %(rooms)s
 <h2 class="sub">%(find)s</h2>
 <div class="amen">%(amen)s</div>
+<div data-if="CHECKIN|CHECKOUT|HOUSE_RULES" hidden><h2 class="sub">%(rul)s</h2>
+<p data-cfg="CHECKIN" data-tpl="Check-in {v}" hidden></p><p data-cfg="CHECKOUT" data-tpl="Check-out {v}" hidden></p>
+<p class="lines" data-cfg="HOUSE_RULES" hidden></p></div>
 </div>
-<aside class="book-aside" data-needs-booking><h3>%(nm)s</h3>
+<aside class="book-aside" data-needs-booking aria-label="%(book)s"><h2 class="h3">%(nm)s</h2>
 <p class="price" data-cfg="PRICES.%(pa)s" data-tpl="%(pr)s" hidden></p>
 <p class="meta" data-cfg="MAX_GUESTS.%(pa)s" data-tpl="%(mg)s" hidden></p>
 <p class="meta" data-cfg="%(cin)s" data-tpl="CIN {v}" hidden></p>
 <p class="meta" data-cfg="CHECKIN" data-tpl="Check-in {v}" hidden></p>
 <p class="meta" data-cfg="CHECKOUT" data-tpl="Check-out {v}" hidden></p>
-<a class="btn block" href="#prenota">%(book)s</a></aside></div></section>
+<div class="side-date"><span class="lbl" id="s-date-l">%(dl)s</span><button type="button" data-caldate aria-haspopup="dialog" aria-labelledby="s-date-l s-date-v"><span id="s-date-v" data-datev>%(da)s</span></button></div>
+<a class="btn block" href="#prenota" data-bookgo>%(book)s</a></aside></div></section>
 <section class="other"><div class="wrap"><h2>%(oth)s</h2>
 <p><a class="btn %(ocls)s" href="%(oslug)s.html">%(oname)s</a></p></div></section>
-<div class="cta-bar" data-needs-booking><div><strong>%(nm)s</strong><span data-cfg="PRICES.%(pa)s" data-tpl="%(pr)s" hidden></span></div><a class="btn" href="#prenota">%(book)s</a></div>
-''' % dict(a=a, pa=PUB[a], hero=img(d["hero"], alt(d["hero"]), "100vw", eager=True, extra='class="pos-%s"' % a), brand=NAME, city=T("Napoli", "Naples"), nm=nm, tag=T(*d["tagline"]),
+<div class="cta-bar" data-needs-booking><div><strong>%(nm)s</strong><span data-cfg="PRICES.%(pa)s" data-tpl="%(pr)s" hidden></span></div><a class="btn" href="#prenota" data-bookgo>%(book)s</a></div>
+''' % dict(dl=T("Arrivo – Partenza", "Check-in – Check-out"), da=T("Scegli le date", "Choose dates"), a=a, pa=PUB[a], hero=img(d["hero"], alt(d["hero"]), "100vw", eager=True, extra='class="pos-%s"' % a), brand=NAME, city=T("Napoli", "Naples"), nm=nm, tag=T(*d["tagline"]),
            book=T("Prenota", "Book"), photos=T("Guarda le foto", "See the photos"), theapt=T("L'appartamento", "The apartment"),
            chips=chips(a), mos=mos, grid=ico("grid"), showall=T("Mostra tutte le foto", "Show all photos"), total=total,
            how=T("Come è fatto", "What it is like"), intro=T(*d["intro"]), mg=T("Fino a {v} ospiti", "Up to {v} guests"),
            pr=T("Da {v} € a notte", "From €{v} per night"), cin=d["cin"], rbr=T("Stanza per stanza", "Room by room"),
-           wk=T("Comodità", "Comforts"), work=T(*d["work"]), hbox=near_list(), perks=perks_list(),
-           rooms=rooms, find=T("Cosa trovi", "What you will find"), amen=amen, booking=booking(a),
+           wk=T("Posizione e arrivo", "Location and arrival"), hbox=near_list(), perks=perks_list(),
+           rooms=rooms, rul=T("Orari e regole della casa", "Times and house rules"), find=T("Tutte le dotazioni", "All amenities"), amen=amen, booking=booking(a),
            oth=T("Vuoi vedere anche l'altro?", "Want to see the other one?"), ocls="sage" if other == "verde" else "dark",
            oslug=APT[other]["slug"], oname=aname(other))
     desc = T("%s all'Arenella, sulla collina del Vomero a Napoli: " % nm, "%s in Arenella, on the Vomero hill in Naples: " % nm) + T(*d["tagline"])
@@ -603,8 +601,6 @@ PRIV_IT = '''
 <p>Conserviamo i dati per il tempo necessario a gestire la richiesta o il soggiorno e, successivamente, per il tempo richiesto dagli obblighi di legge (in particolare fiscali). Le richieste senza seguito sono cancellate quando non servono più.</p>
 <h2>A chi comunichiamo i dati</h2>
 <p>Solo a fornitori che ci aiutano a erogare il servizio (hosting del sito, sistema di prenotazione, pagamenti, posta elettronica) e alle autorità quando la legge lo impone. Non vendiamo i dati e non facciamo pubblicità mirata.</p>
-<h2>Mappa</h2>
-<p>La pagina principale incorpora una mappa di OpenStreetMap. Caricandola, il fornitore della mappa può ricevere il tuo indirizzo IP e i dati tecnici del browser, secondo la <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">propria informativa</a>.</p>
 <h2>I tuoi diritti</h2>
 <p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento (artt. 15-22 GDPR) scrivendo al contatto indicato sopra. Hai inoltre il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
 <p><a href="cookie.html">Informativa sui cookie</a> · <a href="index.html">Torna alla home</a></p>
@@ -625,8 +621,6 @@ PRIV_EN = '''
 <p>We keep data as long as needed to handle the request or the stay and then for the period required by law (notably tax rules). Requests with no follow-up are deleted when no longer needed.</p>
 <h2>Who receives the data</h2>
 <p>Only providers that help us deliver the service (site hosting, booking system, payments, email) and the authorities where the law requires it. We do not sell data and we do not run targeted advertising.</p>
-<h2>Map</h2>
-<p>The home page embeds an OpenStreetMap map. When it loads, the map provider may receive your IP address and browser technical data, under <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">its own privacy policy</a>.</p>
 <h2>Your rights</h2>
 <p>You may ask for access, rectification, erasure, restriction, portability and object to processing (articles 15-22 GDPR) by writing to the contact above. You may also lodge a complaint with the Italian Data Protection Authority (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
 <p><a href="cookie.html">Cookie notice</a> · <a href="index.html">Back to home</a></p>
@@ -636,8 +630,6 @@ COOK_IT = '''
 <p>Questo sito <strong>non utilizza cookie di profilazione né strumenti di analisi o tracciamento</strong>. Non è quindi necessario un banner per il consenso.</p>
 <h2>Cookie tecnici</h2>
 <p>Il sito non imposta cookie propri. Non usiamo font, script o pubblicità di terze parti.</p>
-<h2>Mappa incorporata</h2>
-<p>Nella home è incorporata una mappa di OpenStreetMap. Il fornitore della mappa riceve le richieste del tuo browser (incluso l'indirizzo IP) e gestisce eventuali dati tecnici secondo la <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">propria informativa</a>.</p>
 <h2>Pagamenti</h2>
 <p>Se la prenotazione online è attiva, il pagamento avviene su una pagina di Stripe, che può usare cookie propri necessari alla sicurezza del pagamento, secondo la propria informativa.</p>
 <h2>Come gestire i cookie</h2>
@@ -649,8 +641,6 @@ COOK_EN = '''
 <p>This website <strong>does not use profiling cookies or analytics and tracking tools</strong>, so no consent banner is needed.</p>
 <h2>Technical cookies</h2>
 <p>The site does not set its own cookies. We do not use third-party fonts, scripts or advertising.</p>
-<h2>Embedded map</h2>
-<p>The home page embeds an OpenStreetMap map. The map provider receives your browser's requests (including the IP address) and handles any technical data under <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">its own privacy policy</a>.</p>
 <h2>Payments</h2>
 <p>When online booking is active, payment takes place on a Stripe page, which may use its own cookies needed for payment security, under its own policy.</p>
 <h2>Managing cookies</h2>

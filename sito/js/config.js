@@ -39,6 +39,10 @@ window.CONFIG = {
   FLEX_CHECKIN: { it: "Check-in flessibile, anche in tarda serata.", en: "Flexible check-in, even late in the evening." },
   LONG_STAY_DISCOUNT: { it: "Tariffe ridotte per soggiorni di più settimane.", en: "Reduced rates for stays of several weeks." },
   RECEIPT_FOR_REIMBURSEMENT: "",   // tolto su richiesta del titolare (24/12)
+  // Chi ospita e regole della casa: {it:"...", en:"..."}, una regola per riga (\n)
+  HOST_NAME: "",
+  HOST_TEXT: "",
+  HOUSE_RULES: "",
   MONTHLY_STAYS: { it: "Soggiorni di settimane e di mesi.", en: "Stays of weeks and months." },
 
   // Backend prenotazioni (InTasca 360). Vuoto = modulo di richiesta via email/WhatsApp

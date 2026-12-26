@@ -6,7 +6,8 @@
   var host=document.getElementById("b-cal"), dal=document.getElementById("b-dal"), al=document.getElementById("b-al"),
       apt=document.getElementById("b-alloggio"), btn=document.getElementById("b-date"), val=document.getElementById("b-date-v");
   if(!host||!dal||!al||!btn||!host.showModal) return;
-  var empty=val.textContent;
+  var empty=val.textContent, anc=btn;   // anc = il campo da cui si è aperto (barra o riquadro a destra)
+  var side=[].slice.call(document.querySelectorAll("[data-caldate]"));
   var C=window.CONFIG||{}, api=(C.API_BASE||"").replace(/\/+$/,"");
   var it=(document.documentElement.lang||"it")==="it", loc=it?"it-IT":"en-GB";
   var L=it?{prev:"Mese precedente",next:"Mese successivo",pickIn:"Scegli il giorno di arrivo",pickOut:"Ora scegli il giorno di partenza",
@@ -75,22 +76,30 @@
   function place(){
     host.style.top=host.style.left="";
     if(!wide.matches)return;
-    var r=btn.getBoundingClientRect(), w=host.offsetWidth, h=host.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight, gap=10;
+    var r=anc.getBoundingClientRect(), w=host.offsetWidth, h=host.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight, gap=10;
     var top=r.bottom+gap;
+    if(anc!==btn&&r.left-w-gap>=gap){ // riquadro a destra: il calendario si apre di fianco, senza coprirlo
+      host.style.top=(Math.max(gap,Math.min(r.top,vh-h-gap))+window.scrollY)+"px";host.style.left=(r.left-w-gap)+"px";return;
+    }
     // se sotto non c'è posto la pagina sale quanto basta: il campo resta visibile sopra il calendario
-    var over=top+h+gap-vh; if(over>0){window.scrollBy({top:over,behavior:"instant"});r=btn.getBoundingClientRect();top=r.bottom+gap}
+    var over=top+h+gap-vh; if(over>0){window.scrollBy({top:over,behavior:"instant"});r=anc.getBoundingClientRect();top=r.bottom+gap}
+    top=Math.max(gap,Math.min(top,vh-h-gap));
     host.style.top=(top+window.scrollY)+"px";
     host.style.left=Math.max(gap,Math.min(r.left+r.width/2-w/2,vw-w-gap))+"px";
   }
-  function open(){
+  function open(e){
     if(host.open)return;
+    anc=e&&side.indexOf(e.currentTarget)>-1?e.currentTarget:btn;
     var d=parse(dal.value); if(d)view=new Date(d.getFullYear(),d.getMonth(),1);
-    draw(); host.showModal(); place(); btn.setAttribute("aria-expanded","true");
+    draw();
+    var y=window.scrollY; host.showModal(); window.scrollTo({top:y,behavior:"instant"}); // l'apertura non deve spostare la pagina
+    place(); anc.setAttribute("aria-expanded","true");
     var t=months.querySelector('.cal-d[tabindex="0"]'); if(t)t.focus({preventScroll:true});
   }
   function shut(){if(host.open)host.close()}
   btn.addEventListener("click",open);
-  host.addEventListener("close",function(){btn.setAttribute("aria-expanded","false");btn.focus({preventScroll:true})});
+  side.forEach(function(b){b.addEventListener("click",open)});
+  host.addEventListener("close",function(){anc.setAttribute("aria-expanded","false");anc.focus({preventScroll:true})});
   window.addEventListener("resize",function(){if(host.open)place()});
   function draw(){
     var n=wide.matches?2:1, h="";
@@ -102,6 +111,7 @@
     else hint.textContent=a?L.pickOut:L.pickIn;
     clr.hidden=!a;
     val.textContent=a?hintShort(a,b):empty; btn.classList.toggle("has",!!a);
+    side.forEach(function(b){b.querySelector("[data-datev]").textContent=val.textContent;b.classList.toggle("has",!!a)});
     var prev=host.querySelector('.cal-nav[data-d="-1"]'), cur=new Date();cur.setDate(1);
     prev.disabled=view.getFullYear()===cur.getFullYear()&&view.getMonth()===cur.getMonth();
     // un solo elemento nel giro del tab: il giorno attivo
@@ -140,5 +150,6 @@
   });
   if(apt)apt.addEventListener("change",function(){busy={};draw();load()});
   (wide.addEventListener?wide.addEventListener("change",function(){draw();if(host.open)place()}):wide.addListener(draw));
+  document.addEventListener("date-impostate",draw);
   draw();load();
 })();

@@ -24,6 +24,8 @@ Tutti i valori vanno in `sito/js/config.js`. Finché un campo è vuoto, la parte
 - `PRICES.bilocale`, `PRICES.trilocale`: prezzo "da" a notte.
 - `MAX_GUESTS.bilocale`, `MAX_GUESTS.trilocale`: ospiti massimi. 26/12: 4 il Bilocale, 6 il Trilocale (il titolare ha detto «app. 1 max 6, app. 2 max 4»: abbinati in base ai letti). Valida anche il numero di ospiti nel modulo.
 - `CHECKIN`, `CHECKOUT`: orari (compaiono nelle FAQ).
+- `HOST_NAME`, `HOST_TEXT`: chi ospita, due righe (sezione "Chi ti ospita", nascosta finché vuota).
+- `HOUSE_RULES`: regole della casa (sezione "Orari e regole della casa", nascosta finché vuota).
 - `API_BASE`: indirizzo del backend InTasca 360 (vedi API-CONTRATTO.md).
 
 ## Gia' compilati nel config (verificare il testo)
