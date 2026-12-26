@@ -342,6 +342,8 @@ footer p{margin:0 0 .6rem}
 .move-grid{display:grid;gap:var(--s3);margin-top:var(--s4);grid-template-columns:1fr}
 @media(min-width:760px){.move-grid{grid-template-columns:1fr 1fr}}
 .move-card{background:var(--paper);color:var(--ink);border-radius:var(--radius);margin:0;box-shadow:var(--shadow)}
+/* chiusa: solo il titolo, senza allungarsi fino alla scheda accanto */
+.move-card:not([open]){align-self:start}
 .move-card summary{padding:1.05rem 3.2rem 1.05rem 1.4rem}
 .move-card .mv{padding:0 1.4rem 1.1rem}
 .band .move-card h3{color:var(--blue-d);font-size:1.15rem;margin:0;display:flex;align-items:center;gap:.55rem}
