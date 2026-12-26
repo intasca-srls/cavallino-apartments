@@ -87,7 +87,7 @@ ALTS = {
  "blu/bagno-3": ("Termoarredo, WC e bidet", "Towel radiator, toilet and bidet"),
  "blu/bagno-4": ("Box doccia in vetro", "Glass shower enclosure"),
  "blu/balcone-1": ("Balcone con tavolino da bistrot e una pianta", "Balcony with a bistro table and a plant"),
- "blu/balcone-2": ("Il piccolo balcone con tavolino da bistrot", "The small balcony with bistro table"),
+ "blu/balcone-2": ("Tavolino da bistrot con pianta sul balcone", "Bistro table with a plant on the balcony"),
  "blu/dettaglio-1": ("Consolle in legno con vassoio e diffusore", "Wooden console with a tray and a diffuser"),
  "blu/dettaglio-2": ("Tavolo rotondo con fiori davanti al murale con statua", "Round table with flowers in front of the statue mural"),
  "blu/dettaglio-3": ("Forno a microonde", "Microwave oven"),
@@ -135,20 +135,20 @@ APT = {
   "slug": "bilocale", "nome": ("Il Bilocale", "The One-Bedroom"), "cin": "CIN_BILOCALE",
   "hero": "blu/hero", "card": "blu/hero", "og": "img/og-bilocale.jpg",
   "mosaic": ["blu/soggiorno-3", "blu/camera-1", "blu/cucina-1", "blu/bagno-2", "blu/balcone-1"],
-  "tagline": ("Blu, beige e un tocco di senape. Un appartamento luminoso, con statue classiche alle pareti e un piccolo balcone.",
-              "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and a small balcony."),
-  "intro": ("Una zona giorno aperta con cucina a vista, una camera matrimoniale e un piccolo balcone con tavolino. I toni sono quelli del mare e della sabbia, con dettagli senape e grandi immagini di statue classiche sulle pareti.",
-            "An open living area with kitchen, a double bedroom and a small balcony with a bistro table. The tones are sea and sand, with mustard details and large images of classical statues on the walls."),
+  "tagline": ("Blu, beige e un tocco di senape. Un appartamento luminoso, con statue classiche alle pareti e due balconi: uno grande in soggiorno, uno piccolo in camera.",
+              "Blue, beige and a touch of mustard. A bright apartment with classical statues on the walls and two balconies: a large one off the living room, a small one off the bedroom."),
+  "intro": ("Un appartamento moderno e curato nei dettagli, dove il design contemporaneo incontra l'arte classica napoletana.</p><p class=\"prose\">Appena entri trovi un ampio ambiente open space, luminoso e accogliente: da un lato un comodo divano color petrolio con TV a parete, perfetto per rilassarsi, dall'altro la zona pranzo con tavolo rotondo bianco e quattro sedie nere di design, con al centro un vaso di rose blu che dà un tocco di colore.</p><p class=\"prose\">La cucina è a vista, moderna e completamente attrezzata, con mobili chiari e piano in legno.</p><p class=\"prose\">Quello che rende speciale l'appartamento sono le pareti: grandi murales con immagini di statue classiche in bianco e nero, che creano un'atmosfera elegante e unica, quasi da galleria d'arte.",
+            "A modern apartment with carefully chosen details, where contemporary design meets classical Neapolitan art.</p><p class=\"prose\">As you walk in you find a large, bright and welcoming open space: on one side a comfortable teal sofa with a wall-mounted TV, perfect for relaxing; on the other the dining area, with a round white table, four black designer chairs and a vase of blue roses in the centre for a touch of colour.</p><p class=\"prose\">The kitchen is open-plan, modern and fully equipped, with light units and a wooden worktop.</p><p class=\"prose\">What makes the apartment special is its walls: large murals of classical statues in black and white, creating an elegant, one-of-a-kind atmosphere, almost like an art gallery."),
   "work": ("Camera matrimoniale con scrivania, Wi-Fi, una cucina dove prepararti i pasti, lavatrice e asciugatrice: tutto quello che serve per qualche notte o per qualche settimana.",
            "A double bedroom with a desk, Wi-Fi, a kitchen to prepare your own meals, and a washer and dryer: everything you need for a few nights or a few weeks."),
   "facts": [("bed","Camera matrimoniale","Double bedroom"),("hob","Cucina a vista","Open kitchen"),("shower","Bagno con doccia","Bathroom with shower"),
-            ("ac","Aria condizionata","Air conditioning"),("balcony","Balcone","Balcony"),("wifi","Wi-Fi","Wi-Fi"),("washer","Lavatrice e asciugatrice","Washer and dryer")],
+            ("ac","Aria condizionata","Air conditioning"),("balcony","Due balconi","Two balconies"),("wifi","Wi-Fi","Wi-Fi"),("washer","Lavatrice e asciugatrice","Washer and dryer")],
   "rooms": [
    ("soggiorno", ("Zona giorno","Living area"), ("Ambiente aperto con divano color petrolio, TV a parete e un tavolo rotondo con quattro sedie. Le pareti portano grandi immagini di statue classiche.","An open space with a teal sofa, wall-mounted TV and a round table with four chairs. The walls feature large images of classical statues."), 4),
    ("cucina", ("Cucina","Kitchen"), ("Cucina a vista con forno, piano a induzione, microonde, bollitore e macchina per il caffè a capsule.","Open kitchen with oven, induction hob, microwave, kettle and capsule coffee machine."), 3),
    ("camera", ("Camera da letto","Bedroom"), ("Camera matrimoniale con armadio, scrivania, portabagagli, TV e aria condizionata.","Double bedroom with wardrobe, desk, luggage rack, TV and air conditioning."), 5),
    ("bagno", ("Bagno","Bathroom"), ("Doccia a pioggia, bidet, termoarredo e prodotti di cortesia.","Rain shower, bidet, towel radiator and courtesy toiletries."), 4),
-   ("balcone", ("Balcone","Balcony"), ("Dalla portafinestra del soggiorno si esce su un piccolo balcone con tavolino da bistrot.","A French window from the living room opens onto a small balcony with a bistro table."), 2),
+   ("balcone", ("Due balconi","Two balconies"), ("Un balcone grande in soggiorno e uno piccolo in camera da letto, con un tavolino da bistrot per stare all'aperto.","A large balcony off the living room and a small one off the bedroom, with a bistro table for sitting outside."), 2),
    ("dettaglio", ("Dettagli","Details"), ("Particolari dell'arredo.","Furnishing details."), 3),
   ],
   "amen": [
@@ -157,7 +157,7 @@ APT = {
    ("kitchen","kettle","Bollitore","Kettle"), ("kitchen","coffee","Macchina caffè a capsule","Capsule coffee machine"),
    ("bath","shower","Doccia a pioggia","Rain shower"), ("bath","drop","Bidet","Bidet"), ("bath","towel","Termoarredo","Towel radiator"), ("bath","bottle","Prodotti di cortesia","Courtesy toiletries"),
    ("comfort","ac","Aria condizionata in camera","Air conditioning in the bedroom"), ("comfort","tv","TV in soggiorno e in camera","TV in living room and bedroom"),
-   ("comfort","sofa","Divano","Sofa"), ("comfort","balcony","Balcone con tavolino","Balcony with bistro table"), ("comfort","washer","Lavatrice e asciugatrice","Washing machine and dryer"),
+   ("comfort","sofa","Divano","Sofa"), ("comfort","balcony","Due balconi, con tavolino da bistrot","Two balconies, with a bistro table"), ("comfort","washer","Lavatrice e asciugatrice","Washing machine and dryer"),
    ("work","desk","Scrivania","Desk"), ("work","wifi","Wi-Fi","Wi-Fi")],
  },
  "verde": {
@@ -325,7 +325,7 @@ def hosp_box():
         "Tempi indicativi, calcolati dalla via; in auto traffico permettendo.", "Approximate times, calculated from the street; by car, traffic permitting.")
 # Tempi calcolati il 24/12/2026 su OpenStreetMap (routing a piedi e in auto) da inizio, metà e fine della via:
 # il civico 115 non è mappato. Metro: Rione Alto 8-18', Montedonzelli 12-19', Colli Aminei 12-23'.
-# Fermate bus in Via Cavallino 1-7'; linee ANM 139 e 150 da OSM. Auto senza traffico: Vanvitelli 5-6',
+# Fermate bus in Via B. Cavallino 1-7'; linee ANM 139 e 150 da OSM. Auto senza traffico: Vanvitelli 5-6',
 # Plebiscito 10-11', Centrale 11-12', Beverello 12-13', Capodichino 15'.
 def rows(items):
     return "".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (T(*a), T(*b)) for a, b in items)
@@ -340,7 +340,7 @@ def move_grid():
         ("Diretta per Vanvitelli, Museo, Toledo, Municipio (porto) e Garibaldi (stazione centrale).",
          "Direct to Vanvitelli, Museo, Toledo, Municipio (port) and Garibaldi (central station)."))
     b = move_card("bus", ("Autobus", "Buses"), [
-        (("Fermate in Via Cavallino", "Stops on Via Cavallino"), ("1–5 min a piedi", "1–5 min walk")),
+        (("Fermate in Via B. Cavallino", "Stops on Via B. Cavallino"), ("1–5 min a piedi", "1–5 min walk")),
         (("Linea 139", "Line 139"), ("verso Piazza Dante", "to Piazza Dante")),
         (("Linea 150", "Line 150"), ("verso Piazza Garibaldi (stazione)", "to Piazza Garibaldi (station)"))],
         ("Linee ANM: orari e percorsi possono cambiare, verificali prima di partire.",
@@ -361,7 +361,7 @@ def move_grid():
 
 def near_list():
     li = [("metro", ("Metro Linea 1 Rione Alto: 10–15 min a piedi", "Metro Line 1 Rione Alto: 10–15 min walk")),
-          ("bus", ("Autobus 139 e 150 in Via Cavallino", "Buses 139 and 150 on Via Cavallino")),
+          ("bus", ("Autobus 139 e 150 in Via B. Cavallino", "Buses 139 and 150 on Via B. Cavallino")),
           ("car", ("Stazione centrale circa 12 min, aeroporto circa 15 min in auto", "Central station about 12 min, airport about 15 min by car")),
           ("van", ("Navetta a pagamento su richiesta: aeroporto, stazione e porto", "Paid shuttle on request: airport, station and port"))]
     return ('<ul class="near">%s</ul><p class="more"><a href="index.html#dintorni">%s</a></p>'
@@ -377,8 +377,8 @@ def faq():
       T("Scegli appartamento, date e numero di ospiti nel modulo di prenotazione. Se la prenotazione online non è ancora attiva, ci mandi una richiesta e ti rispondiamo noi.",
         "Choose the apartment, dates and number of guests in the booking form. If online booking is not active yet, send us a request and we will reply."), ""),
      (T("Che differenza c'è tra i due appartamenti?", "What is the difference between the two apartments?"),
-      T("Il Bilocale ha una zona giorno con cucina, una camera matrimoniale e un balcone. Il Trilocale ha un open space con cucina e divano letto, una seconda stanza con un altro divano letto, una camera matrimoniale e la lavanderia.",
-        "The One-Bedroom has a living area with kitchen, a double bedroom and a balcony. The Large Apartment has an open-plan kitchen and living area with a sofa bed, a second room with another sofa bed, a double bedroom and a laundry."), ""),
+      T("Il Bilocale ha una zona giorno con cucina, una camera matrimoniale e due balconi. Il Trilocale ha un open space con cucina e divano letto, una seconda stanza con un altro divano letto, una camera matrimoniale e la lavanderia.",
+        "The One-Bedroom has a living area with kitchen, a double bedroom and two balconies. The Large Apartment has an open-plan kitchen and living area with a sofa bed, a second room with another sofa bed, a double bedroom and a laundry."), ""),
      (T("La cucina è attrezzata?", "Is the kitchen equipped?"),
       T("Sì, in entrambi gli appartamenti ci sono forno, piano a induzione, microonde e macchina per il caffè a capsule.",
         "Yes, both apartments have an oven, induction hob, microwave and capsule coffee machine."), ""),
@@ -393,8 +393,8 @@ def faq():
      (T("Dove si trovano gli appartamenti?", "Where are the apartments?"),
       T("In %s, a Napoli, all'Arenella (Rione Alto), sulla collina del Vomero." % ADDR, "At %s, Naples, in Arenella (Rione Alto), on the Vomero hill." % ADDR), ""),
      (T("Come si arriva in centro?", "How do I get to the city centre?"),
-      T("Con la metropolitana Linea 1 dalla stazione Rione Alto, a 10–15 minuti a piedi: è diretta per Vanvitelli, Museo, Toledo, Municipio (porto) e Garibaldi (stazione centrale). In Via Cavallino fermano anche gli autobus ANM 139 e 150. Tutti i tempi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>.",
-        "Take Metro Line 1 from Rione Alto station, a 10–15 minute walk: it runs directly to Vanvitelli, Museo, Toledo, Municipio (port) and Garibaldi (central station). ANM buses 139 and 150 also stop on Via Cavallino. All times are in the <a href=\"index.html#dintorni\">Getting around</a> section."), ""),
+      T("Con la metropolitana Linea 1 dalla stazione Rione Alto, a 10–15 minuti a piedi: è diretta per Vanvitelli, Museo, Toledo, Municipio (porto) e Garibaldi (stazione centrale). In Via B. Cavallino fermano anche gli autobus ANM 139 e 150. Tutti i tempi sono nella sezione <a href=\"index.html#dintorni\">Come muoversi</a>.",
+        "Take Metro Line 1 from Rione Alto station, a 10–15 minute walk: it runs directly to Vanvitelli, Museo, Toledo, Municipio (port) and Garibaldi (central station). ANM buses 139 and 150 also stop on Via B. Cavallino. All times are in the <a href=\"index.html#dintorni\">Getting around</a> section."), ""),
      (T("Quanto dista l'aeroporto? E la stazione?", "How far is the airport? And the station?"),
       T("In auto o in taxi, senza traffico, l'aeroporto di Capodichino è a circa 15 minuti e la stazione Napoli Centrale a circa 12. In metropolitana la stazione centrale si raggiunge con la Linea 1 fino a Garibaldi.",
         "By car or taxi, without traffic, Capodichino airport is about 15 minutes away and Napoli Centrale station about 12. By metro, take Line 1 to Garibaldi for the central station."), ""),
@@ -480,8 +480,8 @@ def build_index():
         apts=T("Gli appartamenti", "The apartments"), bv=T("Bilocale o Trilocale?", "One-Bedroom or Large Apartment?"), cards=cards,
         move=move_grid(),
         he=T("Come muoversi", "Getting around"), hh=T("Metro, autobus e centro città", "Metro, buses and the city centre"),
-        hp=T("L'autobus ferma in Via Cavallino, la metropolitana Linea 1 è a pochi minuti a piedi e porta dritta in centro, al porto e alla stazione centrale.",
-             "The bus stops on Via Cavallino, and metro Line 1 is a few minutes' walk away, running straight to the centre, the port and the central station."),
+        hp=T("L'autobus ferma in Via B. Cavallino, la metropolitana Linea 1 è a pochi minuti a piedi e porta dritta in centro, al porto e alla stazione centrale.",
+             "The bus stops on Via B. Cavallino, and metro Line 1 is a few minutes' walk away, running straight to the centre, the port and the central station."),
         pi1=ico("calendar"), pt1=T("Soggiorni lunghi", "Long stays"),
         pi2=ico("clock"), pt2=T("Arrivo flessibile", "Flexible arrival"),
         pi3=ico("doc"), pt3=T("Per il rimborso", "For reimbursement"),
