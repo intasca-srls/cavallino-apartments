@@ -19,7 +19,7 @@ window.CONFIG = {
   // Prezzi "a partire da", euro a notte (numero). Vuoto = non mostrato
   PRICES: { bilocale: "", trilocale: "" },
 
-  // Orari
+  // Orari fissi: vuoti per scelta (26/12), si concordano in base alla disponibilita' (vedi FLEX_CHECKIN)
   CHECKIN: "",           // es. "dalle 15:00 alle 20:00"
   CHECKOUT: "",          // es. "entro le 10:30"
 
@@ -36,7 +36,7 @@ window.CONFIG = {
     { name: "CTO",                      walk: { it: "circa 30 min", en: "about 30 min" }, car: "5–10 min" }
   ],
   // Frasi confermate dal titolare (testo o {it,en}); vuote = non mostrate
-  FLEX_CHECKIN: { it: "Check-in flessibile, anche in tarda serata.", en: "Flexible check-in, even late in the evening." },
+  FLEX_CHECKIN: { it: "Gli orari di arrivo e partenza si concordano in base alla disponibilità. Si può arrivare anche in tarda serata.", en: "Check-in and check-out times are agreed with you, depending on availability. Late evening arrivals are possible too." },
   LONG_STAY_DISCOUNT: { it: "Tariffe ridotte per soggiorni di più settimane.", en: "Reduced rates for stays of several weeks." },
   RECEIPT_FOR_REIMBURSEMENT: "",   // tolto su richiesta del titolare (24/12)
   // Chi ospita e regole della casa: {it:"...", en:"..."}, una regola per riga (\n)

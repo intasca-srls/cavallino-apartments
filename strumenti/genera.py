@@ -396,7 +396,7 @@ def faq():
       + T("Il Trilocale ha una camera matrimoniale, una seconda stanza e due divani letto", "The Large Apartment has a double bedroom, a second room and two sofa beds")
       + '<span data-cfg="MAX_GUESTS.trilocale" data-tpl="%s" hidden></span>.' % T(": fino a {v} ospiti", ": up to {v} guests"), ""),
      (T("Quali sono gli orari di arrivo e partenza?", "What are the check-in and check-out times?"),
-      '<span data-cfg="CHECKIN" data-tpl="Check-in {v}." hidden></span> <span data-cfg="CHECKOUT" data-tpl="Check-out {v}." hidden></span>', "CHECKIN|CHECKOUT"),
+      '<span data-cfg="CHECKIN" data-tpl="Check-in {v}." hidden></span> <span data-cfg="CHECKOUT" data-tpl="Check-out {v}." hidden></span> <span data-cfg="FLEX_CHECKIN" hidden></span>', "FLEX_CHECKIN|CHECKIN|CHECKOUT"),
      (T("Cosa trovo in casa?", "What will I find in the apartment?"),
       T("In entrambi: cucina con forno, piano a induzione, microonde e macchina per il caffè a capsule, lavatrice e asciugatrice, Wi-Fi e una scrivania in camera.",
         "In both: a kitchen with oven, induction hob, microwave and capsule coffee machine, a washing machine and dryer, Wi-Fi and a desk in the bedroom."), ""),
